@@ -1,0 +1,45 @@
+{
+  "skimmer": "2636dcaa7a807c978d745938744dfcfa00758907",
+  "v2wpro": "241bd0eec72439d77a43e8d289cc29c714bf0e4e",
+  "sha256": {
+    "package-lock.json": "194858c470df82097cab65f5625a292d1783edebf19fed36ae27b2720542bd9d",
+    "src/core/math.ts": "a022ece612d2858cbe361332216e096e12b91ffc2e5f5325c3f1de9cd2871770",
+    "src/core/fixedStep.ts": "fdb3d09a4a6f4ce171a70fe93628c5a0293749662eb632b1b043dc8367e8c230",
+    "src/flight/flightModel.ts": "4d4deaf27170dff894e729f2bb7ab4d048b833b01554f2d5c9170093f69c0432",
+    "src/flight/controlSettings.ts": "beafd0d8ebde600a79f3900c789f764b095717447fe60955c3dc72414f99f971",
+    "src/flight/surfaceTrajectory.ts": "1ffb0dcf3a441d4d918ba19a8ca578cb48ec7081d2adaa12460573961c5d5032",
+    "src/flight/surfacePatchGraph.ts": "691ac8f3b17b5bafb356d245a694c9014c52a1c9230fdeb14f1eb82afb4dec7c",
+    "src/flight/surfaceGlide.ts": "ec71d2ebfca9550ca24dd5301727aefdcdfaa2191827395e905a74d96a10180f",
+    "src/world/worldTypes.ts": "bc24c54a8db058f14b44fc33e631d362a4d30db61fb51d5d16e6c1c2e3b090eb",
+    "src/world/chunkedWorldAdapter.ts": "30855818f6dd38ff99b0a38d53127c0e1e69c11139398352553f3d70685cc5fd",
+    "tests/unit/fixedStep.test.ts": "eb65de2f690fe0f1149e7fe06c9f181d324d605885cb7110c38b878246eb91a3",
+    "tests/unit/flightModel.test.ts": "743dbeeb909762e7b56b765e21da81af47f63f5ad3d4c8e48f52a28cb7e82ea9",
+    "tests/fixtures/glideCourses.ts": "28e342240d0fdc06ee391d61f49b8123ec4e30c308ff497a57fe10258f0054cd",
+    "acceptance/v0110/surface-glide/fixtures/glide-gallery.glb": "af8e104b5bdc5ca998b012e511973b6a473268c9209a8f6ff22aa90114eaece9",
+    "acceptance/joint-flight/topogenesis/third-holdout.json": "16379bc17f82767d2a3dde27b88a635bee9d32de2d863f9da96b104cf2f2e476",
+    "acceptance/joint-flight/topogenesis/integrated-946d2f7e/third-holdout/s-curve-661077278-cruise.json": "fbf6abca15e08847ac667e2c906582a4ddb283756ec6d0ab88b9858651d646b1"
+  },
+  "fixedHz": 120,
+  "maxBatch": 120,
+  "bodyRadius": 3.2,
+  "tolerance": {
+    "positionMeters": 0.001,
+    "speedMetersPerSecond": 0.001,
+    "orientationDegrees": 0.01
+  },
+  "performance": {
+    "metric": "paired median of per-run fixed-step p95",
+    "maxRegressionPercent": 10,
+    "warmupRuns": 4,
+    "measuredPairs": 15
+  },
+  "knownFailure": {
+    "issue": 96,
+    "seed": 661077278,
+    "deadlineSeconds": 2.3
+  },
+  "v2wproLockSha256": "19bc528387f914a48a5eea4bf6f0ba2456f8108e724836fbe1406834a0e68b23",
+  "issue96GlbSha256": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+  "profilesSource": "src/flight/controlSettings.ts",
+  "axes": "RH, Y up, -Z forward, Euler YXZ, quaternion xyzw"
+}

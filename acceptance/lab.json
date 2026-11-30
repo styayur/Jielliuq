@@ -1,0 +1,83 @@
+{
+  "url": "http://127.0.0.1:4187",
+  "browser": "158.0.8127.37",
+  "results": [
+    {
+      "course": "wall",
+      "tick": 207,
+      "events": [
+        {
+          "tick": 1,
+          "code": "CAPTURE",
+          "phase": "ARMED"
+        },
+        {
+          "tick": 1,
+          "code": "PHASE_CHANGE",
+          "phase": "REDIRECT"
+        },
+        {
+          "tick": 103,
+          "code": "PHASE_CHANGE",
+          "phase": "ATTACHING",
+          "surfaceId": "wall"
+        },
+        {
+          "tick": 104,
+          "code": "PHASE_CHANGE",
+          "phase": "GLIDING",
+          "surfaceId": "wall"
+        },
+        {
+          "tick": 161,
+          "code": "RELEASE",
+          "phase": "DETACHING"
+        },
+        {
+          "tick": 191,
+          "code": "PHASE_CHANGE",
+          "phase": "FLIGHT"
+        }
+      ],
+      "source": "82846f63a5bf8f63e5ac80d255943dbf14bb3b57865da23c15590aef0dcd5c1b",
+      "world": "c4800fe3526a66ae19693381f869d6923d6c8fa0d1baabf694bcd3defa2da4be"
+    },
+    {
+      "course": "gallery",
+      "tick": 377,
+      "events": [
+        {
+          "tick": 1,
+          "code": "CAPTURE",
+          "phase": "ARMED"
+        },
+        {
+          "tick": 1,
+          "code": "PHASE_CHANGE",
+          "phase": "ATTACHING",
+          "surfaceId": "glide-gallery"
+        },
+        {
+          "tick": 22,
+          "code": "PHASE_CHANGE",
+          "phase": "GLIDING",
+          "surfaceId": "glide-gallery"
+        },
+        {
+          "tick": 331,
+          "code": "RELEASE",
+          "phase": "DETACHING"
+        },
+        {
+          "tick": 361,
+          "code": "PHASE_CHANGE",
+          "phase": "FLIGHT"
+        }
+      ],
+      "source": "82846f63a5bf8f63e5ac80d255943dbf14bb3b57865da23c15590aef0dcd5c1b",
+      "world": "1f36308fcee9e0fe932b5ed5091080a82a05249f3c7a3533d57d0e10ac8cc150"
+    }
+  ],
+  "errors": [],
+  "http": []
+}

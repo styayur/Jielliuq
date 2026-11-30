@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>界流 · Surface Flight Lab</title><link rel="stylesheet" href="./style.css"></head><body>
+<header><strong>界流 <span>Jielliuq</span></strong><span id="version"></span></header>
+<main><section class="stage"><div class="caption"><h1>贴面运动实验场</h1><label>测试几何 <select id="course"><option value="wall">有限平墙</option><option value="gallery">起伏拱廊</option></select></label></div>
+<div id="viewport"><output id="phase">加载中</output></div>
+<div class="toolbar"><button id="capture" class="primary">捕获</button><button id="release">脱离</button><button id="play">运行</button><button id="step">单步</button><button id="reset">重置</button></div></section>
+<aside><h2>飞行遥测</h2><dl id="telemetry"></dl><label class="steer">偏航 <input id="yaw" type="range" min="-1" max="1" value="0" step=".05"></label>
+<h2>事件记录</h2><ol id="events"></ol><h2>输入回放</h2><div class="actions"><button id="failure">重现捕获超时</button><button id="record">导出回放</button><button id="report">导出报告</button><label class="file">载入回放<input id="file" type="file" accept=".json"></label></div>
+<p role="status" id="status"></p></aside></main><script type="module" src="./main.js"></script></body></html>
