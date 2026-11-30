@@ -2,11 +2,21 @@
 
 ## v0.1.0 Genesis 实施记录 · 2026-11-30
 
-本轮负责人为 Codex。范围为 J01–J09、G0–G4，独立包沿用 AGPL-3.0-only。下方保留立项背景和原始验收门槛。执行证据见 [基线清单](acceptance/baseline.json)、[验收矩阵](acceptance/README.md)、[性能原始数据](acceptance/performance.json) 与 [Skimmer 补丁](integration/README.md)。J01–J08 已在本机验证，J09 待干净检出重建与公开下载核验。
+本轮负责人为 Codex。范围为 J01–J09、G0–G4，独立包沿用 AGPL-3.0-only。下方保留立项背景和原始验收门槛。执行证据见 [基线清单](acceptance/baseline.json)、[验收矩阵](acceptance/README.md)、[性能原始数据](acceptance/performance.json) 与 [Skimmer 补丁](integration/README.md)。J01–J09 与 G0–G4 已完成。发行提交为 [a5e8e4d](https://github.com/styayur/Jielliuq/commit/a5e8e4d2f8d95cd4fa83eb7fae6bdde7797cf33b)，源码、内核、Lab、校验清单及接入补丁见 [v0.1.0 Genesis](https://github.com/styayur/Jielliuq/releases/tag/v0.1.0)。
+
+| 门槛 | 本轮证据 |
+| - | - |
+| G0 · J01 | [依赖、几何、源码指纹、测量条件与冻结误差](acceptance/baseline.json) |
+| G1 · J02、J03 | [两版各 59 项原断言](acceptance/upstream-tests.json)，[10000 tick、有限墙、全段碰撞与非法输入](tests/unit/runtime.test.ts) |
+| G2 · J04、J06 | 三次同运行时回放、跨实例活动轨迹快照恢复和首次轨迹差异定位通过。[API 与可执行用例](docs/API.md) |
+| G3 · J05、J08 | Skimmer 有限拱廊 115 个采样点相同，#96 的 53 个采样点相同。[原始轨迹与性能变化](acceptance/README.md) |
+| G4 · J07、J09 | 干净检出重建、4 项发行附件匿名下载及哈希通过，线上静态文件与 ZIP 全部一致。[发行核验](acceptance/published-v0.1.0.json) · [在线 Lab](https://styayur.github.io/Jielliuq/) · [公开浏览器回放记录](acceptance/public-lab.json) |
+
+J10 的下一步是按原 2.300 s 门槛修复 #96。拱廊提前脱离时的保守碰撞暂停已留存完整输入。J11–J14、P2 扩展及独立参赛事项继续待办。
 
 Jielliuq（界流）定位为由 Skimmer-Scraper 的真实需求驱动、面向 AI 协作开发的专用空间运动引擎。首版要交付一份可独立调用的运动内核、一个 Three.js（网页三维渲染库）实验场，以及 Skimmer 对同一内核的真实接入；价值集中在贴面运动、明确的控制接口和可复现的失败诊断。
 
-维护基准：2026 年 11 月 30 日，时间记录使用 Asia/Shanghai。当前阶段为立项与抽离规划，Jielliuq 独立包的完成状态待登记。下文“已实现”限定于有链接证据的 Skimmer 或 V2Wpro 能力；研发任务、接口和数值门槛均按规划管理。
+立项时的维护基准：2026 年 11 月 30 日，时间记录使用 Asia/Shanghai。当时阶段为立项与抽离规划，Jielliuq 独立包的完成状态待登记。下文“已实现”限定于有链接证据的 Skimmer 或 V2Wpro 能力；研发任务、接口和数值门槛均按规划管理。
 
 > [!CALLOUT]
 >
@@ -156,7 +166,7 @@ v0.1 的严格支持范围为有限静态场景、一个玩家运动体、既定
 | - | - | - | - |
 | J07 Jielliuq Lab | 已完成 | J03 与 J04 | 可选平墙和拱廊曲面场景，重置、单步、显示状态、导出回放与报告；显示引擎版本和参数配置 |
 | J08 验收矩阵与性能比较 | 已完成 | J05 与 J07 | 使用下文 T01 至 T09；报告通过、已知失败和未覆盖项；同机器、场景与输入比较运动计算耗时 |
-| J09 发布包与上传文件夹 | 待验证 | J06 至 J08 | 生成版本化包、源码与许可说明、Lab 静态产物、校验清单；在干净环境按文档重建并检查匿名可访问性 |
+| J09 发布包与上传文件夹 | 已完成 | J06 至 J08 | 生成版本化包、源码与许可说明、Lab 静态产物、校验清单；在干净环境按文档重建并检查匿名可访问性 |
 | C01 参赛资格核定 | 待办 | 与 J01 并行 | 回填视频豁免或材料规则答复、作品来源边界、报名状态及截止时间；未解决项保持阻塞 |
 | C02 真实自动试玩 Agent | 待办 | J04 与 J07 | 读取状态、执行动作、发现并复现一个缺陷，依据反馈进行下一轮动作或允许参数调整；区分真实模型与脚本；交付完整运行记录 |
 | C03 参赛部署与材料 | 待办 | C01、C02、J09 | 单台 DGX Spark 部署方案与实际验证状态、公开创空间链接、创作手记及提交回执分别齐全 |
@@ -312,17 +322,17 @@ const replay = sim.exportReplay();
 
 ## 交付清单
 
-- [ ] **开源内核**：版本号、源码提交、依赖锁文件、许可证、第三方来源和构建命令。
+- [x] **开源内核**：版本号、源码提交、依赖锁文件、许可证、第三方来源和构建命令。
 
-- [ ] **可上传文件夹**：`modelscope-upload/index.html`、`assets/`、必要 `worlds/` 和简短 README；上传目录的内容成为空间根目录。
+- [x] **可上传文件夹**：`modelscope-upload/index.html`、`assets/`、必要 `worlds/` 和简短 README；上传目录的内容成为空间根目录。
 
-- [ ] **公开 Lab**：匿名打开、重置、捕获和脱离、失败重放及导出均可操作；资源路径与刷新行为正常。
+- [x] **公开 Lab**：匿名打开、重置、捕获和脱离、失败重放及导出均可操作；资源路径与刷新行为正常。
 
-- [ ] **下游证明**：Skimmer 的受测入口、使用的 Jielliuq 版本、基线比较和限制。
+- [x] **下游证明**：Skimmer 的受测入口、使用的 Jielliuq 版本、基线比较和限制。
 
 - [ ] **Agent 示例**：`examples/agent-test/` 的真实状态读取、动作执行、反馈与重试；清楚标出脚本和模型职责。
 
-- [ ] **证据目录**：初态、种子、资产与配置哈希、完整动作、结果和失败样例，附可运行的复现命令。
+- [x] **证据目录**：初态、种子、资产与配置哈希、完整动作、结果和失败样例，附可运行的复现命令。
 
 - [ ] **DGX Spark 部署方案**：`deployment/dgx-spark/` 记录模型、版本、环境、启动和健康检查、结构化接口及资源需求；估算与实测分开。
 
@@ -357,6 +367,7 @@ const replay = sim.exportReplay();
 | 2026-11-30 | 首版使用有限静态场景、允许 Three 数学依赖、单包组织 | J02 至 J05 验证边界 |
 | 2026-11-30 | 区分既有诊断与完整回放，保留 #96 已知失败 | J04 与 J10 |
 | 2026-11-30 | 延续手动上传与不做视频的决定，独立管理参赛阻塞 | C01 与 B01 至 B04 |
+| 2026-11-30 | [发布 Genesis v0.1.0](https://github.com/styayur/Jielliuq/releases/tag/v0.1.0)，J01–J09、G0–G4 关闭 | [匿名实测和校验](acceptance/published-v0.1.0.json) |
 
 ## 立项时的实施入口（历史记录）
 

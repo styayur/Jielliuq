@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "releaseCommit": "a5e8e4d2f8d95cd4fa83eb7fae6bdde7797cf33b",
+  "pagesCommit": "7c5dfba9aa4f57c5e112fb6b2babec69244ff34b",
+  "release": "https://github.com/styayur/Jielliuq/releases/tag/v0.1.0",
+  "lab": "https://styayur.github.io/Jielliuq/",
+  "anonymousDownloads": [
+    {
+      "file": "jielliuq-0.1.0.tgz",
+      "bytes": 61081,
+      "sha256": "e3e2ed4f1c60814478c43bea09f38bf3ec28b0d0df2f06421038c30ffb846431",
+      "http": 200
+    },
+    {
+      "file": "jielliuq-lab-0.1.0.zip",
+      "bytes": 210282,
+      "sha256": "c7b00e4333cde4d8fc705ddd447f1aea53804756b98b0f9424220942f3e52eb5",
+      "http": 200
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 262,
+      "sha256": "a0c3e9e1e54e50fd712fa8c79a29a0812bd7d53af98022c4d863f05f36479cb5",
+      "http": 200
+    },
+    {
+      "file": "skimmer-v0.11.0.patch",
+      "bytes": 86522,
+      "sha256": "df0b97cfe5246a373037dd202e7c6b064b35d5fc42190023d18bcbd68d47a688",
+      "http": 200
+    }
+  ],
+  "cleanRebuild": "npm ci; npm run build; npm test; npm run agent; npm run build:lab; python scripts/release.py",
+  "pagesFilesVerifiedAgainstZip": [
+    "assets/index-BjlyEPdH.css",
+    "assets/index-BYr7qmKH.js",
+    "CREDITS.md",
+    "index.html",
+    "LICENSE.txt",
+    "README.txt",
+    "three-LICENSE.txt",
+    "three-mesh-bvh-LICENSE.txt",
+    "worlds/glide-gallery.glb"
+  ],
+  "publicBrowserSmoke": "public-lab.json"
+}
