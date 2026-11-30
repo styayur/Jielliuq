@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "hostCommit": "67fba72437876d21a8d98d6a1b8d69cd10ac76ec",
+  "node": "v26.7.0",
+  "browser": "158.0.8127.37",
+  "headlessTicks": 10000,
+  "unitTests": 13,
+  "upstreamAssertions": 59,
+  "upstreamRegressions": 0,
+  "galleryTraceSamples": 115,
+  "issue96TraceSamples": 53,
+  "knownFailures": [
+    96
+  ],
+  "galleryEarlyRelease": {
+    "requestTick": 156,
+    "blockedBeforeStep": 182,
+    "committedTick": 181
+  },
+  "runtimeSha256": "e3e2ed4f1c60814478c43bea09f38bf3ec28b0d0df2f06421038c30ffb846431",
+  "labZipSha256": "c7b00e4333cde4d8fc705ddd447f1aea53804756b98b0f9424220942f3e52eb5",
+  "packageMatchesSkimmerVendor": true,
+  "performanceReport": "performance.json",
+  "scope": "finite static geometry, one body; see README.md for unverified cases"
+}

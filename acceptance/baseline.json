@@ -41,5 +41,23 @@
   "v2wproLockSha256": "19bc528387f914a48a5eea4bf6f0ba2456f8108e724836fbe1406834a0e68b23",
   "issue96GlbSha256": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
   "profilesSource": "src/flight/controlSettings.ts",
-  "axes": "RH, Y up, -Z forward, Euler YXZ, quaternion xyzw"
+  "axes": "RH, Y up, -Z forward, Euler YXZ, quaternion xyzw",
+  "skimmerGitBlobs": {
+    "package-lock.json": "2812036414d74e7943be4a2e3c15bf37f733775c",
+    "src/core/math.ts": "5aaeb36355d22ebca8770df37dff14a9f11d0bd5",
+    "src/core/fixedStep.ts": "e33e87a616f865888649dd6dfd9ede9235c1012c",
+    "src/flight/flightModel.ts": "d963cd7c12bca332282fdf301aeb67240396ef33",
+    "src/flight/controlSettings.ts": "2fc306a09b6eefe05f73be4bf0517d9267e0208b",
+    "src/flight/surfaceTrajectory.ts": "203ded6be45e4bf8840384f571990a3894cf3691",
+    "src/flight/surfacePatchGraph.ts": "087d2e4d88306d6d790df78612d794dabb82fe77",
+    "src/flight/surfaceGlide.ts": "c9f503fd002a793fb4f84b4a11444de00215f4ae",
+    "src/world/worldTypes.ts": "c7821c3f3d56f1979e177203d6c6c67b94c5b8ea",
+    "src/world/chunkedWorldAdapter.ts": "81534b3d906665c08c4851c96a42683867336eb7",
+    "tests/unit/fixedStep.test.ts": "f525e241f350e5be779415c42a7885165eaeb63d",
+    "tests/unit/flightModel.test.ts": "589ea9f8c99e1ce64191ea88df502e6a2669034c",
+    "tests/fixtures/glideCourses.ts": "11136257a5b7b8162c7862fb22086131f82df058",
+    "acceptance/v0110/surface-glide/fixtures/glide-gallery.glb": "9e26ba550f891c1201c8fc46937d1f551ae0e205",
+    "acceptance/joint-flight/topogenesis/third-holdout.json": "efe9b69a33cfcb79eda8770f23e16d298344219b",
+    "acceptance/joint-flight/topogenesis/integrated-946d2f7e/third-holdout/s-curve-661077278-cruise.json": "dc563931fcde724a0b6e085c9a83d1bbf9c631cb"
+  }
 }

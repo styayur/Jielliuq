@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {createStaticWorld,sceneColliders} from 'jielliuq/three';
+import {createRuntime,NEUTRAL_INPUT} from 'jielliuq';
+const bytes=await readFile('examples/lab/public/worlds/glide-gallery.glb');
+const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'');
+const world=await createStaticWorld(sceneColliders(scene,['glide-gallery']));
+const initial={episodeId:'gallery-early-release',seed:11,spawn:{position:{x:0,y:8.599486291408539,z:112},yaw:0,speed:66}};
+const sim=createRuntime({world,initial});
+function batch(surface,ticks){
+  const {tick,episodeId,worldEpoch}=sim.observe();
+  const result=sim.step({schemaVersion:'0.1',episodeId,expectedTick:tick,worldEpoch,commandId:'at-'+tick,
+    ticks,input:{...NEUTRAL_INPUT,surface}});
+  assert.ok(result.ok);return result;
+}
+batch('capture',120);batch('none',36);
+const result=batch('release',120);
+assert.equal(result.blocked,'COLLISION');assert.equal(result.tick,181);
+const replay=sim.exportReplay();
+assert.equal(sim.runReplay(replay).ok,true);
+await writeFile('acceptance/gallery-early-release.json',JSON.stringify({course:'gallery',replay})+'\n');
