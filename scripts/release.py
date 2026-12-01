@@ -44,6 +44,16 @@ archive_tree(host / 'dist', game, (host / 'dist').rglob('*'))
 shutil.copytree(host / 'dist', site / 'skimmer', dirs_exist_ok=True)
 patch = out / 'skimmer-v0.11.0.patch'
 shutil.copyfile('integration/skimmer-v0.11.0.patch', patch)
-manifest = ''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in [tarball, archive, game, patch])
+deploy = Path('deployment/dgx-spark')
+kit = out / f'jielliuq-spark-{version}.zip'
+archive_tree(deploy, kit, [deploy / n for n in ['compose.yaml', 'Dockerfile', 'service.mjs', 'nginx.conf', '.env.example', '.dockerignore', 'README.md', 'preflight.sh', 'prepare.py', 'start.sh', 'health.sh', 'experiment.sh']])
+starters = [out / f'jielliuq-{name}-{version}.zip' for name in ['minimal', 'three', 'agent']]
+for starter in starters:
+    with zipfile.ZipFile(starter) as packed:
+        if packed.read('vendor/' + tarball.name) != tarball.read_bytes():
+            raise ValueError(f'Stale vendor in {starter.name}')
+if (site / 'vendor' / tarball.name).read_bytes() != tarball.read_bytes():
+    raise ValueError('Rebuild Lab with release tgz')
+manifest = ''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in [tarball, archive, game, patch, *starters, kit])
 (out / 'SHA256SUMS.txt').write_bytes(manifest.encode('ascii'))
 print(manifest)

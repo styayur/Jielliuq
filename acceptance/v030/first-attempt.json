@@ -1,0 +1,70 @@
+{
+  "model": "deepseek-flash",
+  "completed": false,
+  "decisions": [
+    {
+      "observation": {
+        "tick": 0,
+        "episodeId": "model",
+        "worldEpoch": 1,
+        "phase": "FLIGHT",
+        "speed": 84,
+        "surfaceId": "wall",
+        "clearance": 38.800000001341104,
+        "blocked": null,
+        "suggestion": "CONTINUE",
+        "events": []
+      },
+      "action": {
+        "surface": "none",
+        "ticks": 120
+      },
+      "attempt": 1,
+      "failures": [],
+      "latencyMs": 322,
+      "responseId": "7b54c52a-8d45-4140-8f36-09d6dc1995a0",
+      "servedModel": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 10,
+        "total_tokens": 207,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 197
+      },
+      "receipt": {
+        "ok": true,
+        "tick": 58,
+        "executed": 58,
+        "events": [
+          {
+            "tick": 58,
+            "code": "COLLISION",
+            "phase": "FLIGHT"
+          }
+        ],
+        "blocked": "COLLISION",
+        "impact": {
+          "fraction": 0.8701236001217345,
+          "point": {
+            "x": 0,
+            "y": 0,
+            "z": -1.3411045607369942e-09
+          },
+          "center": {
+            "x": 0,
+            "y": 0,
+            "z": 3.199999998658896
+          },
+          "surfaceId": "wall"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "exact": true,
+    "tick": 58
+  }
+}

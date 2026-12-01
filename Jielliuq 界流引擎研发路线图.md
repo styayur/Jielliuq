@@ -1,5 +1,10 @@
 # Jielliuq 界流引擎研发路线图
 
+## v0.3.0 Developer Experience
+
+沿用 v0.2 运动基线，工作集中于试飞、可导出模板、结构化模型控制和单机部署。发行命令为 npm run build、npm test、npm run agent、npm run build:lab，再用 scripts/release.py 核对宿主用包并生成清单。验证和发布状态统一记录于 [v0.3.0 验收](acceptance/v0.3.0.md)。
+
+
 ## v0.2.0 实施记录 · 2026-12-01
 
 运动、接口事务、可玩 Skimmer、独立消费与 Lab 的实际交付及命令统一登记在 [v0.2.0 验收记录](acceptance/v0.2.0.md)。J10 原场景已通过封存的 may-reject 判定；完整接触保持和更大保留集继续跟踪。本轮 J11 仅覆盖静态运行的世界身份，动态与完整游戏迁移继续待办。真实模型服务 HTTP 401。产物为内核、Lab、Skimmer 游戏静态包、相应源码补丁与校验清单。

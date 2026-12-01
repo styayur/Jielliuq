@@ -33,9 +33,10 @@ try {
 }
 
 let terrain = new T.Group();
-export function showTerrain(colliders, name) {
+export function showTerrain(colliders, name, visual) {
   const next = new T.Group();
-  for (const collider of colliders) {
+  if (visual) next.add(visual);
+  for (const collider of visual ? [] : colliders) {
     const mesh = new T.Mesh(collider.geometry,
       new T.MeshStandardMaterial({color: 0x71988a, side: T.DoubleSide, flatShading: true}));
     if (collider.matrix) mesh.applyMatrix4(collider.matrix);
@@ -51,7 +52,11 @@ export function showTerrain(colliders, name) {
     next.add(grid);
   }
   scene.remove(terrain);
-  terrain.traverse(node => { node.geometry?.dispose(); node.material?.dispose(); });
+  terrain.traverse(node => { node.geometry?.dispose();
+    for (const material of [].concat(node.material ?? [])) {
+      for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+      material.dispose();
+    } });
   terrain = next;
   scene.add(terrain);
 }

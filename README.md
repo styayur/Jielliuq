@@ -1,12 +1,16 @@
 # Jielliuq 界流
 
-有限静态三角网格上的 120 Hz 贴面飞行内核。它保留 Skimmer v0.11.0 的街机飞行、捕获规划、表面转移、脱离和重捕获。Node.js 可独立推进模拟，浏览器 Lab 和 Skimmer 的有限世界入口消费同一包。
+有限静态三角网格上的 120 Hz 贴面飞行内核。它保留 Skimmer 的街机飞行、捕获规划、表面转移、脱离和重捕获。Node.js 可独立推进模拟，浏览器 Lab 和 Skimmer 的有限世界入口消费同一包。
 
-[直接飞行](https://styayur.github.io/Jielliuq/) · [Skimmer 拱廊](https://styayur.github.io/Jielliuq/skimmer/?course=gallery) · [Skimmer 螺旋曲面](https://styayur.github.io/Jielliuq/skimmer/?course=helix)。Lab 内按 I 打开诊断。首批改进包括连续球体扫掠、受阻出口延后交接、事务回滚及可复现的配置。
+[直接飞行](https://styayur.github.io/Jielliuq/) · [在线构建器](https://styayur.github.io/Jielliuq/?view=builder) · [开发指南](docs/START.md) · [Agent 实验](https://styayur.github.io/Jielliuq/?view=agent)
 
-## 启动
+构建器可导入静态 GLB，调整机体参数，试飞后导出配置或带模型的完整 Vite 工程。飞行中按 I 打开诊断。也可试玩采用宿主原有输入与镜头的 [Skimmer 拱廊](https://styayur.github.io/Jielliuq/skimmer/?course=gallery) 或 [螺旋曲面](https://styayur.github.io/Jielliuq/skimmer/?course=helix)。
 
-使用 Node.js 26 和 npm 11。在源码目录运行以下命令。
+[下载 v0.3.0](https://github.com/styayur/Jielliuq/releases/tag/v0.3.0)。Minimal、Three.js Starter 和 Agent Starter 均带有同版内核。静态站可展示真实模型记录，部署推理服务后可执行新实验。
+
+## 从源码启动
+
+使用 Node.js 26、npm 11 和 Python 3。在仓库根目录运行以下命令。
 
 ```sh
 npm ci
@@ -16,8 +20,6 @@ npm run agent
 npm run lab
 ```
 
-`npm run agent` 是可执行的脚本策略。它观察捕获超时，改用平墙初态重试，验证捕获、主动脱离、快照恢复和输入回放。Lab 中先点「捕获」，再点「运行」。暂停可单步检查。切换拱廊会载入静态 GLB，导出的回放可在新会话载入。
+执行 `npm run build:lab` 生成静态 Lab，完成 Skimmer 构建后按接入说明执行发行脚本，得到可手动上传的 modelscope-upload 目录。
 
-[下载 v0.2.0 内核、Lab 与 Skimmer](https://github.com/styayur/Jielliuq/releases/tag/v0.2.0)。在消费项目内运行 `npm install ./jielliuq-0.2.0.tgz`。静态包解压后可用 `python -m http.server 8080` 本地预览。源码构建使用 `npm run build:lab`，将 `modelscope-upload/` 的内容直接放入静态空间根目录。
-
-[API、坐标与回放](docs/API.md) · [来源和许可](CREDITS.md) · [验收与已知限制](https://github.com/styayur/Jielliuq/tree/v0.2.0/acceptance/v0.2.0.md) · [Skimmer 接入](https://github.com/styayur/Jielliuq/tree/v0.2.0/integration)
+[API、配置与回放](docs/API.md) · [DGX Spark 单机部署](deployment/dgx-spark/README.md) · [Skimmer 接入](integration/README.md) · [发行验收](acceptance/v0.3.0.md) · [来源与许可](CREDITS.md)

@@ -1,0 +1,16 @@
+{
+  "course": "gallery",
+  "asset": "./worlds/glide-gallery.glb",
+  "collisionMeshes": [
+    "glide-gallery"
+  ],
+  "config": {
+    "version": "0.2",
+    "bodyRadius": 3.2,
+    "clearance": 6,
+    "cruiseSpeed": 66,
+    "boostSpeed": 102,
+    "captureAcceleration": 260,
+    "emergencyAcceleration": 560
+  }
+}

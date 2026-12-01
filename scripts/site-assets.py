@@ -1,0 +1,59 @@
+"""Complete a Vite Lab build with the same archives that third parties install."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile
+
+root = Path(__file__).resolve().parents[1]
+site = root / "modelscope-upload"
+out = root / "release"
+out.mkdir(exist_ok=True)
+npm = shutil.which("npm.cmd") or shutil.which("npm")
+version = json.loads((root / "package.json").read_text())["version"]
+subprocess.run([npm, "pack", "--pack-destination", str(out), "--silent"], cwd=root, check=True)
+tgz = out / f"jielliuq-{version}.tgz"
+
+def copy(source, dest):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, dest)
+
+copy(tgz, site / "vendor" / tgz.name)
+copy(root / "docs/START.md", site / "guide.md")
+copy(root / "llms.txt", site / "llms.txt")
+copy(root / "acceptance/v030/model.json", site / "evidence/model.json")
+
+for name in ("minimal", "three", "agent"):
+    archive = out / f"jielliuq-{name}-{version}.zip"
+    if name == "three":
+        subprocess.run(["node", "examples/lab/pack-three.mjs", str(tgz), str(archive)], cwd=root, check=True)
+    else:
+        with TemporaryDirectory(prefix="jielliuq-starter-") as directory:
+            stage = Path(directory)
+            copy(tgz, stage / "vendor" / tgz.name)
+            for notice in ["LICENSE", "CREDITS.md"]:
+                copy(root / notice, stage / notice)
+            if name == "minimal":
+                for f in (root / "examples/consumer").iterdir():
+                    if f.is_file():
+                        copy(f, stage / f.name)
+                pkg = json.loads((stage / "package.json").read_text())
+                instructions = "Run npm ci, npm run typecheck and npm start. The finite slope must reach GLIDING at tick 96. Edit consumer.mjs to change the geometry or inputs."
+            else:
+                for f in ["demo.mjs", "pilot.mjs", "model.mjs"]:
+                    copy(root / "examples/agent-test" / f, stage / f)
+                copy(root / "acceptance/v030/model.json", stage / "recording.json")
+                pkg = {"private": True, "type": "module", "scripts": {"start": "node demo.mjs", "model": "node model.mjs", "replay": "node model.mjs --replay recording.json"}}
+                instructions = "Run npm ci and npm start for a scripted pilot. Run npm run replay to verify the included real flight offline. Set DEEPSEEK_API_KEY and run npm run model -- new-flight.json for a fresh DeepSeek flight. For vLLM set JIELLIUQ_MODEL and JIELLIUQ_MODEL_URL to the model name and full chat-completions endpoint. See API.md."
+                copy(root / "docs/API.md", stage / "API.md")
+            pkg.update(name=f"jielliuq-{name}-starter", version=version, license="AGPL-3.0-only",
+                       dependencies={"jielliuq": f"file:vendor/{tgz.name}", "three": "0.187.0"})
+            (stage / "package.json").write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf8")
+            (stage / "README.md").write_text(f"# Jielliuq {name} starter\n\n{instructions}\n", encoding="utf8")
+            subprocess.run([npm, "install", "--package-lock-only", "--ignore-scripts", "--prefer-offline", "--no-audit", "--no-fund"], cwd=stage, check=True)
+            with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
+                for f in sorted(stage.rglob("*")):
+                    if f.is_file():
+                        bundle.write(f, f.relative_to(stage))
+    copy(archive, site / "starters" / (name + ".zip"))

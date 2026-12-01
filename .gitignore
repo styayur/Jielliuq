@@ -4,3 +4,5 @@ modelscope-upload/
 release/
 test-results/
 playwright-report/
+deployment/dgx-spark/.runtime/
+deployment/dgx-spark/.env

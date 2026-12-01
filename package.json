@@ -1,6 +1,6 @@
 {
   "name": "jielliuq",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Fixed-step surface flight for finite static Three.js worlds",
   "license": "AGPL-3.0-only",
   "type": "module",
@@ -22,13 +22,15 @@
     "CREDITS.md",
     "LICENSE",
     "README.md",
-    "docs"
+    "docs",
+    "AGENTS.md",
+    "llms.txt"
   ],
   "scripts": {
     "build": "node scripts/identity.mjs && tsc -p tsconfig.json && node scripts/schema.mjs",
     "test": "vitest run tests/unit",
-    "build:lab": "vite build examples/lab --base ./ --outDir ../../modelscope-upload --emptyOutDir",
-    "lab": "vite examples/lab",
+    "build:lab": "vite build examples/lab --base ./ --outDir ../../modelscope-upload --emptyOutDir && python scripts/site-assets.py",
+    "lab": "npm run build:lab && vite preview examples/lab --outDir ../../modelscope-upload",
     "agent": "node examples/agent-test/demo.mjs"
   },
   "dependencies": {

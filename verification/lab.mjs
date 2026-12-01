@@ -46,6 +46,11 @@ try {
   assert.equal(await elem('render-note').isHidden(), true, 'WebGL2 renderer');
   assert.equal(await page.locator('#viewport canvas').count(), 1);
   assert.ok((await text('version')).includes(VERSION));
+  const viewport = await elem('viewport').boundingBox();
+  assert.equal(viewport.width, 1160);
+  assert.equal(viewport.y, 0);
+  assert.equal(viewport.height, 800);
+  assert.equal(await page.locator('nav a').count(), 4);
   await page.keyboard.press('i');
   const initial = await report();
   assert.equal(initial.version, VERSION);
@@ -167,12 +172,10 @@ try {
   });
   const collision = await report();
   assert.match(await text('status'), /COLLISION/);
-  if (VERSION.startsWith('0.2.')) {
-    const hit = collision.state.obstruction;
-    assert.ok(hit?.surfaceId && Object.values(hit.point).every(Number.isFinite));
-    assert.ok(hit.fraction >= 0 && hit.fraction <= 1);
-    assert.ok((await text('blocked')).includes(hit.surfaceId));
-  }
+  const hit = collision.state.obstruction;
+  assert.ok(hit?.surfaceId && Object.values(hit.point).every(Number.isFinite));
+  assert.ok(hit.fraction >= 0 && hit.fraction <= 1);
+  assert.ok((await text('blocked')).includes(hit.surfaceId));
   await click('failure');
   await waitStatus('NO_SURFACE');
 
