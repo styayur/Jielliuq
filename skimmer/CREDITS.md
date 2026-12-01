@@ -143,4 +143,4 @@ The [producer lock](src/world/kinetic/upstream.json) records the V2Wpro source r
 
 The six parametric modules in `src/world/kinetic/kinetic-flight-modules.r2.json` are by the V2Wpro contributors, copyright 2026, under MIT. Skimmer vendors the boost-profile revision 2 source bytes at commit `0ddae11cabf6c053f074b51b7e7efdd7e75da18c` with SHA-256 `02d807f0ae74a011c45043d0fa0144260c5e36236c2d1695b912e839f9d9dabd`. The runtime builds its meshes locally. [Production catalog](https://raw.githubusercontent.com/styayur/V2Wpro/0ddae11cabf6c053f074b51b7e7efdd7e75da18c/examples/kinetic-flight-modules.json) · [Original research catalog](https://github.com/styayur/V2Wpro/blob/43cbe696592ce7bbab17140cbb8c6fc6a07478e9/examples/kinetic-modules.json) · [MIT notice](licenses/V2Wpro-kinetic-MIT.txt)
 
-Jielliuq 0.2.0 (AGPL-3.0-only), finite imported-world motion. Corresponding source and build instructions: https://github.com/styayur/Jielliuq/tree/v0.2.0/integration
+Jielliuq 0.3.0 (AGPL-3.0-only), finite imported-world motion. Corresponding source and build instructions: https://github.com/styayur/Jielliuq/tree/v0.3.0/integration

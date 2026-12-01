@@ -1,0 +1,14 @@
+# Jielliuq 0.3.0
+
+> Fixed-step, headless surface-flight kernel for one body in finite static triangle worlds. Three.js powers the browser adapter and flight lab. Licensed AGPL-3.0-only.
+
+## Start here
+- [First project and templates](https://styayur.github.io/Jielliuq/guide.md)
+- [Versioned API and configuration](https://github.com/styayur/Jielliuq/blob/v0.3.0/docs/API.md)
+- [Command JSON Schema](https://github.com/styayur/Jielliuq/blob/v0.3.0/schema/command.json)
+- [Agent instructions](https://github.com/styayur/Jielliuq/blob/v0.3.0/AGENTS.md)
+- [Real model observations, decisions and replay](https://styayur.github.io/Jielliuq/evidence/model.json)
+- [Single-Spark deployment](https://github.com/styayur/Jielliuq/tree/v0.3.0/deployment/dgx-spark)
+- [Release assets and checksums](https://github.com/styayur/Jielliuq/releases/tag/v0.3.0)
+
+Agents read observeAgent(), choose a bounded input batch, and call step() once per decision. The host supplies episode, tick, command ID and world epoch. Record accepted commands, then verify the replay in a fresh runtime. Keep provider credentials outside client and replay files.

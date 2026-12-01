@@ -1,9 +1,9 @@
 {
   "version": "0.11.0",
-  "sourceCommit": "1c9b4f3afd4a0ff7e4eb7ea14f1d806a171e3e34",
-  "sourceCommitTime": "2026-12-01T10:00:47+08:00",
+  "sourceCommit": "42ed2a7dece867c691966101585c3f00c58d808a",
+  "sourceCommitTime": "2026-12-01T14:04:08+08:00",
   "dirty": false,
-  "sourceUrl": "https://github.com/styayur/Jielliuq/tree/v0.2.0/integration",
+  "sourceUrl": "https://github.com/styayur/Jielliuq/tree/v0.3.0/integration",
   "toolchain": {
     "node": "v26.7.0",
     "platform": "win32",
