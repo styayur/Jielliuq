@@ -1,16 +1,19 @@
-# Skimmer v0.11.0
+# Playable Skimmer integration · Jielliuq 0.2.0
 
-Apply the binary patch to a clean worktree at `2636dcaa7a807c978d745938744dfcfa00758907`. It contains the tested npm tarball, its integrity in the host lockfile, source, attribution and the browser assertion for the actual package path. It changes the game's normal fixed-step entry for two asset digests only. Use `?motion=legacy` for the previous path. The host still owns controls, clock, geometry, shields, camera and scoring.
+Open the [gallery](https://styayur.github.io/Jielliuq/skimmer/?course=gallery) or [helix](https://styayur.github.io/Jielliuq/skimmer/?course=helix), start the flight, and press Space to request surface capture. A second press releases the pilot's request, including after an automatic recovery. Keyboard, camera, gamepad, HUD and shield remain Skimmer's. The bounded package path is selected by immutable SHA-256 identities for the gallery, helix and original #96 S-curve. Other assets keep the host path. Add `&motion=legacy` for comparison.
+
+The patch applies to upstream Skimmer-Scraper v0.11.0 at `2636dcaa7a807c978d745938744dfcfa00758907`. It contains the release tgz, host lockfile, static assets and corresponding source changes. The release ZIP is an already-built static site. Serve it through localhost or HTTPS.
 
 ```sh
-git worktree add --detach ../skimmer-genesis 2636dcaa7a807c978d745938744dfcfa00758907
-cd ../skimmer-genesis
-git am --3way /path/to/Jielliuq/integration/skimmer-v0.11.0.patch
+git worktree add --detach ../skimmer-jielliuq 2636dcaa7a807c978d745938744dfcfa00758907
+cd ../skimmer-jielliuq
+git apply --index /path/to/Jielliuq/integration/skimmer-v0.11.0.patch
+git commit -m "Apply Jielliuq 0.2 finite-world integration"
 npm ci
 npm run typecheck
 npm run build
 npx playwright install chromium
-npx playwright test surface-patch-glide -g "gallery with procedural"
+npx playwright test surface-patch-glide -g "gallery with procedural|helix with kite-w"
 ```
 
-The development worktree commit was `67fba72437876d21a8d98d6a1b8d69cd10ac76ec`. Applying the patch can produce a different commit ID with identical contents. The fitted gallery and #96 use the same package tarball as the GitHub Release. The gallery report includes the GLB hash, controlled input edges and resulting motion. The browser test additionally observes the package version in the live document after the imported game has stepped. The game branch and package are distributed here as a patch; the upstream default branch retains its original controller.
+Build Jielliuq with `npm ci`, `npm run build`, `npm run build:lab`. From its repository root, run `python scripts/release.py --skimmer ../skimmer-jielliuq` after building the patched, committed host. This packages the core, Lab and playable Skimmer, checks vendor package equivalence, and adds the game to modelscope-upload/skimmer. Source and licenses for the upstream game are in its v0.11.0 repository and bundled notices.

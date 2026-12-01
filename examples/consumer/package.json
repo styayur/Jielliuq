@@ -1,0 +1,12 @@
+{
+  "name": "jielliuq-consumer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node consumer.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

@@ -1,3 +1,4 @@
+import type { MotionConfig } from '../config.js';
 import { Euler, Quaternion, Vector3 } from 'three';
 import type { Vec3 } from '../core/math.js';
 import type { SurfaceProvider, SurfaceQuery } from '../world/worldTypes.js';
@@ -9,6 +10,8 @@ export const glideTuning = Object.freeze({
   captureSeconds: 2, reacquireSeconds: 0.36, followingAcceleration: 230,
 });
 export interface GlideContext {
+  config?:Readonly<MotionConfig>;
+  onCaptureReject?:(reason:'BRAKING_LIMIT'|'TURN_LIMIT'|'NO_CLEAR_PATH')=>void;
   world: SurfaceProvider;
   worldUp: Vec3;
   bodyRadius: number;
@@ -74,9 +77,9 @@ export function clearChord(ctx: GlideContext, a: Vector3, b: Vector3, start: num
 export function supported(plan: SurfaceTrajectory, elapsed: number, ctx: GlideContext) {
   const finish = sampleTrajectory(plan, plan.duration).position
     .addScaledVector(plan.surfaceVelocity, elapsed - plan.duration);
-  const hit = ctx.world.queryGlide?.(finish, glideTuning.clearance + 1);
+  const hit = ctx.world.queryGlide?.(finish, (ctx.config?.clearance ?? glideTuning.clearance) + 1);
   return hasFrame(hit) && hit.surfaceId === plan.surfaceId && hit.contact.geometryId === plan.geometryId &&
-    vec(hit.contact.normal).dot(plan.normal) > 0.94 && Math.abs(hit.distance - glideTuning.clearance) < 0.85 &&
+    vec(hit.contact.normal).dot(plan.normal) > 0.94 && Math.abs(hit.distance - (ctx.config?.clearance ?? glideTuning.clearance)) < 0.85 &&
     vec(finish).sub(hit.point).dot(plan.normal) > 0.97 * hit.distance;
 }
 function valid(plan: SurfaceTrajectory | null, ctx: GlideContext) {
@@ -124,11 +127,11 @@ function directions(flight: FlightState, frame: Contact, ctx: GlideContext) {
 export function planRedirect(flight: FlightState, ctx: GlideContext): SurfaceTrajectory | null {
   const velocity = vec(flight.velocity), speed = velocity.length();
   if (!(speed > 1)) return null;
-  const acceleration = ctx.acceleration ?? glideTuning.acceleration;
+  const acceleration = ctx.acceleration ?? ctx.config?.captureAcceleration ?? glideTuning.acceleration;
   const heading = velocity.clone().normalize();
   const radius = speed * speed / acceleration;
   const stop = speed * speed / (2 * acceleration);
-  const reach = Math.min(speed * 1.4, Math.max(speed * 0.65, radius + stop + speed / glideTuning.planningHz + glideTuning.clearance + ctx.bodyRadius));
+  const reach = Math.min(speed * 1.4, Math.max(speed * 0.65, radius + stop + speed / glideTuning.planningHz + (ctx.config?.clearance ?? glideTuning.clearance) + ctx.bodyRadius));
   // Short overlapping probes select finite faces ahead even beside a closer floor.
   const span = Math.max(5, reach / 7);
   for (let along = 0; along < reach; along += span) {
@@ -140,19 +143,20 @@ export function planRedirect(flight: FlightState, ctx: GlideContext): SurfaceTra
     const relative = velocity.clone().sub(hit.contact.velocity);
     const inward = -relative.dot(normal);
     if (inward < 0.25 * speed) continue;
-    const gap = vec(flight.position).sub(hit.point).dot(normal) - glideTuning.clearance;
+    const gap = vec(flight.position).sub(hit.point).dot(normal) - (ctx.config?.clearance ?? glideTuning.clearance);
     const emergency = gap / inward <= 0.55;
-    const limit = emergency ? ctx.acceleration ?? glideTuning.emergencyAcceleration : acceleration;
-    if (gap < inward * inward / (2 * limit)) return null;
+    const limit = emergency ? ctx.acceleration ?? ctx.config?.emergencyAcceleration ?? glideTuning.emergencyAcceleration : acceleration;
+    if (gap < inward * inward / (2 * limit)) {ctx.onCaptureReject?.('BRAKING_LIMIT');continue;}
     const duration = 2 * gap / inward;
     for (const { direction } of directions(flight, hit, ctx)) {
       for (const retention of emergency ? [1, 0.72, 0.48] : [1]) {
         const endVelocity = direction.clone().multiplyScalar(relative.length() * retention).add(hit.contact.velocity);
         const plan = trajectory(flight, hit, limit, [[endVelocity, duration]]);
         if (plan && valid(plan, ctx)) return plan;
+        ctx.onCaptureReject?.(plan?'NO_CLEAR_PATH':'TURN_LIMIT');
       }
     }
-    return null;
+    // Continue probing for other reachable faces.
   }
   return null;
 }
@@ -161,11 +165,11 @@ export function planRedirect(flight: FlightState, ctx: GlideContext): SurfaceTra
  * inward, then remove its normal velocity at the stand-off distance. */
 export function planMagnetic(flight: FlightState, ctx: GlideContext) {
   const position = vec(flight.position), velocity = vec(flight.velocity);
-  const speed = velocity.length(), limit = ctx.acceleration ?? glideTuning.acceleration;
+  const speed = velocity.length(), limit = ctx.acceleration ?? ctx.config?.captureAcceleration ?? glideTuning.acceleration;
   if (speed < 1) return null;
   const heading = velocity.clone().normalize(), up = vec(ctx.worldUp);
   const side = new Vector3(1, 0, 0).applyEuler(new Euler(flight.attitude.pitch, flight.attitude.yaw, flight.attitude.roll, 'YXZ'));
-  const reach = Math.min(38, glideTuning.clearance + speed * 0.16 + speed * speed / (4 * limit));
+  const reach = Math.min(38, (ctx.config?.clearance ?? glideTuning.clearance) + speed * 0.16 + speed * speed / (4 * limit));
   const input = ctx.input ?? flight.control;
   if (input.yaw + input.roll > 0) side.negate();
   for (const axis of [side, side.clone().negate(), up, up.clone().negate()]) {
@@ -176,7 +180,7 @@ export function planMagnetic(flight: FlightState, ctx: GlideContext) {
     const face = ctx.world.queryGlide?.(vec(hit.point).lerp(position, 0.06), reach * 0.12);
     if (!hasFrame(face) || face.surfaceId !== hit.surfaceId) continue;
     const n = vec(face.contact.normal), relative = velocity.clone().sub(face.contact.velocity);
-    const gap = position.clone().sub(face.point).dot(n) - glideTuning.clearance;
+    const gap = position.clone().sub(face.point).dot(n) - (ctx.config?.clearance ?? glideTuning.clearance);
     if (gap < 1 || gap > reach || Math.abs(relative.dot(n)) > 0.35 * speed) continue;
     const tangent = relative.clone().projectOnPlane(n).normalize();
     const duration = Math.max(0.22, Math.sqrt(2.5 * gap / limit));
@@ -195,7 +199,7 @@ export function planEscape(flight: FlightState, ctx: GlideContext) {
   const velocity = vec(flight.velocity), speed = velocity.length();
   if (speed < 1) return null;
   const position = vec(flight.position), heading = velocity.clone().normalize();
-  const limit = ctx.acceleration ?? glideTuning.emergencyAcceleration;
+  const limit = ctx.acceleration ?? ctx.config?.emergencyAcceleration ?? glideTuning.emergencyAcceleration;
   for (const look of [0.10, 0.20, 0.32]) {
     const probe = position.clone().addScaledVector(velocity, look);
     const hit = ctx.world.queryGlideAhead?.(probe, speed * 0.16 + ctx.bodyRadius, look, true);
@@ -209,7 +213,7 @@ export function planEscape(flight: FlightState, ctx: GlideContext) {
       if (!plan) continue;
       plan.escape = true;
       const end = sampleTrajectory(plan, plan.duration).position;
-      if (!ctx.world.queryNearest(end, glideTuning.clearance + ctx.bodyRadius) && valid(plan, ctx)) return plan;
+      if (!ctx.world.queryNearest(end, (ctx.config?.clearance ?? glideTuning.clearance) + ctx.bodyRadius) && valid(plan, ctx)) return plan;
     }
   }
   return null;
@@ -222,9 +226,9 @@ export function planTransfer(flight: FlightState, wall: SurfaceQuery, ctx: Glide
   const normal = vec(wall.contact.normal), surfaceVelocity = vec(wall.contact.velocity);
   const relative = vec(flight.velocity).sub(surfaceVelocity);
   const heading = relative.clone().projectOnPlane(normal).normalize();
-  const speed = relative.dot(heading), acceleration = ctx.acceleration ?? glideTuning.acceleration;
+  const speed = relative.dot(heading), acceleration = ctx.acceleration ?? ctx.config?.captureAcceleration ?? glideTuning.acceleration;
   if (speed < 12) return null;
-  const clearance = glideTuning.clearance;
+  const clearance = (ctx.config?.clearance ?? glideTuning.clearance);
   // Look over and slightly behind the front face. Reject gaps by checking both
   // incident faces at the computed edge, independently of their triangle IDs.
   for (const look of [0.85, 0.55, 0.30, 0.15]) {

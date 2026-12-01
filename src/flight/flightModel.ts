@@ -110,7 +110,7 @@ export const stepFlight = (
 
   const input = normalizeInput(rawInput);
   const precision = settings?.profile === 'precision';
-  const gain = precision ? clamp(FLIGHT.cruiseSpeed / state.speed, 0.72, 1.05) : 1;
+  const gain = precision ? clamp((settings?.cruiseSpeed ?? FLIGHT.cruiseSpeed) / state.speed, 0.72, 1.05) : 1;
   const controlRate = (current: number, target: number): number =>
     approach(current, target, (target === 0 ? FLIGHT.controlRelease : FLIGHT.controlAttack) * dt);
 
@@ -130,13 +130,13 @@ export const stepFlight = (
   let pitch = state.attitude.pitch + control.pitch * FLIGHT.pitchRate * dt * gain;
   pitch = precision ? Math.atan2(Math.sin(pitch), Math.cos(pitch)) : clamp(pitch, -FLIGHT.pitchLimit, FLIGHT.pitchLimit);
 
-  const speedRatio = state.speed / FLIGHT.cruiseSpeed;
+  const speedRatio = state.speed / (settings?.cruiseSpeed ?? FLIGHT.cruiseSpeed);
   const bankTurn = precision && !settings!.autoCoordinate ? 0 : Math.sin(roll) * FLIGHT.bankTurnRate * clamp(speedRatio, 0.45, 1.35);
   const yaw = state.attitude.yaw + (control.yaw * FLIGHT.yawRate * gain + bankTurn) * dt;
   const attitude: Attitude = { pitch, roll, yaw };
   const forward = forwardFromAttitude(attitude);
 
-  const targetSpeed = (input.boost ? FLIGHT.boostSpeed : FLIGHT.cruiseSpeed) -
+  const targetSpeed = (input.boost ? (settings?.boostSpeed ?? FLIGHT.boostSpeed) : (settings?.cruiseSpeed ?? FLIGHT.cruiseSpeed)) -
     forward.y * FLIGHT.gravityAlongNose;
   const speed = clamp(
     state.speed + (targetSpeed - state.speed) * (1 - Math.exp(-FLIGHT.speedResponse * dt)),

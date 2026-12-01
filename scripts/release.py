@@ -1,4 +1,5 @@
 """Package already-built release artifacts. Run from the repository root."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -6,6 +7,9 @@ import shutil
 import subprocess
 import zipfile
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--skimmer', type=Path, required=True, help='Patched Skimmer checkout with a completed dist build')
+host = parser.parse_args().skimmer.resolve()
 version = json.loads(Path('package.json').read_text())['version']
 out = Path('release')
 out.mkdir(exist_ok=True)
@@ -16,15 +20,30 @@ site = Path('modelscope-upload')
 for required in ['index.html', 'README.txt', 'LICENSE.txt', 'worlds/glide-gallery.glb']:
     if not (site / required).is_file():
         raise ValueError(f'Missing {required}')
-with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as bundle:
-    for path in sorted(site.rglob('*')):
-        if path.is_file():
-            entry = zipfile.ZipInfo(path.relative_to(site).as_posix(), (2026, 11, 30, 0, 0, 0))
-            entry.create_system = 3
-            entry.external_attr = 0o100644 << 16
-            bundle.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+
+def archive_tree(root, destination, paths):
+    with zipfile.ZipFile(destination, 'w') as bundle:
+        for path in sorted(paths):
+            if path.is_file():
+                entry = zipfile.ZipInfo(path.relative_to(root).as_posix(), (2026, 12, 1, 0, 0, 0))
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                bundle.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+
+vendor = host / 'vendor' / tarball.name
+if vendor.read_bytes() != tarball.read_bytes():
+    raise ValueError('Skimmer vendor tarball differs from release')
+build = json.loads((host / 'dist/build-info.json').read_text())
+revision = subprocess.check_output(['git','rev-parse','HEAD'],cwd=host,text=True).strip()
+if build['sourceCommit'] != revision or build['dirty']:
+    raise ValueError('Rebuild the committed Skimmer worktree')
+archive_tree(site, archive, (p for p in site.rglob('*') if p.relative_to(site).parts[0] != 'skimmer'))
+game = out / f'skimmer-jielliuq-{version}.zip'
+archive_tree(host / 'dist', game, (host / 'dist').rglob('*'))
+# Vite empties modelscope-upload on a full production build.
+shutil.copytree(host / 'dist', site / 'skimmer', dirs_exist_ok=True)
 patch = out / 'skimmer-v0.11.0.patch'
 shutil.copyfile('integration/skimmer-v0.11.0.patch', patch)
-manifest = ''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in [tarball, archive, patch])
+manifest = ''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in [tarball, archive, game, patch])
 (out / 'SHA256SUMS.txt').write_bytes(manifest.encode('ascii'))
 print(manifest)

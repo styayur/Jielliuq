@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createStaticWorld,sceneColliders} from 'jielliuq/three';
 import {createRuntime,NEUTRAL_INPUT} from 'jielliuq';
@@ -16,7 +16,12 @@ function batch(surface,ticks){
 }
 batch('capture',120);batch('none',36);
 const result=batch('release',120);
-assert.equal(result.blocked,'COLLISION');assert.equal(result.tick,181);
+assert.equal(result.blocked,undefined);
+const runout=batch('none',120);
+assert.equal(runout.blocked,undefined);
+assert.equal(sim.observe().phase,'FLIGHT');
+const handoff=runout.events.find(event=>event.phase==='FLIGHT')??result.events.find(event=>event.phase==='FLIGHT');
+assert.ok(handoff);
 const replay=sim.exportReplay();
 assert.equal(sim.runReplay(replay).ok,true);
-await writeFile('acceptance/gallery-early-release.json',JSON.stringify({course:'gallery',replay})+'\n');
+console.log(JSON.stringify({requestedAt:156,handoff:handoff.tick,finalTick:sim.observe().tick,blocked:false}));

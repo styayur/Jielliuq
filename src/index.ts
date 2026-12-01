@@ -6,4 +6,5 @@ export * from './flight/flightModel.js';
 export * from './flight/surfaceGlide.js';
 export { DEFAULT_CONTROLS } from './flight/controlSettings.js';
 export { glideTuning } from './flight/surfaceTrajectory.js';
-export type { SurfaceProvider, SurfaceQuery } from './world/worldTypes.js';
+export type { SurfaceProvider, SurfaceQuery, SweepHit } from './world/worldTypes.js';
+export * from './config.js';

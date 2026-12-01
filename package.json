@@ -1,6 +1,6 @@
 {
   "name": "jielliuq",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Fixed-step surface flight for finite static Three.js worlds",
   "license": "AGPL-3.0-only",
   "type": "module",
@@ -33,12 +33,12 @@
   },
   "dependencies": {
     "three": "0.187.0",
-    "three-mesh-bvh": "0.9.18"
+    "three-mesh-bvh": "0.9.18",
+    "@types/three": "0.187.0"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
-    "@types/three": "0.187.0",
     "typescript": "7.0.2",
     "vite": "8.3.8",
     "vitest": "5.1.0"

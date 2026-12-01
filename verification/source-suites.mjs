@@ -19,5 +19,5 @@ try{
  const path=resolve(tmp,'vitest.config.mjs');writeFileSync(path,config);
  const r=spawnSync(process.execPath,[resolve(host,'node_modules/vitest/vitest.mjs'),'run','--config',path,
    ...['fixedStep','flightModel','surfaceTrajectory','surfacePatchGraph'].map(s=>'tests/unit/'+s+'.test.ts'),
-   '--reporter=json','--outputFile='+resolve(process.argv[3])],{cwd:host,stdio:'inherit'});process.exitCode=r.status??1;
+   ...process.argv.slice(4),'--reporter=json','--outputFile='+resolve(process.argv[3])],{cwd:host,stdio:'inherit'});process.exitCode=r.status??1;
 }finally{rmSync(tmp,{recursive:true});}

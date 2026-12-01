@@ -1,0 +1,256 @@
+{
+  "lab": {
+    "url": "http://127.0.0.1:4287",
+    "version": "0.2.0",
+    "browser": "158.0.8127.37",
+    "results": [
+      {
+        "course": "wall",
+        "tick": 202,
+        "events": [
+          {
+            "tick": 1,
+            "code": "CAPTURE",
+            "phase": "ARMED"
+          },
+          {
+            "tick": 1,
+            "code": "PHASE_CHANGE",
+            "phase": "REDIRECT"
+          },
+          {
+            "tick": 103,
+            "code": "PHASE_CHANGE",
+            "phase": "ATTACHING",
+            "surfaceId": "wall"
+          },
+          {
+            "tick": 104,
+            "code": "PHASE_CHANGE",
+            "phase": "GLIDING",
+            "surfaceId": "wall"
+          },
+          {
+            "tick": 157,
+            "code": "RELEASE",
+            "phase": "DETACHING"
+          },
+          {
+            "tick": 187,
+            "code": "PHASE_CHANGE",
+            "phase": "FLIGHT"
+          }
+        ],
+        "source": "6457715040ea9a3d859e3796f25ad913213eec91a6c973e036101ae214fa22fc",
+        "world": "c4800fe3526a66ae19693381f869d6923d6c8fa0d1baabf694bcd3defa2da4be"
+      },
+      {
+        "course": "gallery",
+        "tick": 376,
+        "events": [
+          {
+            "tick": 1,
+            "code": "CAPTURE",
+            "phase": "ARMED"
+          },
+          {
+            "tick": 1,
+            "code": "PHASE_CHANGE",
+            "phase": "ATTACHING",
+            "surfaceId": "glide-gallery"
+          },
+          {
+            "tick": 22,
+            "code": "PHASE_CHANGE",
+            "phase": "GLIDING",
+            "surfaceId": "glide-gallery"
+          },
+          {
+            "tick": 331,
+            "code": "RELEASE",
+            "phase": "DETACHING"
+          },
+          {
+            "tick": 361,
+            "code": "PHASE_CHANGE",
+            "phase": "FLIGHT"
+          }
+        ],
+        "source": "6457715040ea9a3d859e3796f25ad913213eec91a6c973e036101ae214fa22fc",
+        "world": "1f36308fcee9e0fe932b5ed5091080a82a05249f3c7a3533d57d0e10ac8cc150"
+      }
+    ],
+    "collision": {
+      "tick": 58,
+      "obstruction": {
+        "fraction": 0.8701236001217345,
+        "point": {
+          "x": 0,
+          "y": 0,
+          "z": -1.3411045607369942e-09
+        },
+        "center": {
+          "x": 0,
+          "y": 0,
+          "z": 3.199999998658896
+        },
+        "surfaceId": "wall"
+      }
+    },
+    "errors": [],
+    "http": []
+  },
+  "game": [
+    {
+      "course": "glide-gallery",
+      "preset": "procedural",
+      "seed": 334458,
+      "fixedHz": 120,
+      "inputs": [
+        {
+          "time": 0,
+          "key": "Space"
+        },
+        {
+          "time": 2.749999999999993,
+          "key": "Space"
+        }
+      ],
+      "glbSha256": "af8e104b5bdc5ca998b012e511973b6a473268c9209a8f6ff22aa90114eaece9",
+      "metrics": {
+        "longestGlideM": 172.86960039212127,
+        "gainM": 5.665915058394628,
+        "helixRadians": null,
+        "contactLosses": 0,
+        "minSampledCenterClearanceM": 4.595111260472731,
+        "peakSampledAccelerationMps2": 229.64131536378966,
+        "entrySpeed": 66,
+        "lastSpeed": 66.21099197161247,
+        "shieldImpacts": 0,
+        "beforeRelease": "GLIDING",
+        "end": "FLIGHT",
+        "phases": [
+          {
+            "phase": "FLIGHT",
+            "time": 0
+          },
+          {
+            "phase": "ATTACHING",
+            "time": 0.025
+          },
+          {
+            "phase": "GLIDING",
+            "time": 0.19166666666666665
+          },
+          {
+            "phase": "DETACHING",
+            "time": 2.783333333333326
+          },
+          {
+            "phase": "FLIGHT",
+            "time": 3.033333333333325
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "course": "glide-helix",
+      "preset": "kite-w",
+      "seed": 334458,
+      "fixedHz": 120,
+      "inputs": [
+        {
+          "time": 0,
+          "key": "Space"
+        },
+        {
+          "time": 0,
+          "key": "q-down"
+        },
+        {
+          "time": 0.19166666666666665,
+          "key": "q-up"
+        },
+        {
+          "time": 4.800000000000028,
+          "key": "Space"
+        }
+      ],
+      "glbSha256": "fae558777456ce914e1fb0a74cec3eb2f7cc7aa26b5ef3a2b19784ddf7a7e445",
+      "metrics": {
+        "longestGlideM": 285.09826082495545,
+        "gainM": 82.97959644972438,
+        "helixRadians": 7.572194722607586,
+        "contactLosses": 0,
+        "minSampledCenterClearanceM": 6.023226588161118,
+        "peakSampledAccelerationMps2": 229.95247498048118,
+        "entrySpeed": 66,
+        "lastSpeed": 64.35928464009419,
+        "shieldImpacts": 0,
+        "beforeRelease": "GLIDING",
+        "end": "FLIGHT",
+        "phases": [
+          {
+            "phase": "FLIGHT",
+            "time": 0
+          },
+          {
+            "phase": "ATTACHING",
+            "time": 0.025
+          },
+          {
+            "phase": "GLIDING",
+            "time": 0.4416666666666672
+          },
+          {
+            "phase": "DETACHING",
+            "time": 4.8250000000000295
+          },
+          {
+            "phase": "FLIGHT",
+            "time": 5.083333333333376
+          }
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "playable": [
+    {
+      "course": "gallery",
+      "id": "af8e104b5bdc5ca998b012e511973b6a473268c9209a8f6ff22aa90114eaece9",
+      "engine": "jielliuq/0.2.0",
+      "errors": []
+    },
+    {
+      "course": "helix",
+      "id": "fae558777456ce914e1fb0a74cec3eb2f7cc7aa26b5ef3a2b19784ddf7a7e445",
+      "engine": "jielliuq/0.2.0",
+      "errors": []
+    }
+  ],
+  "upstream": [
+    "uses the world up direction and gives explicit pilot steering priority",
+    "climbs a wall, rounds its convex roof edge and launches with bounded momentum change",
+    "retains a continuous chunk seam and recovers at a gap or concave obstruction",
+    "keeps contact over gently changing finite triangle normals"
+  ],
+  "independentConsumer": {
+    "strict": true,
+    "skipLibCheck": false,
+    "node": "26.7.0",
+    "finalPhase": "GLIDING",
+    "tick": 96
+  },
+  "modelEndpoint": {
+    "status": 401,
+    "completed": false
+  },
+  "releaseManifest": [
+    "7d74292537e7cd52bdd39c311e2188913cf33bbe975bc2765e7c1ba57042a5e1  jielliuq-0.2.0.tgz",
+    "4f5bc30da226de23f936ba9788eae86dc66c931054fa9ab693d4487cb640d2a8  jielliuq-lab-0.2.0.zip",
+    "c520ce7e4ed66df3b3c0fe6dfc94c1744e8cf42b64147f6460333cabd3c24f8d  skimmer-jielliuq-0.2.0.zip",
+    "c5fe7e2e5ade73952b82739f6df4f552ba90f503fcb578b2b4f6852b063cc2d2  skimmer-v0.11.0.patch"
+  ]
+}

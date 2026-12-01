@@ -23,6 +23,9 @@ export async function createStaticWorld(colliders: Collider[], epoch = 1): Promi
     if (!(s.x > 0 && Math.abs(s.x-s.y) < 1e-8 && Math.abs(s.x-s.z) < 1e-8) ||
       !rigid.elements.every((v,i) => Math.abs(v-matrix.elements[i]) < 1e-8)) throw Error('UNSUPPORTED_TRANSFORM');
     const baked = geometry.clone().applyMatrix4(matrix);
+    // Collision consumes the entire declared triangle mesh; drawRange and groups are render metadata.
+    baked.setDrawRange(0,Infinity);
+    baked.clearGroups();
     const positions = baked.getAttribute('position');
     const count = baked.index?.count ?? positions?.count;
     if (!positions || positions.itemSize !== 3 || !count || count % 3) throw Error('INVALID_TRIANGLES');
@@ -43,12 +46,12 @@ export async function createStaticWorld(colliders: Collider[], epoch = 1): Promi
   }
   const fingerprint = await digest(new TextEncoder().encode(JSON.stringify(identities)));
   const queryGlide = (p:Vec3, radius:number) => adapter.queryGlide(p,radius);
-  return Object.freeze({ epoch, fingerprint, queryGlide, queryGlideAhead:queryGlide,
+  const sweepSphere = adapter.sweepSphere.bind(adapter);
+  return Object.freeze({ sweepSphere, epoch, fingerprint, querySurface:(p:Vec3,r:number,id:string)=>adapter.queryGlide(p,r,id), queryGlide, queryGlideAhead:queryGlide,
     queryNearest:(p:Vec3, radius:number) => adapter.queryNearest(p,radius),
     isGlideVolumeCovered:() => true,
     glideChordClear(a:Vec3,b:Vec3,radius:number) {
-      const center = new Vector3().copy(a).lerp(b,0.5);
-      return !adapter.queryNearest(center,radius+center.distanceTo(a)+1e-9);
+      return sweepSphere(a,b,radius)===null;
     }
   });
 }
@@ -68,3 +71,5 @@ export function sceneColliders(root:Object3D, names:readonly string[]): Collider
     throw Error('MISSING_COLLISION_LAYER');
   return result;
 }
+
+export { ChunkedWorldAdapter } from './world/chunkedWorldAdapter.js';

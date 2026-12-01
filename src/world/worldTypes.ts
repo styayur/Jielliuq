@@ -32,7 +32,12 @@ export interface SweptSurfaceContact {
   velocity: Vec3;
 }
 
+export interface SweepHit {
+  fraction:number; surfaceId:string; point:Vec3; center:Vec3;
+}
 export interface SurfaceProvider {
+  querySurface?(position:Vec3,range:number,surfaceId:string):SurfaceQuery|null;
+  sweepSphere?(from:Vec3,to:Vec3,radius:number):SweepHit|null;
   /** True when the whole ball has loaded collision data. */
   isGlideVolumeCovered?(center: Vec3, radius: number): boolean;
   /** Conservative clearance for a short chord, in seconds from the current pose. */

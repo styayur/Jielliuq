@@ -1,83 +1,319 @@
-import * as T from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { VERSION, SOURCE, createRuntime, FixedStepRunner, FLIGHT, NEUTRAL_INPUT } from 'jielliuq';
-import { createStaticWorld, sceneColliders } from 'jielliuq/three';
+import {BoxGeometry} from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {VERSION, SOURCE, commandSchema, createRuntime, FixedStepRunner, FLIGHT, NEUTRAL_INPUT} from 'jielliuq';
+import {createStaticWorld, sceneColliders} from 'jielliuq/three';
+import {showTerrain, updateView, draw, trailLength} from './view.js';
 
-const el=id=>document.getElementById(id);
-el('version').textContent='LAB / '+VERSION+' · 120 Hz';
-const scene=new T.Scene(), camera=new T.PerspectiveCamera(48,1,.1,1400);
-scene.background=new T.Color(0xd9e7df);scene.fog=new T.FogExp2(0xd9e7df,.003);
-const group=new T.Group();scene.add(group);
-const plane=new T.Mesh(new T.ConeGeometry(2.6,8,4).rotateX(-Math.PI/2),
-  new T.MeshStandardMaterial({color:0xff784f,flatShading:true}));scene.add(plane);
-const light=new T.DirectionalLight(0xffffff,2.7);light.position.set(70,100,120);
-scene.add(light,new T.HemisphereLight(0xfff6e3,0x506b70,2));
-const grid=new T.GridHelper(700,70,0x638479,0xacbeb3);grid.position.y=-28;scene.add(grid);
-const runner=new FixedStepRunner(FLIGHT.fixedDt);
-let renderer,sim,initial,playing=false,sequence=0,last=0,loadId=0,history=[],course='wall',pending='none';
-const status=text=>{el('status').textContent=text;};
-try {renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));el('viewport').append(renderer.domElement);}
-catch {status('WebGL2 不可用。遥测、控制与回放仍可运行。');}
-function pause(){playing=false;pending='none';runner.reset();el('play').textContent='运行';}
-function setPlaying(){playing=true;last=performance.now();el('play').textContent='暂停';}
-function update(){
-  const o=sim.observe(),p=o.flight.position;plane.position.copy(p);
-  plane.rotation.set(o.flight.attitude.pitch,o.flight.attitude.yaw,o.flight.attitude.roll,'YXZ');
-  camera.position.copy(plane.position).add(new T.Vector3(25,19,31));camera.lookAt(p.x,p.y,p.z);
-  el('phase').textContent=o.phase;
-  const meters=x=>x==null?'—':x.toFixed(2)+' m';
-  const values=[['Tick',o.tick],['速度',o.flight.speed.toFixed(2)+' m/s'],['中心距离',meters(o.contact?.distance)],
-    ['机体净空',meters(o.clearance)],['约束误差',meters(o.constraintError)],['参数',o.profile+' · 3.2 m']];
-  el('telemetry').replaceChildren(...values.map(([key,value])=>{const row=document.createElement('div');
-    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;row.append(dt,dd);return row;}));
-  el('events').replaceChildren(...history.slice(-12).reverse().map(e=>{const li=document.createElement('li');li.textContent=e.tick+' · '+e.code+' / '+e.phase;return li;}));
+const el = id => document.getElementById(id);
+const status = message => { el('status').textContent = message; };
+el('version').textContent = 'LAB / ' + VERSION + ' · ' + Math.round(1 / FLIGHT.fixedDt) + ' Hz';
+
+const runner = new FixedStepRunner(FLIGHT.fixedDt);
+const keys = new Set();
+let session, requestId = 0, busy = false, playing = false, lastFrame = 0;
+let pending = 'none', inspect = false, located = null, dirty = true;
+const setText = (id, value) => { if (el(id).textContent !== value) el(id).textContent = value; };
+const meters = n => Number.isFinite(n) ? n.toFixed(2) + ' m' : '—';
+
+for (const [id, label] of Object.entries({tick: 'Tick', distance: '中心距离', clearance: '机体净空',
+  target: '目标中心距', radius: '机体半径', error: '约束误差', surface: '接触表面', blocked: '阻挡', profile: '配置'})) {
+  const row = document.createElement('div'), term = document.createElement('dt'), value = document.createElement('dd');
+  term.textContent = label;
+  value.id = id;
+  row.append(term, value);
+  el('telemetry').append(row);
 }
-async function load(name){
-  const id=++loadId;pause();sim=undefined;
-  const colliders=name==='wall'?[{id:'wall',geometry:new T.BoxGeometry(650,650,.12).translate(0,0,-.06)}]:
-    sceneColliders((await new GLTFLoader().loadAsync('./worlds/glide-gallery.glb')).scene,['glide-gallery']);
-  const world=await createStaticWorld(colliders);if(id!==loadId)return;
-  while(group.children.length){const child=group.children[0];group.remove(child);child.geometry.dispose();child.material.dispose();}
-  for(const collider of colliders){
-    const mesh=new T.Mesh(collider.geometry,new T.MeshStandardMaterial({color:0x678e83,side:T.DoubleSide,flatShading:true}));
-    if(collider.matrix)mesh.applyMatrix4(collider.matrix);
-    group.add(mesh);
-    const edges=new T.LineSegments(new T.EdgesGeometry(mesh.geometry,1),new T.LineBasicMaterial({color:0x315d55}));edges.applyMatrix4(mesh.matrix);group.add(edges);
+
+function refresh() {
+  dirty = true;
+  if (!session) return;
+  const {state, trail, events} = session;
+  setText('phase', state.phase);
+  setText('speed', state.flight.speed.toFixed(1) + ' m/s');
+  updateView(state, inspect, trail, located?.point);
+  if (!inspect) return;
+  setText('tick', String(state.tick));
+  setText('distance', meters(state.contact?.distance));
+  setText('clearance', meters(state.clearance));
+  setText('error', meters(state.constraintError));
+  setText('radius', meters(state.config?.bodyRadius ?? (state.contact && state.contact.distance - state.clearance)));
+  setText('target', meters(state.config?.clearance));
+  setText('profile', state.profile);
+  setText('surface', state.contact?.surfaceId ?? '—');
+  const hit = state.obstruction;
+  setText('blocked', hit ? hit.surfaceId + ' · ' + (hit.fraction * 100).toFixed(1) + '%' : '—');
+  if (session.renderedEvents !== events.length) {
+    const list = el('events');
+    if (!session.renderedEvents) list.replaceChildren();
+    for (let i = session.renderedEvents ?? 0; i < events.length; i++) {
+      const button = document.createElement('button');
+      const {event, point} = events[i];
+      button.textContent = event.tick + ' · ' + event.code + ' / ' + event.phase;
+      button.dataset.index = String(i);
+      button.disabled = !point;
+      const item = document.createElement('li');
+      item.append(button);
+      list.prepend(item);
+    }
+    session.renderedEvents = events.length;
   }
-  course=name;initial={episodeId:name,seed:11,spawn:{position:name==='wall'?{x:0,y:0,z:42}:{x:0,y:8.599486291408539,z:112},yaw:0,speed:name==='wall'?84:66}};
-  sim=createRuntime({world,initial});reset();
 }
-function reset(){if(!sim)return;pause();sim.reset(initial);history=[];sequence=0;status(renderer?'':'WebGL2 不可用。遥测与回放仍可运行。');el('yaw').value=0;update();}
-function act(surface='none',ticks=1){
-  if(!sim)return;const o=sim.observe();
-  const result=sim.step({schemaVersion:'0.1',episodeId:o.episodeId,worldEpoch:o.worldEpoch,expectedTick:o.tick,
-    commandId:'lab-'+o.tick+'-'+(++sequence),ticks,input:{...NEUTRAL_INPUT,yaw:Number(el('yaw').value),surface}});
-  if(result.ok){history.push(...result.events);if(result.blocked){pause();status(result.blocked);}}else{pause();status(result.error.message);}
+
+function pause() {
+  playing = false;
+  pending = 'none';
+  runner.reset();
+  keys.clear();
+  setText('play', '开始飞行');
 }
-function save(name,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));
-  const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-el('course').onchange=e=>load(e.target.value).catch(e=>status(e.message));
-for(const action of ['capture','release']) el(action).onclick=()=>{
-  if(!sim)return;
-  if(playing)pending=action;
-  else {act(action);update();}
+function togglePlay() {
+  if (busy || !session) return;
+  if (playing) return pause();
+  playing = true;
+  lastFrame = performance.now();
+  setText('play', '暂停');
+  el('viewport').focus({preventScroll: true});
+}
+function clearLocation() {
+  located?.button.removeAttribute('aria-current');
+  located = null;
+  el('follow').hidden = true;
+}
+el('events').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button || !session) return;
+  clearLocation();
+  located = {point: session.events[Number(button.dataset.index)].point, button};
+  button.setAttribute('aria-current', 'true');
+  el('follow').hidden = false;
+  refresh();
 };
-el('step').onclick=()=>{pause();if(sim){act();update();}};
-el('play').onclick=()=>{if(sim){if(playing)pause();else setPlaying();}};el('reset').onclick=reset;
-el('record').onclick=()=>sim&&save('jielliuq-input.json',{course,replay:sim.exportReplay()});
-el('report').onclick=()=>sim&&save('jielliuq-report.json',{course,version:VERSION,source:SOURCE,runtime:navigator.userAgent,state:sim.observe(),events:history});
-el('file').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());
-  if(!['wall','gallery'].includes(data.course))throw Error('未知场景');
-  if(data.course!==course){el('course').value=data.course;await load(data.course);}pause();
-  const result=sim.runReplay(data.replay);if(!result.ok)throw Error(result.error.code+' '+result.error.message);
-  history=data.replay.commands.flatMap(c=>c.receipt.events);sequence=data.replay.commands.length;update();status('回放已核对至 tick '+result.tick);
-}catch(e){status(e.message);}finally{el('file').value='';}};
-el('failure').onclick=()=>{if(!sim)return;pause();history=[];sim.reset({...initial,episodeId:'timeout',spawn:{...initial.spawn,position:{x:1200,y:0,z:42}}});
-  act('capture',120);act('none',120);const replay=sim.exportReplay();const result=sim.runReplay(replay);update();
-  status(result.ok?'已重放捕获超时 · '+history.at(-1)?.code:result.error.message);};
-function frame(now){
-  if(sim && playing){runner.advance((now-last)/1000,()=>{if(!playing)return false;const action=pending;pending='none';act(action);});update();}
-  last=now;if(renderer){const {clientWidth:w,clientHeight:h}=el('viewport');if(renderer.domElement.clientWidth!==w || renderer.domElement.width!==Math.round(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(h*renderer.getPixelRatio())){
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}renderer.render(scene,camera);}requestAnimationFrame(frame);
+el('follow').onclick = () => { clearLocation(); refresh(); };
+function toggleInspect() {
+  inspect = !inspect;
+  if (!inspect) {
+    clearLocation();
+    if (el('diagnostics').contains(document.activeElement)) el('inspect').focus();
+  }
+  el('diagnostics').hidden = !inspect;
+  el('inspect').setAttribute('aria-expanded', String(inspect));
+  refresh();
 }
-load('wall').catch(e=>status(e.message));requestAnimationFrame(frame);
+el('inspect').onclick = toggleInspect;
+new ResizeObserver(() => { dirty = true; }).observe(el('viewport'));
+
+async function getCourse(name) {
+  if (!['wall', 'gallery'].includes(name)) throw Error('未知场景');
+  if (session?.course.name === name) return session.course;
+  const wall = name === 'wall';
+  const colliders = wall ? [{id: 'wall', geometry: new BoxGeometry(650, 650, .12).translate(0, 0, -.06)}] :
+    sceneColliders((await new GLTFLoader().loadAsync('./worlds/glide-gallery.glb')).scene, ['glide-gallery']);
+  const world = await createStaticWorld(colliders);
+  const initial = {episodeId: name, seed: 11, spawn: {position: wall ? {x: 0, y: 0, z: 42} :
+    {x: 0, y: 8.599486291408539, z: 112}, yaw: 0, speed: wall ? 84 : 66}};
+  return {name, initial, colliders, world};
+}
+
+function makeSession(course, config, initial = course.initial) {
+  const sim = createRuntime({world: course.world, initial, config});
+  const state = sim.observe();
+  return {course, sim, config, state, events: [], trail: [state.flight.position], sequence: 0};
+}
+function check(result) {
+  if (!result.ok) throw Error(result.error.code + ' · ' + result.error.message);
+  return result;
+}
+function appendPoint(trail, point) {
+  trail.push(point);
+  if (trail.length > trailLength) trail.shift();
+}
+function restore(candidate, replay) {
+  check(candidate.sim.runReplay(replay));
+  const verified = candidate.sim.exportReplay();
+  let point = verified.initial.spawn.position;
+  candidate.trail = [point];
+  candidate.importedIds = new Set();
+  for (const {command, receipt, trace} of verified.commands) {
+    candidate.importedIds.add(command.commandId);
+    // A blocked tick may emit an event at the previous committed position.
+    const before = point;
+    for (const sample of trace) {
+      point = {x: sample[0], y: sample[1], z: sample[2]};
+      appendPoint(candidate.trail, point);
+    }
+    for (const event of receipt.events) {
+      const sample = trace[event.tick - command.expectedTick - 1];
+      candidate.events.push({event, point: sample ? {x: sample[0], y: sample[1], z: sample[2]} : before});
+    }
+  }
+  candidate.sequence = verified.commands.length;
+  candidate.state = candidate.sim.observe();
+}
+function commit(candidate) {
+  if (candidate.course !== session?.course) showTerrain(candidate.course.colliders, candidate.course.name);
+  session = candidate;
+  el('yaw').value = 0;
+  el('course').value = session.course.name;
+  clearLocation();
+  refresh();
+}
+function setBusy(value) {
+  busy = value;
+  for (const id of ['play', 'step', 'reset', 'capture', 'release', 'failure']) el(id).disabled = value || !session;
+}
+
+// All scene changes and file reads share one generation, including rejected requests.
+async function replaceSession(getCandidate) {
+  const id = ++requestId;
+  pause();
+  setBusy(true);
+  status('加载中…');
+  try {
+    const {candidate, message} = await getCandidate(() => id === requestId);
+    if (id !== requestId) return;
+    commit(candidate);
+    status(message);
+  } catch (error) {
+    if (id !== requestId) return;
+    if (session) el('course').value = session.course.name;
+    status('载入失败 · ' + error.message);
+  } finally {
+    if (id === requestId) setBusy(false);
+  }
+}
+function load(name) {
+  return replaceSession(async current => {
+    const course = await getCourse(name);
+    return current() ? {candidate: makeSession(course), message: ''} : {};
+  });
+}
+el('course').onchange = () => load(el('course').value);
+el('file').onchange = () => {
+  const file = el('file').files[0];
+  el('file').value = '';
+  if (!file) return;
+  replaceSession(async current => {
+    const data = JSON.parse(await file.text());
+    if (!current()) return {};
+    const course = await getCourse(data.course);
+    if (!current()) return {};
+    const candidate = makeSession(course, data.config);
+    restore(candidate, data.replay);
+    return {candidate, message: '回放已核对至 tick ' + candidate.state.tick};
+  });
+};
+
+function commandFor(target, input, ticks = 1) {
+  const {episodeId, worldEpoch, tick} = target.state;
+  let commandId;
+  do { commandId = 'lab-' + tick + '-' + (++target.sequence); } while (target.importedIds?.has(commandId));
+  return {schemaVersion: commandSchema.properties.schemaVersion.const, episodeId, worldEpoch, expectedTick: tick,
+    commandId, ticks, input};
+}
+function axis(positive, negative) {
+  return Number(positive.some(key => keys.has(key))) - Number(negative.some(key => keys.has(key)));
+}
+function step(surface = 'none') {
+  if (busy || !session) return false;
+  const yaw = keys.has('KeyQ') || keys.has('KeyE') ? axis(['KeyQ'], ['KeyE']) : Number(el('yaw').value);
+  const input = {surface, pitch: axis(['KeyS', 'ArrowDown'], ['KeyW', 'ArrowUp']),
+    roll: axis(['KeyA', 'ArrowLeft'], ['KeyD', 'ArrowRight']), yaw,
+    boost: keys.has('ShiftLeft') || keys.has('ShiftRight')};
+  try {
+    const result = check(session.sim.step(commandFor(session, input)));
+    session.state = session.sim.observe();
+    const point = session.state.flight.position;
+    if (result.executed) appendPoint(session.trail, point);
+    for (const event of result.events) session.events.push({event, point});
+    if (!result.blocked) return true;
+    status(result.blocked + ' · 已暂停于 tick ' + session.state.tick);
+  } catch (error) {
+    status(error.message);
+  }
+  pause();
+  return false;
+}
+function surface(action) {
+  if (busy || !session) return;
+  if (playing) pending = action;
+  else { step(action); refresh(); }
+}
+el('capture').onclick = () => surface('capture');
+el('release').onclick = () => surface('release');
+el('play').onclick = togglePlay;
+el('step').onclick = () => {
+  if (playing) pause();
+  step();
+  refresh();
+};
+el('reset').onclick = () => {
+  pause();
+  commit(makeSession(session.course, session.config));
+  status('');
+};
+
+const movementKeys = new Set(['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight',
+  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+window.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
+      event.target.closest?.('input:not([type=range]), textarea, [contenteditable=true]')) return;
+  const code = event.code;
+  if (event.target.matches?.('select, input[type=range]') && (code.startsWith('Arrow') || code === 'Space')) return;
+  if (movementKeys.has(code)) {
+    if (!busy) keys.add(code);
+  } else if (['KeyI', 'KeyC', 'KeyR', 'Space'].includes(code)) {
+    if (code === 'Space' && event.target.closest?.('button')) return;
+    if (!event.repeat) {
+      if (code === 'KeyI') toggleInspect();
+      if (code === 'Space') togglePlay();
+      if (code === 'KeyC') surface('capture');
+      if (code === 'KeyR') surface('release');
+    }
+  } else return;
+  event.preventDefault();
+});
+window.addEventListener('keyup', event => keys.delete(event.code));
+window.addEventListener('blur', () => keys.clear());
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+
+function save(name, data) {
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+el('record').onclick = () => session && save('jielliuq-input.json', {
+  course: session.course.name, config: session.config, replay: session.sim.exportReplay()});
+el('report').onclick = () => session && save('jielliuq-report.json', {
+  course: session.course.name, version: VERSION, source: SOURCE, runtime: navigator.userAgent,
+  state: session.state, events: session.events.map(({event}) => event)});
+el('failure').onclick = () => replaceSession(async () => {
+  const {course, config} = session;
+  const initial = {...course.initial, episodeId: 'timeout',
+    spawn: {...course.initial.spawn, position: {x: 1200, y: 0, z: 42}}};
+  const candidate = makeSession(course, config, initial);
+  for (const surface of ['capture', 'none']) {
+    check(candidate.sim.step(commandFor(candidate, {...NEUTRAL_INPUT, surface}, 120)));
+    candidate.state = candidate.sim.observe();
+  }
+  restore(candidate, candidate.sim.exportReplay());
+  return {candidate, message: '已重放捕获超时 · ' + candidate.events.at(-1)?.event.code};
+});
+
+function frame(now) {
+  if (playing) {
+    runner.advance((now - lastFrame) / 1000, () => {
+      const action = pending;
+      pending = 'none';
+      return step(action);
+    });
+    lastFrame = now;
+    refresh();
+  }
+  if (dirty) { draw(); dirty = false; }
+  requestAnimationFrame(frame);
+}
+load('wall');
+requestAnimationFrame(frame);

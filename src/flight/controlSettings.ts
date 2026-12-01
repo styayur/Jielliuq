@@ -2,6 +2,7 @@ import { clamp } from '../core/math.js';
 import type { FlightInput } from './flightModel.js';
 
 export interface ControlSettings {
+  cruiseSpeed?:number; boostSpeed?:number;
   profile: 'classic' | 'precision';
   sensitivity: number;
   curve: number;

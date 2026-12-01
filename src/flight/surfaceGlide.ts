@@ -8,6 +8,7 @@ import { clearChord, glideTuning, planEscape, planMagnetic, planRedirect, planTr
 
 type GlidePhase = 'FLIGHT' | 'ARMED' | 'REDIRECT' | 'ATTACHING' | 'GLIDING' | 'TRANSFER' | 'ESCAPE' | 'REACQUIRE' | 'DETACHING' | 'RECOVERY';
 export interface GlideState {
+  captureReason?:'BRAKING_LIMIT'|'TURN_LIMIT'|'NO_CLEAR_PATH';
   phase: GlidePhase;
   time: number;
   normal?: Vec3;
@@ -24,6 +25,7 @@ export interface GlideState {
   normalLead?: number;
   turnRate?: number;
   departureNormalSpeed?: number;
+  retryReleaseAt?:number;
   awaitingPlan?: boolean;
   coast?: { distance: number; since: number; last: number };
   lostAt?: Vec3;
@@ -33,9 +35,8 @@ export interface GlideState {
 export const freeGlide = (): GlideState => ({ phase: 'FLIGHT', time: 0 });
 export const toggleGlide = (state: GlideState): GlideState => {
   if (state.phase === 'ARMED') return freeGlide();
-  if (state.phase === 'DETACHING' || state.phase === 'RECOVERY') return state;
-  if (state.phase !== 'FLIGHT') return { phase: 'DETACHING', time: 0,
-    normal: state.normal, surfaceVelocity: state.surfaceVelocity };
+  if (state.phase === 'DETACHING' || state.phase === 'RECOVERY') return state.deadline ? {...state,deadline:undefined} : state;
+  if (state.phase !== 'FLIGHT') return { ...state, phase:'DETACHING',time:0,deadline:undefined,trajectory:undefined,coast:undefined };
   return { phase: 'ARMED', time: 0 };
 };
 
@@ -43,7 +44,7 @@ export const needsGlideContact = (state: GlideState) =>
   state.phase !== 'FLIGHT' && state.phase !== 'DETACHING' && state.phase !== 'RECOVERY';
 
 const vector = (v: Vec3) => new Vector3(v.x, v.y, v.z);
-const clearance = glideTuning.clearance;
+
 export const glideRange = 11;
 
 const releaseAcceleration = 110, handoffSeconds = 0.25;
@@ -84,7 +85,11 @@ function advanceRelease(state: GlideState, previous: FlightState, free: FlightSt
   const difference = new Vector3(0, 0, -free.speed).applyQuaternion(current).sub(velocity);
   const aligned = difference.length() <= releaseAcceleration * dt;
   velocity.add(difference.clampLength(0, releaseAcceleration * dt));
-  const released = time >= handoffSeconds && aligned && current.angleTo(target) <= 0.01;
+  const matched = aligned && current.angleTo(target) <= 0.01;
+  // Recovery can relinquish control as soon as the pilot's next motion is continuous
+  // and its short run-out clears the envelope. Active departures keep their preflight.
+  const released = matched && (time >= handoffSeconds ||
+    (state.phase==='RECOVERY' && state.time>0 && !!ctx && clearCoast(free,ctx)));
   return {
     state: released ? ((state.deadline ?? 0) > free.elapsed ? { phase: 'ARMED' as const, time: 0, deadline: state.deadline } : freeGlide()) : { ...state, time },
     flight: { ...free, velocity, position: vector(previous.position).addScaledVector(velocity, dt),
@@ -111,20 +116,36 @@ function clearDeparture(phase: GlideState, sample: FlightState, free: FlightStat
 
 function releaseSurface(state: GlideState, previous: FlightState, free: FlightState, dt: number, ctx?: GlideContext) {
   if (state.phase === 'DETACHING' && state.time === 0 && state.normal && ctx && dt > 0) {
+    if (state.retryReleaseAt && previous.elapsed < state.retryReleaseAt) return coastToExit(state,previous,free,dt,ctx);
+    const departureNormal=state.normal;
+    state={...state,retryReleaseAt:undefined};
     // At lower speed the same LB edge can occur on the descending side of a
     // fold. Check the handoff and one velocity-change time of pilot flight.
+    const clearance=ctx.config?.clearance??glideTuning.clearance;
     const horizon = Math.min(1.25, handoffSeconds + previous.speed / releaseAcceleration);
     if (!clearDeparture(state, previous, free, dt, ctx, horizon)) {
-      const normal = vector(state.normal);
+      const normal = vector(departureNormal);
       const entry = Math.max(normal.dot(previous.velocity), normal.dot(free.velocity),
         state.surfaceVelocity ? normal.dot(state.surfaceVelocity) : 0);
-      for (const rise of [ctx.bodyRadius, clearance, 2 * clearance]) {
+      let found=false;
+      for (const rise of [ctx.bodyRadius, clearance, 2*clearance, 4*clearance]) {
         const option = { ...state, departureNormalSpeed: entry + rise / horizon };
-        if (clearDeparture(option, previous, free, dt, ctx, horizon)) { state = option; break; }
+        if (clearDeparture(option, previous, free, dt, ctx, horizon)) { state = option; found=true; break; }
       }
+      if (!found && state.contactPoint) return coastToExit({...state,retryReleaseAt:previous.elapsed+1/glideTuning.planningHz},previous,free,dt,ctx);
     }
   }
   return advanceRelease(state, previous, free, dt, ctx);
+}
+
+// A blocked ballistic exit stays in commanded departure. Follow the current support
+// until the next planning station, without opening a new capture window.
+function coastToExit(state:GlideState, previous:FlightState, free:FlightState, dt:number, ctx:GlideContext):
+  {state:GlideState;flight:FlightState} {
+  const hit=ctx.world.queryGlide?.(previous.position,glideRange)??null;
+  const next=stepGlide({...state,phase:'GLIDING',deadline:undefined,retryReleaseAt:undefined},previous,free,hit,dt,ctx);
+  if (next.state.phase==='RECOVERY' || next.state.phase==='FLIGHT') return next;
+  return {flight:next.flight,state:{...next.state,phase:'DETACHING',trajectory:undefined,time:0,retryReleaseAt:state.retryReleaseAt}};
 }
 
 function orient(previous: FlightState, forward: Vector3, up: Vector3, dt: number) {
@@ -183,6 +204,8 @@ export function glideChangedMotion(free: FlightState, candidate: FlightState) {
 /** Resolve motion against a pilot-facing triangle frame in absolute world space. */
 export function stepGlide(state: GlideState, previous: FlightState, free: FlightState,
   hit: SurfaceQuery | null, dt: number, ctx?: GlideContext): { state: GlideState; flight: FlightState } {
+  const clearance=ctx?.config?.clearance??glideTuning.clearance;
+  const minDistance=(ctx?.bodyRadius??3.2)+0.1;
   if (state.phase === 'FLIGHT') return { state, flight: free };
   if (!needsGlideContact(state)) return releaseSurface(state, previous, free, dt, ctx);
   if (state.trajectory && ctx) return followPlan(state, previous, free, dt, ctx);
@@ -203,7 +226,10 @@ export function stepGlide(state: GlideState, previous: FlightState, free: Flight
   }
   const nextPlan = mayPlan ? previous.elapsed + 1 / glideTuning.planningHz : state.nextPlan;
   if (state.phase === 'ARMED' && mayPlan && ctx) {
-    const trajectory = planRedirect(previous, ctx) ?? planEscape(previous, ctx);
+    let reason=state.captureReason;
+    const candidateContext={...ctx,onCaptureReject:(r:NonNullable<GlideState['captureReason']>)=>{reason=r;}};
+    const trajectory = planRedirect(previous, candidateContext) ?? planEscape(previous, ctx);
+    if (reason) state={...state,captureReason:reason};
     if (trajectory) return followPlan({ phase: trajectory.escape ? 'ESCAPE' : 'REDIRECT', time: 0,
       deadline, trajectory }, previous, free, dt, ctx);
   }
@@ -221,7 +247,7 @@ export function stepGlide(state: GlideState, previous: FlightState, free: Flight
       const lostAt = state.lostAt ?? start;
       const coast = { distance: (state.coast?.distance ?? 0) + end.distanceTo(start),
         since: state.coast?.since ?? previous.elapsed, last: free.elapsed };
-      if (coast.last - coast.since < glideTuning.reacquireSeconds && coast.distance < glideTuning.clearance &&
+      if (coast.last - coast.since < glideTuning.reacquireSeconds && coast.distance < clearance &&
           clearChord(ctx, start, end, 0, dt, 0)) {
         return { state: { ...state, phase: 'REACQUIRE' as const, lostAt, time, awaitingPlan, nextPlan, coast },
           flight: { ...previous, elapsed: free.elapsed, position: end } };
@@ -231,7 +257,7 @@ export function stepGlide(state: GlideState, previous: FlightState, free: Flight
   };
   if (state.awaitingPlan && !mayPlan) return loseContact(true);
   if (ctx) hit = continuationContact(state, previous.position, hit, dt, ctx);
-  if (!hit?.contact || hit.distance > glideRange || hit.distance < 3.3) return loseContact();
+  if (!hit?.contact || hit.distance > glideRange || hit.distance < minDistance) return loseContact();
 
   const normal = vector(hit.contact.normal).normalize();
   const offset = vector(previous.position).sub(vector(hit.point));
@@ -254,7 +280,7 @@ export function stepGlide(state: GlideState, previous: FlightState, free: Flight
   // tangent plane even when the adjacent triangle belongs to another chunk.
   if (!(normal.lengthSq() > 0.99) || !Number.isFinite(tangentSpeed + normalSpeed + hit.distance) ||
     offset.dot(normal) < 0.88 * hit.distance || tangentSpeed < 0.48 * free.speed ||
-    stoppingDistance > hit.distance - 3.3 || brokenSeam ||
+    stoppingDistance > hit.distance - minDistance || brokenSeam ||
     (state.surfaceVelocity && surfaceVelocity.distanceTo(state.surfaceVelocity) > 0.5) ||
     (state.normal && vector(state.normal).dot(normal) < 0.84) ||
     (state.surfaceId === hit.surfaceId && state.geometryId !== hit.contact.geometryId)) {

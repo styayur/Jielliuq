@@ -28,6 +28,15 @@ export function continuationContact(previous: PreviousPatch, position: Vec3, nea
   dt: number, ctx: GlideContext): SurfaceQuery | null {
   if (!previous.contactPoint || !previous.normal) return nearest;
   const n = vec(previous.normal), center = vec(position);
+  // At coincident or almost coplanar seams, retain the previous support only
+  // while the projected foot remains on that actual triangle patch.
+  if (nearest?.contact && previous.surfaceId && nearest.surfaceId!==previous.surfaceId &&
+      n.dot(nearest.contact.normal)>0.995) {
+    const prior=ctx.world.querySurface?.(position,nearest.distance+0.025,previous.surfaceId);
+    if (prior?.contact && prior.contact.geometryId===previous.geometryId &&
+      n.dot(prior.contact.normal)>0.995 &&
+      vec(position).sub(prior.point).cross(prior.contact.normal).length()<0.025) return prior;
+  }
   const anchor = vec(previous.contactPoint);
   if (previous.surfaceVelocity) anchor.addScaledVector(previous.surfaceVelocity, dt);
   if (nearest?.contact && nearest.surfaceId === previous.surfaceId &&
@@ -101,7 +110,7 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
   if (!(speed > 1)) return null;
   const spacing = clamp(speed / glideTuning.planningHz, 2.8, 7), interval = spacing / speed;
   const steering = Math.min(0.30, following * 0.72 * interval / speed);
-  const clearance = glideTuning.clearance + 1.4 * flight.control.pitch;
+  const clearance = (ctx.config?.clearance??glideTuning.clearance) + 1.4 * flight.control.pitch;
   const root: Patch = { hit: rootHit, center: vec(flight.position), normal: vec(rootHit.contact.normal).normalize(),
     heading: tangent.clone().normalize(), seconds: 0, cost: 0, distance: 0, curvature: 0, turn: 0, firstTurn: 0 };
   const query = (p: Vector3, range: number, time: number) => ctx.world.queryGlideAhead
@@ -167,6 +176,7 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
         + 0.15 * sideways + (same ? 0 : 0.03) };
   }
 
+  const intent=clamp((ctx.input??flight.control).roll+(ctx.input??flight.control).yaw,-1,1);
   let best = root, depth = 0;
   for (; depth < stations; depth++) {
     let next = extend(best, 0);
@@ -188,7 +198,8 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
         if (child) candidates.push(child);
       }
       if (!candidates.length) break;
-      candidates.sort((a, b) => a.cost - b.cost);
+      const rank=(p:Patch)=>p.cost-0.25*intent*p.firstTurn;
+      candidates.sort((a,b)=>rank(a)-rank(b));
       frontier = [];
       for (const child of candidates) {
         if (!frontier.some(p => p.firstTurn === child.firstTurn)) frontier.push(child);
@@ -201,7 +212,7 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
       // postpone the end of a deck can point recovery into a canyon wall.
       if (level === stations && level > depth) {
         const winner = frontier[0];
-        const ambiguous = winner.firstTurn !== 0 && frontier.some(p =>
+        const ambiguous = Math.abs(intent)<0.05 && winner.firstTurn !== 0 && frontier.some(p =>
           p.firstTurn === -winner.firstTurn && Math.abs(p.cost - winner.cost) < 1e-5);
         if (!ambiguous) { best = winner; depth = level; }
       }

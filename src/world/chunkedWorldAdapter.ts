@@ -1,7 +1,8 @@
+import { triangleImpact } from './sweep.js';
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import type { Vec3 } from '../core/math.js';
-import type { CollisionChunk, SurfaceProvider, SurfaceQuery } from './worldTypes.js';
+import type { CollisionChunk, SurfaceProvider, SurfaceQuery, SweepHit } from './worldTypes.js';
 
 interface IndexedChunk {
   id: string;
@@ -61,6 +62,32 @@ export class ChunkedWorldAdapter implements SurfaceProvider {
 
   public getChunkIds(): string[] {
     return [...this.chunks.keys()];
+  }
+
+  public sweepSphere(from:Vec3,to:Vec3,radius:number):SweepHit|null {
+    const delta=new THREE.Vector3().subVectors(to,from);
+    let first:SweepHit|null=null;
+    let limit=1;
+    for(const chunk of this.chunks.values()) {
+      const start=new THREE.Vector3().copy(from).sub(chunk.origin);
+      const end=start.clone().add(delta);
+      const bounds=new THREE.Box3().setFromPoints([start,end]).expandByScalar(radius+1e-9);
+      if (!bounds.intersectsBox(chunk.bounds)) continue;
+      chunk.bvh.shapecast({
+        intersectsBounds:box=>bounds.intersectsBox(box),
+        intersectsTriangle:tri=>{
+          const fraction=triangleImpact(tri,start,delta,radius,limit);
+          if (Number.isFinite(fraction) && (!first || fraction<limit)) {
+            limit=fraction;
+            const center=start.clone().addScaledVector(delta,fraction);
+            const point=tri.closestPointToPoint(center,new THREE.Vector3()).add(chunk.origin);
+            first={fraction,point,center:center.add(chunk.origin),surfaceId:chunk.id};
+          }
+          return fraction===0;
+        }
+      });
+    }
+    return first;
   }
 
   public queryGlide(position: Vec3, range: number, onlyChunk?: string) {
