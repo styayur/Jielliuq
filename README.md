@@ -8,6 +8,8 @@
 
 [下载 v0.3.0](https://github.com/styayur/Jielliuq/releases/tag/v0.3.0)。Minimal、Three.js Starter 和 Agent Starter 均带有同版内核。静态站可展示真实模型记录，部署推理服务后可执行新实验。
 
+主线接入候选见 [Confluence 0.4.0](docs/CONFLUENCE.md)：宿主能力契约、显式捕获/释放和只读运动诊断。候选尚未正式发行；不扩大已验证静态资产范围。
+
 ## 从源码启动
 
 使用 Node.js 26、npm 11 和 Python 3。在仓库根目录运行以下命令。

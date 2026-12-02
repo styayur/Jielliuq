@@ -1,0 +1,38 @@
+
+> jielliuq@0.3.0 build:lab
+> vite build examples/lab --base ./ --outDir ../../modelscope-upload --emptyOutDir && python scripts/site-assets.py
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 102 modules transformed.
+rendering chunks...
+computing gzip size...
+modelscope-upload/index.html                    0.98 kB │ gzip:  0.62 kB
+modelscope-upload/assets/index-12_UKF71.css     6.00 kB │ gzip:  2.09 kB
+modelscope-upload/assets/flight-CZYukyNN.js     1.97 kB │ gzip:  1.01 kB
+modelscope-upload/assets/agent-N2bxjaPv.js      2.73 kB │ gzip:  1.59 kB
+modelscope-upload/assets/index-CE2GBW9e.js      4.13 kB │ gzip:  2.11 kB
+modelscope-upload/assets/builder-6klTNEl2.js   42.27 kB │ gzip: 17.39 kB
+modelscope-upload/assets/course-CGPl0Uts.js    98.77 kB │ gzip: 30.96 kB
+modelscope-upload/assets/dist-vP8QMCW7.js     258.48 kB │ gzip: 71.41 kB
+modelscope-upload/assets/flight-CPDUIPO4.js   364.93 kB │ gzip: 89.74 kB
+
+✓ built in 20.25s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 15.2s of the 19.4s build (78%).
+
+  total  %build  calls   avg   max  callback
+   8.1s     42%      7  1.2s  8.1s  plugin vite:css-post · renderChunk
+   4.9s     25%      1  4.9s  4.9s  plugin vite:prepare-out-dir · renderStart
+   1.9s     10%      1  1.9s  1.9s  plugin vite:build-html · transform
+      -       -     10     -     -  plugin vite:asset · load
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+jielliuq-0.3.0.tgz
+
+up to date in 4s
+
+up to date in 2s

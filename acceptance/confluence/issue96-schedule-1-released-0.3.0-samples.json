@@ -1,0 +1,3613 @@
+{
+  "format": "flight-diagnostic-2",
+  "sha256": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+  "boost": false,
+  "input": "emulated standard gamepad LB",
+  "fixedHz": 120,
+  "sampleMs": 64,
+  "trace": [
+    {
+      "time": 0,
+      "position": {
+        "x": 8.754900932312012,
+        "y": 28,
+        "z": -217.75
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "normal": null,
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -8.082668874372531e-15,
+        "y": 0,
+        "z": 66
+      },
+      "solidDistance": 10,
+      "tick": 0
+    },
+    {
+      "time": 0.05833333333333333,
+      "position": {
+        "x": 8.743295351221565,
+        "y": 28,
+        "z": -213.9000255299874
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -0.41076729603013273,
+        "y": 0,
+        "z": 65.99872173177684
+      },
+      "solidDistance": 10,
+      "tick": 7,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": -0.2396671655222066,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 3.135368866500046
+      },
+      "acceleration": 8.858097975999247,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 0.12499999999999999,
+      "position": {
+        "x": 8.69376665059672,
+        "y": 28,
+        "z": -209.50031874835827
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -1.0012714322636969,
+        "y": 0,
+        "z": 65.99240452899812
+      },
+      "solidDistance": 10,
+      "tick": 15,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": -0.2396671655222066,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 3.126421292320552
+      },
+      "acceleration": 8.85809797599927,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 0.19166666666666665,
+      "position": {
+        "x": 8.604873755048112,
+        "y": 28,
+        "z": -205.10123123961057
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -1.5916954081586603,
+        "y": 0,
+        "z": 65.98080407002969
+      },
+      "solidDistance": 10,
+      "tick": 23,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": -0.2396671655222066,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 3.1174737181410577
+      },
+      "acceleration": 8.85809797599926,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 0.24999999999999997,
+      "position": {
+        "x": 8.494807047505594,
+        "y": 28,
+        "z": -201.25281453233964
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.1082134710005445,
+        "y": 0,
+        "z": 65.96632046704357
+      },
+      "solidDistance": 10,
+      "tick": 30,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": -0.2396671655222066,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 3.1096445907340002
+      },
+      "acceleration": 8.858097975999302,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 0.3166666666666668,
+      "position": {
+        "x": 8.330905710427194,
+        "y": 27.540721882970363,
+        "z": -196.80149357884298
+      },
+      "speed": 68.77367736328011,
+      "phase": "ATTACHING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 9.540721882970363,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5671292785722457,
+        "y": -9,
+        "z": 68.13390158603605
+      },
+      "solidDistance": 9.540721882970363,
+      "tick": 38,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "ATTACHING",
+        "time": 0.05833333333333333,
+        "nextPlan": 0.31666666666666665
+      },
+      "phaseTime": 0.06666666666666667,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 54.99999999999849,
+      "freeVelocityError": 9.000685950071277,
+      "freePositionError": 0.07500571625059319,
+      "diagnostic": {
+        "phase": "ATTACHING",
+        "phaseSeconds": 0.06666666666666667,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 9.615721882970362,
+        "point": {
+          "x": 8.352298454415294,
+          "y": 18,
+          "z": -197.36927609205995
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.3833333333333337,
+      "position": {
+        "x": 8.154586746977127,
+        "y": 26.94072188297037,
+        "z": -192.12183096748433
+      },
+      "speed": 72.41040174848533,
+      "phase": "ATTACHING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 8.940721882970369,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.7051829197789057,
+        "y": -9,
+        "z": 71.7979684026476
+      },
+      "solidDistance": 8.940721882970369,
+      "tick": 46,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "ATTACHING",
+        "time": 0.12499999999999999,
+        "nextPlan": 0.38333333333333347
+      },
+      "phaseTime": 0.13333333333333333,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 55.00000000000019,
+      "freeVelocityError": 9.000089362807882,
+      "freePositionError": 0.07500074469006493,
+      "diagnostic": {
+        "phase": "ATTACHING",
+        "phaseSeconds": 0.13333333333333333,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 9.015721882970368,
+        "point": {
+          "x": 8.177129937975288,
+          "y": 18,
+          "z": -192.72014737083973
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.4416666666666672,
+      "position": {
+        "x": 7.992774297386426,
+        "y": 26.418237418482267,
+        "z": -187.82718417745596
+      },
+      "speed": 75.52640311972257,
+      "phase": "ATTACHING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 8.418237418482267,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.824635651528309,
+        "y": -8.71810914817641,
+        "z": 74.9683504855178
+      },
+      "solidDistance": 8.418237418482267,
+      "tick": 53,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "ATTACHING",
+        "time": 0.18333333333333332,
+        "nextPlan": 0.45000000000000034
+      },
+      "phaseTime": 0.19166666666666665,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 61.09507837480483,
+      "freeVelocityError": 8.71810914817641,
+      "freePositionError": 0.0726509095681358,
+      "diagnostic": {
+        "phase": "ATTACHING",
+        "phaseSeconds": 0.19166666666666665,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 1955273907.4393673,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 8.490888328050403,
+        "point": {
+          "x": 8.01631292781583,
+          "y": 18,
+          "z": -188.45192043150195
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.508333333333334,
+      "position": {
+        "x": 7.800809974676661,
+        "y": 25.908342715386944,
+        "z": -182.73227977170225
+      },
+      "speed": 77.647526641888,
+      "phase": "ATTACHING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 7.908342715386944,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.9120081985695103,
+        "y": -6.879862149892839,
+        "z": 77.28729584254222
+      },
+      "solidDistance": 7.908342715386944,
+      "tick": 61,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "ATTACHING",
+        "time": 0.24999999999999997,
+        "nextPlan": 0.5166666666666673
+      },
+      "phaseTime": 0.2583333333333333,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 34.22117998123943,
+      "freeVelocityError": 6.879862149892839,
+      "freePositionError": 0.05733218458243883,
+      "diagnostic": {
+        "phase": "ATTACHING",
+        "phaseSeconds": 0.2583333333333333,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 1999873788.3995788,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 7.9656748999693825,
+        "point": {
+          "x": 7.825076709664742,
+          "y": 18,
+          "z": -183.3763405703901
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.5750000000000004,
+      "position": {
+        "x": 7.605173369223492,
+        "y": 25.50596128053302,
+        "z": -177.53990970532763
+      },
+      "speed": 78.44292635688313,
+      "phase": "ATTACHING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 7.505961280533018,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.9463715518810774,
+        "y": -5.4292166336812695,
+        "z": 78.19932990028889
+      },
+      "solidDistance": 7.505961280533018,
+      "tick": 69,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "ATTACHING",
+        "time": 0.3166666666666668,
+        "nextPlan": 0.5833333333333339
+      },
+      "phaseTime": 0.3250000000000002,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 20.900424131659086,
+      "freeVelocityError": 5.4292166336812695,
+      "freePositionError": 0.04524347194734446,
+      "diagnostic": {
+        "phase": "ATTACHING",
+        "phaseSeconds": 0.3250000000000002,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 2025541831.234397,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 7.551204752480363,
+        "point": {
+          "x": 7.629726465489165,
+          "y": 18,
+          "z": -178.19157078783005
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.6333333333333335,
+      "position": {
+        "x": 7.433055000274005,
+        "y": 25.224127236988753,
+        "z": -172.97173462001382
+      },
+      "speed": 78.50872674838647,
+      "phase": "ATTACHING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 7.224127236988753,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.951257707206549,
+        "y": -4.413162571118251,
+        "z": 78.32901282232112
+      },
+      "solidDistance": 7.224127236988753,
+      "tick": 76,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "ATTACHING",
+        "time": 0.37500000000000033,
+        "nextPlan": 0.6500000000000004
+      },
+      "phaseTime": 0.3833333333333337,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 15.942223538446239,
+      "freeVelocityError": 4.413162571118251,
+      "freePositionError": 0.03677635475931851,
+      "diagnostic": {
+        "phase": "ATTACHING",
+        "phaseSeconds": 0.3833333333333337,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 2034692833.7443378,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 7.260903591748072,
+        "point": {
+          "x": 7.4576488145007325,
+          "y": 18,
+          "z": -173.62447639353314
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.7,
+      "position": {
+        "x": 7.2366453551286885,
+        "y": 24.966015279376656,
+        "z": -167.75884739046143
+      },
+      "speed": 78.16930116658511,
+      "phase": "GLIDING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 6.966015279376656,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.940229409100518,
+        "y": -3.4826301917441604,
+        "z": 78.0363119505381
+      },
+      "solidDistance": 6.966015279376656,
+      "tick": 84,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "ATTACHING",
+        "time": 0.4416666666666672,
+        "nextPlan": 0.7166666666666668
+      },
+      "phaseTime": 0.45000000000000057,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 14.157017678374977,
+      "freeVelocityError": 3.4826301917441604,
+      "freePositionError": 0.029021918264533042,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 0.45000000000000057,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.995037197641189,
+        "point": {
+          "x": 7.261147266871198,
+          "y": 18,
+          "z": -168.40914999004923
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.7666666666666664,
+      "position": {
+        "x": 7.041377742642143,
+        "y": 24.762327225301117,
+        "z": -162.57627072665665
+      },
+      "speed": 77.58373280165182,
+      "phase": "GLIDING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 6.762327225301117,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.9192712506935266,
+        "y": -2.748304159883862,
+        "z": 77.48006372640477
+      },
+      "solidDistance": 6.762327225301117,
+      "tick": 92,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 0.508333333333334,
+        "nextPlan": 0.7833333333333332
+      },
+      "phaseTime": 0.5166666666666673,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 13.70387265542401,
+      "freeVelocityError": 2.748304159883862,
+      "freePositionError": 0.022902534665700358,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 0.5166666666666673,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 2029317420.4970357,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.785229759966818,
+        "point": {
+          "x": 7.06570500306459,
+          "y": 18,
+          "z": -163.22193792437668
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.8249999999999995,
+      "position": {
+        "x": 6.871825817257751,
+        "y": 24.619661031164675,
+        "z": -158.0762113434813
+      },
+      "speed": 76.96885854863335,
+      "phase": "GLIDING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 6.619661031164675,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.896733064692543,
+        "y": -2.2339710994777953,
+        "z": 76.8818801601401
+      },
+      "solidDistance": 6.619661031164675,
+      "tick": 99,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 0.5666666666666671,
+        "nextPlan": 0.8499999999999996
+      },
+      "phaseTime": 0.5750000000000004,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 13.41138268490915,
+      "freeVelocityError": 2.2339710994777953,
+      "freePositionError": 0.01861642582898071,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 0.5750000000000004,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 494.08593275359175,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.638277456993656,
+        "point": {
+          "x": 6.8959652594635195,
+          "y": 18,
+          "z": -158.71689367814918
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.8916666666666659,
+      "position": {
+        "x": 6.679746925931008,
+        "y": 24.489003108542764,
+        "z": -152.9782661844086
+      },
+      "speed": 76.21799615618784,
+      "phase": "GLIDING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 6.489003108542764,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.868915499073117,
+        "y": -1.762929661699241,
+        "z": 76.1435771482516
+      },
+      "solidDistance": 6.489003108542764,
+      "tick": 107,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 0.6333333333333335,
+        "nextPlan": 0.9166666666666661
+      },
+      "phaseTime": 0.6416666666666668,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 12.922506132232167,
+      "freeVelocityError": 1.762929661699241,
+      "freePositionError": 0.01469108051416157,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 0.6416666666666668,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 531.9806168015427,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.503694189056926,
+        "point": {
+          "x": 6.703654555089951,
+          "y": 18,
+          "z": -153.61279599397736
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 0.9583333333333324,
+      "position": {
+        "x": 6.489546548061072,
+        "y": 24.385894913732184,
+        "z": -147.93017844859168
+      },
+      "speed": 75.46006483566693,
+      "phase": "GLIDING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 6.385894913732184,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.840663484045298,
+        "y": -1.3912091310516477,
+        "z": 75.39374346142488
+      },
+      "solidDistance": 6.385894913732184,
+      "tick": 115,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 0.7,
+        "nextPlan": 0.9833333333333325
+      },
+      "phaseTime": 0.7083333333333333,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 12.267061433533486,
+      "freeVelocityError": 1.3912091310516477,
+      "freePositionError": 0.011593409425429968,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 0.7083333333333333,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 377.63812551365805,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.397488323157614,
+        "point": {
+          "x": 6.513218743761449,
+          "y": 18,
+          "z": -148.55845964410355
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.0166666666666655,
+      "position": {
+        "x": 6.3246517491799725,
+        "y": 24.313676374433605,
+        "z": -143.553723358156
+      },
+      "speed": 74.81279944006876,
+      "phase": "GLIDING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 6.313676374433605,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.8164543776825335,
+        "y": -1.1308504486018425,
+        "z": 74.75121217787229
+      },
+      "solidDistance": 6.313676374433605,
+      "tick": 122,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 0.7583333333333331,
+        "nextPlan": 1.049999999999999
+      },
+      "phaseTime": 0.7666666666666664,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 11.605584450250053,
+      "freeVelocityError": 1.1308504486018425,
+      "freePositionError": 0.009423753738349916,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 0.7666666666666664,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 384.4998736649824,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.323100128171955,
+        "point": {
+          "x": 6.348122202327328,
+          "y": 18,
+          "z": -144.17665012630493
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.083333333333332,
+      "position": {
+        "x": 6.137890409770469,
+        "y": 24.247536498924518,
+        "z": -138.59691077157655
+      },
+      "speed": 74.10521865499427,
+      "phase": "GLIDING",
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "clearance": 6.247536498924518,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.7899327531149667,
+        "y": -0.8924062622171487,
+        "z": 74.04730459780939
+      },
+      "solidDistance": 6.247536498924518,
+      "tick": 130,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 0.8249999999999995,
+        "nextPlan": 1.1166666666666654
+      },
+      "phaseTime": 0.8333333333333328,
+      "attitude": {
+        "pitch": 0,
+        "yaw": 3.1039327591963852,
+        "roll": 0
+      },
+      "acceleration": 10.803343501029953,
+      "freeVelocityError": 0.8924062622171487,
+      "freePositionError": 0.007436718851810298,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 0.8333333333333328,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 381.48023647576497,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.254973217776328,
+        "point": {
+          "x": 6.161139849379762,
+          "y": 18,
+          "z": -139.213971643225
+        },
+        "normal": {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.1499999999999984,
+      "position": {
+        "x": 5.952841536951166,
+        "y": 24.20217961672413,
+        "z": -133.6855020940973
+      },
+      "speed": 73.43804519950338,
+      "phase": "GLIDING",
+      "normal": {
+        "x": 0,
+        "y": 0.9999948475890629,
+        "z": -0.003210108304543268
+      },
+      "clearance": 6.195520398673588,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.7648979821151864,
+        "y": -0.44101111450083086,
+        "z": 73.38465323941841
+      },
+      "solidDistance": 6.195520398673588,
+      "tick": 138,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 0.8916666666666659,
+        "nextPlan": 1.1833333333333318
+      },
+      "phaseTime": 0.8999999999999992,
+      "attitude": {
+        "pitch": 0.003207837678759476,
+        "yaw": 3.1039325653395506,
+        "roll": -0.00012086438763898746
+      },
+      "acceleration": 10.028224395021587,
+      "freeVelocityError": 0.6765815270202261,
+      "freePositionError": 0.005638179391838328,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 0.8999999999999992,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 378.5546707739463,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.201158578065425,
+        "point": {
+          "x": 5.975882353468791,
+          "y": 18.004728082196827,
+          "z": -134.27713448044324
+        },
+        "normal": {
+          "x": 0,
+          "y": 0.9999948475890629,
+          "z": -0.003210108304543268
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.2083333333333315,
+      "position": {
+        "x": 5.79224962617543,
+        "y": 24.181153566714393,
+        "z": -129.42313559806033
+      },
+      "speed": 72.8899101896507,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.000056347760626052934,
+        "y": 0.99999400395444,
+        "z": -0.0034624962234192902
+      },
+      "clearance": 6.1602782631285615,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.7442683396410112,
+        "y": -0.29958868202104977,
+        "z": 72.83761559357222
+      },
+      "solidDistance": 6.1602782631285615,
+      "tick": 145,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 0.9499999999999991,
+        "nextPlan": 1.2499999999999982
+      },
+      "phaseTime": 0.9583333333333324,
+      "attitude": {
+        "pitch": 0.003457926499373472,
+        "yaw": 3.103932526883251,
+        "roll": -0.00018667503291550167
+      },
+      "acceleration": 9.331865747748935,
+      "freeVelocityError": 0.5516322212137773,
+      "freePositionError": 0.004596935176780187,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 0.9583333333333324,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 375.7307791273877,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.164875198305346,
+        "point": {
+          "x": 5.815465905917739,
+          "y": 18.018811905631782,
+          "z": -130.00876987091476
+        },
+        "normal": {
+          "x": -0.000056347760626052934,
+          "y": 0.99999400395444,
+          "z": -0.0034624962234192902
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.274999999999998,
+      "position": {
+        "x": 5.610131936837667,
+        "y": 24.188373858316922,
+        "z": -124.58942306737963
+      },
+      "speed": 72.30509562822338,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.0001450676249304921,
+        "y": 0.9999602570654238,
+        "z": -0.008914215895742155
+      },
+      "clearance": 6.127482566207142,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.72228189096831,
+        "y": 0.19656739395518402,
+        "z": 72.25356320882914
+      },
+      "solidDistance": 6.127482566207142,
+      "tick": 153,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.0166666666666655,
+        "nextPlan": 1.3166666666666647
+      },
+      "phaseTime": 1.0249999999999988,
+      "attitude": {
+        "pitch": 0.008902550969581377,
+        "yaw": 3.103930710286797,
+        "roll": -0.0004806121043049618
+      },
+      "acceleration": 8.616523761210816,
+      "freeVelocityError": 0.44712936492173516,
+      "freePositionError": 0.0037260780410142504,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.0249999999999988,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 386.6784077767377,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.131208644248156,
+        "point": {
+          "x": 5.633707059138377,
+          "y": 18.055770824676493,
+          "z": -125.13688117656321
+        },
+        "normal": {
+          "x": -0.0001450676249304921,
+          "y": 0.9999602570654238,
+          "z": -0.008914215895742155
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.3416666666666643,
+      "position": {
+        "x": 5.42942386872035,
+        "y": 24.2185970126795,
+        "z": -119.79310423963244
+      },
+      "speed": 71.76415857306343,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.000856948441890373,
+        "y": 0.99990408237322,
+        "z": -0.013823591889834142
+      },
+      "clearance": 6.099863441654584,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.7019061302810887,
+        "y": 0.6294430584570112,
+        "z": 71.71051499186925
+      },
+      "solidDistance": 6.099863441654584,
+      "tick": 161,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.083333333333332,
+        "nextPlan": 1.383333333333331
+      },
+      "phaseTime": 1.0916666666666652,
+      "attitude": {
+        "pitch": 0.013781964818852991,
+        "yaw": 3.1039256052475275,
+        "roll": -0.0013769118122128974
+      },
+      "acceleration": 7.943456018098102,
+      "freeVelocityError": 0.35959881543630345,
+      "freePositionError": 0.0029966567953042702,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.0916666666666652,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 419.777709570032,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.102860098449889,
+        "point": {
+          "x": 5.457169589591803,
+          "y": 18.11107692726635,
+          "z": -120.30632841720296
+        },
+        "normal": {
+          "x": -0.000856948441890373,
+          "y": 0.99990408237322,
+          "z": -0.013823591889834142
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.3999999999999975,
+      "position": {
+        "x": 5.27236539998078,
+        "y": 24.263070817159555,
+        "z": -115.62485101740882
+      },
+      "speed": 71.3250552650691,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.0023964884491736267,
+        "y": 0.9998227781459498,
+        "z": -0.01867268442479428
+      },
+      "clearance": 6.081027380409101,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.685539897421282,
+        "y": 1.029608977798174,
+        "z": 71.26704209785444
+      },
+      "solidDistance": 6.081027380409101,
+      "tick": 168,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.141666666666665,
+        "nextPlan": 1.4499999999999975
+      },
+      "phaseTime": 1.1499999999999984,
+      "attitude": {
+        "pitch": 0.01857031547884933,
+        "yaw": 3.103914889704829,
+        "roll": -0.0030981711089310376
+      },
+      "acceleration": 7.399239513093396,
+      "freeVelocityError": 0.2948846130516179,
+      "freePositionError": 0.002457371775429015,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.1499999999999984,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 353.3966546815979,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.083484752184531,
+        "point": {
+          "x": 5.309323900065295,
+          "y": 18.172084116606907,
+          "z": -116.10514804391035
+        },
+        "normal": {
+          "x": -0.0023964884491736267,
+          "y": 0.9998227781459498,
+          "z": -0.01867268442479428
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.466666666666664,
+      "position": {
+        "x": 5.093991686298732,
+        "y": 24.332247256476034,
+        "z": -110.89138694928117
+      },
+      "speed": 70.85954683141803,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.0023257437798566297,
+        "y": 0.9998330877955905,
+        "z": -0.018121464207000938
+      },
+      "clearance": 6.064304099268648,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.668149614078099,
+        "y": 1.0686643761742431,
+        "z": 70.80123100089374
+      },
+      "solidDistance": 6.064304099268648,
+      "tick": 176,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.2083333333333315,
+        "nextPlan": 1.516666666666664
+      },
+      "phaseTime": 1.2166666666666648,
+      "attitude": {
+        "pitch": 0.018022056945010707,
+        "yaw": 3.103916563509121,
+        "roll": -0.0030066822272318034
+      },
+      "acceleration": 6.766234071566843,
+      "freeVelocityError": 0.20833053797818962,
+      "freePositionError": 0.001736087816484877,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.2166666666666648,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 351.01388456938724,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.066040187085134,
+        "point": {
+          "x": 5.130334321649525,
+          "y": 18.258314029062443,
+          "z": -111.37147167749346
+        },
+        "normal": {
+          "x": -0.0023257437798566297,
+          "y": 0.9998330877955905,
+          "z": -0.018121464207000938
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.5333333333333303,
+      "position": {
+        "x": 4.9166812040992625,
+        "y": 24.422172748552175,
+        "z": -106.18789702536412
+      },
+      "speed": 70.43081006992374,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.004439783773655247,
+        "y": 0.9997490869385973,
+        "z": -0.02195567091856363
+      },
+      "clearance": 6.052480106582517,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.6522809670544527,
+        "y": 1.3179640205082472,
+        "z": 70.36851130738889
+      },
+      "solidDistance": 6.052480106582517,
+      "tick": 184,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.274999999999998,
+        "nextPlan": 1.5833333333333304
+      },
+      "phaseTime": 1.2833333333333312,
+      "attitude": {
+        "pitch": 0.021774807039741478,
+        "yaw": 3.1039030676937913,
+        "roll": -0.005263959337262857
+      },
+      "acceleration": 25.93617455832201,
+      "freeVelocityError": 0.426957627605984,
+      "freePositionError": 0.0035579802300492046,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.2833333333333312,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 466.446275618874,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.054276598225624,
+        "point": {
+          "x": 4.965663224493407,
+          "y": 18.358432213898155,
+          "z": -106.64137558161843
+        },
+        "normal": {
+          "x": -0.004439783773655246,
+          "y": 0.9997490869385971,
+          "z": -0.021955670918563628
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.5999999999999968,
+      "position": {
+        "x": 4.74041146180792,
+        "y": 24.512392539047042,
+        "z": -101.5115965465877
+      },
+      "speed": 70.03844739177255,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.004439783773655247,
+        "y": 0.9997490869385973,
+        "z": -0.02195567091856363
+      },
+      "clearance": 6.040788544866828,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.637951269359647,
+        "y": 1.4090610288418841,
+        "z": 69.9745659019588
+      },
+      "solidDistance": 6.040788544866828,
+      "tick": 192,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.3416666666666643,
+        "nextPlan": 1.6499999999999968
+      },
+      "phaseTime": 1.3499999999999976,
+      "attitude": {
+        "pitch": 0.021774807039741422,
+        "yaw": 3.1039030676937913,
+        "roll": -0.005263959337262864
+      },
+      "acceleration": 5.686732648991385,
+      "freeVelocityError": 0.1159191313459167,
+      "freePositionError": 0.0009659927612143502,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.3499999999999976,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 483.1613015417783,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.041754537628043,
+        "point": {
+          "x": 4.789218472813151,
+          "y": 18.46041178130593,
+          "z": -101.96206715470512
+        },
+        "normal": {
+          "x": -0.004439783773655246,
+          "y": 0.9997490869385971,
+          "z": -0.021955670918563628
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.6583333333333299,
+      "position": {
+        "x": 4.5868459338956065,
+        "y": 24.61270181956208,
+        "z": -97.44088781365744
+      },
+      "speed": 69.7199490843869,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.00684437563275374,
+        "y": 0.9996511772065514,
+        "z": -0.025508399239345354
+      },
+      "clearance": 6.034298826230355,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.626816864600928,
+        "y": 1.6356309526543507,
+        "z": 69.6512443885683
+      },
+      "solidDistance": 6.034298826230355,
+      "tick": 199,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.3999999999999975,
+        "nextPlan": 1.6499999999999968
+      },
+      "phaseTime": 1.4083333333333308,
+      "attitude": {
+        "pitch": 0.025235671715974062,
+        "yaw": 3.1038828251876547,
+        "roll": -0.0078012782772901934
+      },
+      "acceleration": 6.216873418629214,
+      "freeVelocityError": 0.12365242074463671,
+      "freePositionError": 0.0010304368395402392,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.4083333333333308,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 481.0172964876937,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.035329263069895,
+        "point": {
+          "x": 4.650044134977749,
+          "y": 18.565847558966325,
+          "z": -97.86736326184557
+        },
+        "normal": {
+          "x": -0.00684437563275374,
+          "y": 0.9996511772065514,
+          "z": -0.025508399239345354
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.7249999999999963,
+      "position": {
+        "x": 4.412194769104517,
+        "y": 24.722675663844516,
+        "z": -92.81018732594904
+      },
+      "speed": 69.38562645862831,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.00684437563275374,
+        "y": 0.9996511772065514,
+        "z": -0.025508399239345354
+      },
+      "clearance": 6.027307930507454,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.614595978230146,
+        "y": 1.6821876212397615,
+        "z": 69.31593822299365
+      },
+      "solidDistance": 6.027307930507454,
+      "tick": 207,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.466666666666664,
+        "nextPlan": 1.7166666666666632
+      },
+      "phaseTime": 1.4749999999999972,
+      "attitude": {
+        "pitch": 0.025235671715974035,
+        "yaw": 3.1038828251876547,
+        "roll": -0.007801278277290197
+      },
+      "acceleration": 6.153286709401222,
+      "freeVelocityError": 0.06864251298440827,
+      "freePositionError": 0.0005720209415362423,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.4749999999999972,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 478.98164476879185,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.02787995144899,
+        "point": {
+          "x": 4.475240143579967,
+          "y": 18.682880144141766,
+          "z": -93.23405857610558
+        },
+        "normal": {
+          "x": -0.00684437563275374,
+          "y": 0.9996511772065514,
+          "z": -0.025508399239345354
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.7916666666666627,
+      "position": {
+        "x": 4.238210096780725,
+        "y": 24.85056295414924,
+        "z": -88.20121635465732
+      },
+      "speed": 69.07794931633781,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.009063201825418697,
+        "y": 0.9995359687933923,
+        "z": -0.029081015472755857
+      },
+      "clearance": 6.021373849819936,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.6046523030915183,
+        "y": 1.9074893436863425,
+        "z": 69.00246627863571
+      },
+      "solidDistance": 6.021373849819936,
+      "tick": 215,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.5333333333333303,
+        "nextPlan": 1.7833333333333297
+      },
+      "phaseTime": 1.5416666666666636,
+      "attitude": {
+        "pitch": 0.028723768221791582,
+        "yaw": 3.103852089364244,
+        "roll": -0.010154195905262705
+      },
+      "acceleration": 5.491087549779972,
+      "freeVelocityError": 0.07646778603967726,
+      "freePositionError": 0.0006372315503286115,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.5416666666666636,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 477.0396132918106,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.022010942244057,
+        "point": {
+          "x": 4.314494233204259,
+          "y": 18.815450668378197,
+          "z": -88.60111071359077
+        },
+        "normal": {
+          "x": -0.009063201825418695,
+          "y": 0.9995359687933921,
+          "z": -0.02908101547275585
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.8499999999999959,
+      "position": {
+        "x": 4.086582410104484,
+        "y": 24.962084237467405,
+        "z": -84.18442435103191
+      },
+      "speed": 68.83029712621496,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.009063201825418697,
+        "y": 0.9995359687933923,
+        "z": -0.029081015472755857
+      },
+      "clearance": 6.017101805371325,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5954420520338743,
+        "y": 1.9146780740089395,
+        "z": 68.75469068296707
+      },
+      "solidDistance": 6.017101805371325,
+      "tick": 222,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.5916666666666635,
+        "nextPlan": 1.849999999999996
+      },
+      "phaseTime": 1.5999999999999968,
+      "attitude": {
+        "pitch": 0.028723768221791582,
+        "yaw": 3.103852089364244,
+        "roll": -0.010154195905262705
+      },
+      "acceleration": 4.1101135592064795,
+      "freeVelocityError": 0.06216161677726463,
+      "freePositionError": 0.0005180134731430196,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.5999999999999968,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 477.0396132918106,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.017923089074171,
+        "point": {
+          "x": 4.162752745397558,
+          "y": 18.93099800188879,
+          "z": -84.58237279225608
+        },
+        "normal": {
+          "x": -0.009063201825418695,
+          "y": 0.9995359687933921,
+          "z": -0.02908101547275585
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.9166666666666623,
+      "position": {
+        "x": 3.9137505675247124,
+        "y": 25.107822296107656,
+        "z": -79.61127162565873
+      },
+      "speed": 68.56812953542361,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.010585008580340245,
+        "y": 0.9993967120500303,
+        "z": -0.03307823358257238
+      },
+      "clearance": 6.0144598182252835,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5885070889656543,
+        "y": 2.2118222759357122,
+        "z": 68.48354445599819
+      },
+      "solidDistance": 6.0144598182252835,
+      "tick": 230,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.6583333333333299,
+        "nextPlan": 1.9166666666666625
+      },
+      "phaseTime": 1.6666666666666632,
+      "attitude": {
+        "pitch": 0.03266286440073902,
+        "yaw": 3.103808400074609,
+        "roll": -0.011827268372648385
+      },
+      "acceleration": 3.788619425905363,
+      "freeVelocityError": 0.027522551765605616,
+      "freePositionError": 0.00022935459804484425,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.6666666666666632,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 436.1079335984512,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.0146883798929665,
+        "point": {
+          "x": 3.998986988041999,
+          "y": 19.078330652937638,
+          "z": -79.98301256230224
+        },
+        "normal": {
+          "x": -0.010585008580340243,
+          "y": 0.9993967120500301,
+          "z": -0.03307823358257237
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 1.9833333333333287,
+      "position": {
+        "x": 3.741514045348065,
+        "y": 25.256440146075363,
+        "z": -75.05486898047413
+      },
+      "speed": 68.3280670964022,
+      "phase": "GLIDING",
+      "normal": {
+        "x": -0.010490069948202167,
+        "y": 0.9992719436554576,
+        "z": -0.03668161740607903
+      },
+      "clearance": 6.008701090455597,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5818188958896835,
+        "y": 2.456786713646164,
+        "z": 68.23505816926456
+      },
+      "solidDistance": 6.008701090455597,
+      "tick": 238,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "GLIDING",
+        "time": 1.7249999999999963,
+        "nextPlan": 1.983333333333329
+      },
+      "phaseTime": 1.7333333333333296,
+      "attitude": {
+        "pitch": 0.03626922024955699,
+        "yaw": 3.1037699312893383,
+        "roll": -0.011869914107141314
+      },
+      "acceleration": 3.4957943798222573,
+      "freeVelocityError": 0.02100953507890201,
+      "freePositionError": 0.00017507945899119113,
+      "diagnostic": {
+        "phase": "GLIDING",
+        "phaseSeconds": 1.7333333333333296,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 435.3001839172332,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.008875180473454,
+        "point": {
+          "x": 3.8260627237669946,
+          "y": 19.2314665426869,
+          "z": -75.403079204807
+        },
+        "normal": {
+          "x": -0.010490069948202167,
+          "y": 0.9992719436554576,
+          "z": -0.03668161740607903
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 2.041666666666662,
+      "position": {
+        "x": 3.5909079430878323,
+        "y": 25.39975270437138,
+        "z": -71.074490587267
+      },
+      "speed": 68.3280670964022,
+      "phase": "REACQUIRE",
+      "normal": {
+        "x": -0.010490069948202167,
+        "y": 0.9992719436554576,
+        "z": -0.03668161740607903
+      },
+      "clearance": 6.099967353445688,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5818188958896835,
+        "y": 2.456786713646164,
+        "z": 68.23505816926456
+      },
+      "solidDistance": 6.099967353445688,
+      "tick": 245,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "REACQUIRE",
+        "time": 0.049999999999999996,
+        "nextPlan": 2.0499999999999954
+      },
+      "phaseTime": 0.05833333333333333,
+      "attitude": {
+        "pitch": 0.03626922024955699,
+        "yaw": 3.1037699312893383,
+        "roll": -0.011869914107141314
+      },
+      "acceleration": 0,
+      "freeVelocityError": 0.03564814654899462,
+      "freePositionError": 0.00029706788791351103,
+      "diagnostic": {
+        "phase": "REACQUIRE",
+        "phaseSeconds": 0.05833333333333333,
+        "control": "surface",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": 435.3001839172332,
+        "contactLost": true,
+        "coastMeters": 3.9858039139568278,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coast": {
+        "distance": 3.9858039139568278,
+        "since": 1.9833333333333287,
+        "last": 2.041666666666662
+      },
+      "coastClear": null,
+      "contact": {
+        "distance": 6.076541565975314,
+        "point": {
+          "x": 4.594207378340526,
+          "y": 19.382615317224246,
+          "z": -71.62130018979555
+        },
+        "normal": {
+          "x": -0.9742407467202369,
+          "y": 0.0007191105509367734,
+          "z": 0.22550931313365077
+        }
+      },
+      "chordClear": true
+    },
+    {
+      "time": 2.1083333333333285,
+      "position": {
+        "x": 3.4188286085538904,
+        "y": 25.564279685934984,
+        "z": -66.52906382891418
+      },
+      "speed": 68.18724124379644,
+      "phase": "FLIGHT",
+      "clearance": 6.310201695312848,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5787063539804387,
+        "y": 2.4725558977873057,
+        "z": 68.09358713793797
+      },
+      "solidDistance": 6.310201695312848,
+      "tick": 253,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 3.3042054352407746,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.174999999999995,
+      "position": {
+        "x": 3.2472158236934114,
+        "y": 25.72882816299888,
+        "z": -61.9974388527538
+      },
+      "speed": 67.97776542419612,
+      "phase": "FLIGHT",
+      "clearance": 6.4186065509756585,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5707843935497876,
+        "y": 2.4649600387417,
+        "z": 67.8843990300888
+      },
+      "solidDistance": 6.4186065509756585,
+      "tick": 261,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 3.0198163898092574,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.233333333333328,
+      "position": {
+        "x": 3.0974681341093753,
+        "y": 25.87241160455263,
+        "z": -58.04318584769342
+      },
+      "speed": 67.8093181432068,
+      "phase": "FLIGHT",
+      "clearance": 6.313947277337921,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.564414051153256,
+        "y": 2.4588519265717523,
+        "z": 67.71618310879664
+      },
+      "solidDistance": 6.313947277337921,
+      "tick": 268,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 2.791128603613945,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.2999999999999945,
+      "position": {
+        "x": 2.926761434511262,
+        "y": 26.036091294654458,
+        "z": -53.535487052841766
+      },
+      "speed": 67.63236971693286,
+      "phase": "FLIGHT",
+      "clearance": 6.064245634257203,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5577222122866856,
+        "y": 2.452435552085747,
+        "z": 67.53947771840953
+      },
+      "solidDistance": 6.064245634257203,
+      "tick": 276,
+      "edge": false,
+      "captureRequested": true,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 2.550899472943936,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.366666666666661,
+      "position": {
+        "x": 2.756478975614485,
+        "y": 26.199364207595885,
+        "z": -49.038990801901065
+      },
+      "speed": 67.47065103197643,
+      "phase": "FLIGHT",
+      "clearance": 5.955505850276891,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5516063320597167,
+        "y": 2.446571427346607,
+        "z": 67.37798115152921
+      },
+      "solidDistance": 5.955505850276891,
+      "tick": 284,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 2.331346578816018,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.424999999999994,
+      "position": {
+        "x": 2.607801050511346,
+        "y": 26.341921920697693,
+        "z": -45.112986108551155
+      },
+      "speed": 67.34060703540413,
+      "phase": "FLIGHT",
+      "clearance": 6.040500541066942,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5466883257855075,
+        "y": 2.441855867003771,
+        "z": 67.24811576834557
+      },
+      "solidDistance": 6.040500541066942,
+      "tick": 291,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 2.15479594819963,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.4916666666666605,
+      "position": {
+        "x": 2.4382181039371265,
+        "y": 26.504524116201264,
+        "z": -40.63496125246958
+      },
+      "speed": 67.20400001862896,
+      "phase": "FLIGHT",
+      "clearance": 6.160130989256258,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5415221190915465,
+        "y": 2.43690232321984,
+        "z": 67.1116963791643
+      },
+      "solidDistance": 6.160130989256258,
+      "tick": 299,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 1.9693352149561918,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.558333333333327,
+      "position": {
+        "x": 2.2689626779734287,
+        "y": 26.666812273227386,
+        "z": -36.165584939560695
+      },
+      "speed": 67.07915060587128,
+      "phase": "FLIGHT",
+      "clearance": 6.300004211101591,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.536800561684379,
+        "y": 2.4323751250781003,
+        "z": 66.98701844511591
+      },
+      "solidDistance": 6.300004211101591,
+      "tick": 307,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 1.7998368672014373,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.61666666666666,
+      "position": {
+        "x": 2.121110628168898,
+        "y": 26.808578107549636,
+        "z": -32.26138839490677
+      },
+      "speed": 66.9787545594337,
+      "phase": "FLIGHT",
+      "clearance": 6.431161360741858,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.533003782138225,
+        "y": 2.428734637030692,
+        "z": 66.8867602910727
+      },
+      "solidDistance": 6.431161360741858,
+      "tick": 314,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 1.6635369550403234,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.6833333333333265,
+      "position": {
+        "x": 1.9523952369124546,
+        "y": 26.970348459980297,
+        "z": -27.806272294425384
+      },
+      "speed": 66.87329175637198,
+      "phase": "FLIGHT",
+      "clearance": 6.590665089736623,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.52901538789609,
+        "y": 2.4249104219583284,
+        "z": 66.78144233951609
+      },
+      "solidDistance": 6.590665089736623,
+      "tick": 322,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 1.5203583010615207,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.749999999999993,
+      "position": {
+        "x": 1.7839326968086215,
+        "y": 27.131876369680835,
+        "z": -23.357833007675275
+      },
+      "speed": 66.77690601176775,
+      "phase": "FLIGHT",
+      "clearance": 6.76321972029607,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.525370270019046,
+        "y": 2.4214153525445106,
+        "z": 66.68518897921959
+      },
+      "solidDistance": 6.76321972029607,
+      "tick": 330,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 1.3895028641270166,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.808333333333326,
+      "position": {
+        "x": 1.636718235951034,
+        "y": 27.273030860912904,
+        "z": -19.47047270280873
+      },
+      "speed": 66.69939865728794,
+      "phase": "FLIGHT",
+      "clearance": 6.918499238579549,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5224390954498523,
+        "y": 2.418604837513469,
+        "z": 66.60778807987492
+      },
+      "solidDistance": 6.918499238579549,
+      "tick": 337,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 1.2842771507403083,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.8749999999999925,
+      "position": {
+        "x": 1.4686726112833342,
+        "y": 27.43415901717936,
+        "z": -15.03304252825771
+      },
+      "speed": 66.61797968561139,
+      "phase": "FLIGHT",
+      "clearance": 7.110833877779258,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.519359991268966,
+        "y": 2.4156524822789924,
+        "z": 66.52648093587834
+      },
+      "solidDistance": 7.110833877779258,
+      "tick": 345,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 1.1737409385943074,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.941666666666659,
+      "position": {
+        "x": 1.3008221917518061,
+        "y": 27.595100003778374,
+        "z": -10.60076696075575
+      },
+      "speed": 66.54356834832348,
+      "phase": "FLIGHT",
+      "clearance": 7.315785093448703,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.516545901935355,
+        "y": 2.412954232760206,
+        "z": 66.45217180139453
+      },
+      "solidDistance": 7.315785093448703,
+      "tick": 353,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 1.0727184472107913,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 2.999999999999992,
+      "position": {
+        "x": 1.154099959764544,
+        "y": 27.735782528361543,
+        "z": -6.726404502434074
+      },
+      "speed": 66.483731430321,
+      "phase": "FLIGHT",
+      "clearance": 7.50773037459979,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.514282988260583,
+        "y": 2.410784470179792,
+        "z": 66.39241706845998
+      },
+      "solidDistance": 7.50773037459979,
+      "tick": 360,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 0.9914825125563915,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 3.0666666666666584,
+      "position": {
+        "x": 0.9865714056215753,
+        "y": 27.89641489891222,
+        "z": -2.3026281457277653
+      },
+      "speed": 66.42087468124535,
+      "phase": "FLIGHT",
+      "clearance": 7.740552501271245,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5119058705582784,
+        "y": 2.408505204692469,
+        "z": 66.32964665214284
+      },
+      "solidDistance": 7.740552501271245,
+      "tick": 368,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 0.9061467878764967,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 3.133333333333325,
+      "position": {
+        "x": 0.8191935529675837,
+        "y": 28.05690277148437,
+        "z": 2.1171687718478984
+      },
+      "speed": 66.3634279380603,
+      "phase": "FLIGHT",
+      "clearance": 8.002557063733342,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.50973334855908,
+        "y": 2.406422112884091,
+        "z": 66.2722788111581
+      },
+      "solidDistance": 8.002557063733342,
+      "tick": 376,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 0.828155807874089,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 3.1999999999999913,
+      "position": {
+        "x": 0.6519534311040349,
+        "y": 28.217258582847723,
+        "z": 6.5333287559021755
+      },
+      "speed": 66.31092556797124,
+      "phase": "FLIGHT",
+      "clearance": 8.282805075189666,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.507747812953326,
+        "y": 2.4045183103186316,
+        "z": 66.2198485522505
+      },
+      "solidDistance": 8.282805075189666,
+      "tick": 384,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 0.7568774190795629,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 3.2583333333333244,
+      "position": {
+        "x": 0.5057219621220753,
+        "y": 28.35747054630581,
+        "z": 10.394732075462644
+      },
+      "speed": 66.26870646361893,
+      "phase": "FLIGHT",
+      "clearance": 8.534555392461652,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5061511700819215,
+        "y": 2.4029873920183538,
+        "z": 66.17768743517551
+      },
+      "solidDistance": 8.534555392461652,
+      "tick": 391,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 0.699559821236105,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    },
+    {
+      "time": 3.324999999999991,
+      "position": {
+        "x": 0.3387089386599923,
+        "y": 28.517608607598074,
+        "z": 14.804895275600359
+      },
+      "speed": 66.2243566585644,
+      "phase": "FLIGHT",
+      "clearance": 8.847436085736124,
+      "impacts": 0,
+      "mode": "running",
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5044739483318437,
+        "y": 2.401379211806733,
+        "z": 66.1333985438823
+      },
+      "solidDistance": 8.847436085736124,
+      "tick": 399,
+      "edge": false,
+      "captureRequested": false,
+      "input": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0,
+        "boost": false
+      },
+      "before": {
+        "phase": "FLIGHT",
+        "time": 0
+      },
+      "phaseTime": 0,
+      "attitude": {
+        "pitch": 0.036269220249557,
+        "roll": 0,
+        "yaw": 3.1037407092208857
+      },
+      "acceleration": 0.6393495365917576,
+      "freeVelocityError": 0,
+      "freePositionError": 0,
+      "diagnostic": {
+        "phase": "FLIGHT",
+        "phaseSeconds": 0,
+        "control": "pilot",
+        "captureRejection": null,
+        "braking": false,
+        "speedLimit": null,
+        "contactLost": false,
+        "coastMeters": 0,
+        "releasePending": false,
+        "retryReleaseAt": null
+      },
+      "coastClear": null,
+      "contact": null,
+      "chordClear": true
+    }
+  ],
+  "errors": [],
+  "experiment": {
+    "module": "s-curve",
+    "seed": 661077278,
+    "profile": "cruise",
+    "ruleRevision": 2,
+    "inputId": "lb4-release36-cruise-yaw",
+    "disposition": "may-reject",
+    "approach": "yaw",
+    "wingmates": 2
+  },
+  "schedule": {
+    "captureTick": 4,
+    "releaseTick": 36,
+    "releasePulse": true,
+    "postReleaseTicks": 16,
+    "yawAxis": 0.45,
+    "wingmates": 2,
+    "launchFrameOffsetMs": 0
+  },
+  "browser": "158.0.8127.37",
+  "imported": {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "spawn": {
+      "x": 8.754900932312012,
+      "y": 28,
+      "z": -217.75
+    },
+    "variant": 0,
+    "bounds": {
+      "x": 75.49019813537598,
+      "y": 88,
+      "z": 451.5
+    },
+    "collisionTriangles": 420
+  },
+  "world": {
+    "sha256": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "bytes": 29556,
+    "layoutSeed": "glb-world:WzEsIjc0ZDA1MjhiMTI0ZjA3NzgxZDg4ODM3NjRkYmQ2YWRlMDdlZGZiOThkNWExMDJmMzQxN2ViMjMxMzlmYmUwNzUiLDAseyJzY2FsZSI6MSwieWF3IjowLCJ1cCI6InkiLCJzcGF3bllhdyI6MCwic3Bhd24iOm51bGx9XQ"
+  },
+  "replayed": {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "spawn": {
+      "x": 8.754900932312012,
+      "y": 28,
+      "z": -217.75
+    },
+    "variant": 0,
+    "bounds": {
+      "x": 75.49019813537598,
+      "y": 88,
+      "z": 451.5
+    },
+    "collisionTriangles": 420
+  },
+  "releaseTick": 36,
+  "resources": {
+    "world": {
+      "chunks": 0,
+      "buildings": 0,
+      "bridges": 0,
+      "islands": 0,
+      "collisionTriangles": 420,
+      "renderTriangles": 1072
+    },
+    "adapter": {
+      "chunks": 1,
+      "bvhCount": 1,
+      "lastBroadPhaseCandidates": 1,
+      "lastQueries": 1
+    },
+    "streaming": null,
+    "buffering": {
+      "entries": 1,
+      "completedMs": 387,
+      "currentMs": 0,
+      "totalMs": 387,
+      "recent": [
+        {
+          "atMs": 286,
+          "buffering": true
+        },
+        {
+          "atMs": 673,
+          "buffering": false
+        }
+      ]
+    },
+    "usedJSHeapBytes": null,
+    "v8HeapBytes": {
+      "beforeLaunch": {
+        "usedSize": 15919748,
+        "totalSize": 25550848,
+        "embedderHeapUsedSize": 3783488,
+        "backingStorageSize": 43181343
+      },
+      "afterFlight": {
+        "usedSize": 18220920,
+        "totalSize": 28696576,
+        "embedderHeapUsedSize": 5566960,
+        "backingStorageSize": 41772868
+      }
+    }
+  },
+  "returnedToBuiltin": true,
+  "scope": "Motion-only reconstructed sample grid; inherited browser impacts are not a new host collision measurement.",
+  "comparisonEngine": "released-0.3.0"
+}
