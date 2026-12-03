@@ -8,3 +8,4 @@ export { DEFAULT_CONTROLS } from './flight/controlSettings.js';
 export { glideTuning } from './flight/surfaceTrajectory.js';
 export type { SurfaceProvider, SurfaceQuery, SweepHit } from './world/worldTypes.js';
 export * from './config.js';
+export * from './integration.js';

@@ -1,0 +1,13 @@
+
+> jielliuq@0.3.0 test
+> vitest run tests/unit
+
+
+ RUN  v5.1.2 E:/GitHub/architecture-in-motion/Jielliuq
+
+
+ Test Files  3 passed (3)
+      Tests  18 passed (18)
+   Start at  22:42:55
+   Duration  14.69s (import 58%, transform 29%, worker 11%, tests 2%)
+

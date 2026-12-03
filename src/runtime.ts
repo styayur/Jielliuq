@@ -1,10 +1,11 @@
 import { resolveMotionConfig, type MotionConfig } from './config.js';
 import { FLIGHT, createFlightState, type SpawnState } from './flight/flightModel.js';
-import { freeGlide, toggleGlide } from './flight/surfaceGlide.js';
+import { freeGlide } from './flight/surfaceGlide.js';
 import { DEFAULT_CONTROLS } from './flight/controlSettings.js';
 import { glideTuning } from './flight/surfaceTrajectory.js';
 import type { SurfaceProvider, SweepHit } from './world/worldTypes.js';
 import { advanceMotion } from './motion.js';
+import { inspectMotionState, requestSurface } from './integration.js';
 import { invalidField, type Command } from './contracts.js';
 import { SOURCE, VERSION } from './identity.js';
 export { SOURCE, VERSION };
@@ -53,7 +54,7 @@ export function createRuntime(options:{world:StaticWorld;initial:Episode;profile
     return json({version:VERSION,profile,config,obstruction:entries.at(-1)?.receipt.impact??null,episodeId:initial.episodeId,worldEpoch,tick,flight,
       mode:glide.phase==='FLIGHT'?'flight':glide.phase==='ARMED'?'seeking':
         ['DETACHING','RECOVERY'].includes(glide.phase)?'releasing':'assisted',
-      phase:glide.phase,coverage:covered?'ready':'missing',contact:hit??null,
+      phase:glide.phase,motion:inspectMotionState(glide,flight.speed),coverage:covered?'ready':'missing',contact:hit??null,
       clearance:hit?hit.distance-bodyRadius:null,constraintError:hit && glide.phase==='GLIDING'?hit.distance-config.clearance:null,
       events:recent});
   };
@@ -74,8 +75,7 @@ export function createRuntime(options:{world:StaticWorld;initial:Episode;profile
       for (let i=0;i<command.ticks;i++) {
         if (tick===missingAt || !world.isGlideVolumeCovered(flight.position,bodyRadius)) {receipt.blocked='COVERAGE_MISSING';break;}
         const action=i===0?command.input.surface:'none';
-        const toggle=action==='capture' && glide.phase==='FLIGHT' || action==='release' && glide.phase!=='FLIGHT';
-        const request=toggle?toggleGlide(glide):glide;
+        const request=action==='none'?glide:requestSurface(glide,action);
         const {pitch,roll,yaw,boost}=command.input;
         const {candidate}=advanceMotion(flight,request,{pitch,roll,yaw,boost},{world,worldUp:{x:0,y:1,z:0},bodyRadius,settings,config});
         const a=flight.position,b=candidate.flight.position;

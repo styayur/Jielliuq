@@ -1,0 +1,11 @@
+
+ RUN  v5.1.0 E:/GitHub/architecture-in-motion/validation/skimmer-baseline
+
+ ✓ tests/unit/paired-motion.test.ts (1 test) 564ms
+   ✓ compares the paired fixed motion paths on the same finite wall 563ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:21:42
+   Duration  1.72s (transform 48%, tests 39%, import 13%)
+

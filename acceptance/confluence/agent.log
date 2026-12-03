@@ -1,0 +1,6 @@
+
+> jielliuq@0.3.0 agent
+> node examples/agent-test/demo.mjs
+
+Scripted policy observed NO_SURFACE and retries the wall approach.
+{"engine":"0.3.0","tick":240,"phase":"FLIGHT","replayed":true}
