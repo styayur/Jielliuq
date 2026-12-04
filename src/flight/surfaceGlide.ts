@@ -228,7 +228,10 @@ export function stepGlide(state: GlideState, previous: FlightState, free: Flight
   if (!(dt > 0)) return result;
   const acceleration = vector(result.flight.velocity).sub(previous.velocity).divideScalar(dt);
   const jerk = acceleration.distanceTo(state.acceleration ?? { x: 0, y: 0, z: 0 }) / dt;
-  return { ...result, state: { ...result.state, acceleration, jerk } };
+  const nextState = result.state === state ? { ...state } : result.state;
+  nextState.acceleration = acceleration;
+  nextState.jerk = jerk;
+  return { state: nextState, flight: result.flight };
 }
 
 function advanceGlide(state: GlideState, previous: FlightState, free: FlightState,

@@ -5,6 +5,31 @@ import { advanceMotion } from '../../src/motion';
 import { createFlightState, FLIGHT, NEUTRAL_INPUT } from '../../src/flight/flightModel';
 import { freeGlide, toggleGlide } from '../../src/flight/surfaceGlide';
 
+it('records diagnostics without mutating prior motion states', async () => {
+  const geometry = curvedRibbon(1, true);
+  const world = await createStaticWorld([{ id: 'immutable-state', geometry }]);
+  let flight = createFlightState({ position: { x: 0, y: 6, z: 0 }, yaw: 0, speed: 56 });
+  let state = freeGlide();
+  try {
+    for (let tick = 0; tick < 180; tick++) {
+      if (tick === 1 || tick === 130) state = toggleGlide(state);
+      const saved = structuredClone({ flight, state });
+      Object.freeze(state);
+      const next = advanceMotion(flight, state, NEUTRAL_INPUT, {
+        world, bodyRadius: 3.2, worldUp: { x: 0, y: 1, z: 0 },
+      }).candidate;
+      expect(structuredClone({ flight, state })).toEqual(saved);
+      expect(next.state).not.toBe(state);
+      expect(next.state.acceleration).toBeDefined();
+      expect(Number.isFinite(next.state.jerk)).toBe(true);
+      flight = next.flight;
+      state = next.state;
+    }
+  } finally {
+    geometry.dispose();
+  }
+});
+
 function curvedRibbon(sign: number, closed: boolean) {
   const vertices: number[] = [];
   const point = (distance: number, side: number, height = 0) =>
