@@ -8,10 +8,26 @@ import type { ControlSettings } from './controlSettings.js';
 export const glideTuning = Object.freeze({
   acceleration: 260, emergencyAcceleration: 560, planningHz: 15, clearance: 6, attitudeRate: 4.2,
   captureSeconds: 2, reacquireSeconds: 0.36, followingAcceleration: 230,
+  followingJerk: 2400,
 });
+export interface PatchProbeDiagnostic {
+  seconds: number;
+  turn: number;
+  reason: 'CONTACT' | 'FRAME' | 'LATERAL_EDGE' | 'FOOTPRINT' | 'REACH' | 'COLLISION' | 'ACCEPTED' | 'SELECTED';
+  alignment?: number;
+  overhang?: number;
+  sideways?: number;
+  span: number;
+  origin?: Vec3;
+  position?: Vec3;
+  normal?: Vec3;
+  heading?: Vec3;
+  lateralAcceleration?: number;
+}
 export interface GlideContext {
   config?:Readonly<MotionConfig>;
   onCaptureReject?:(reason:'BRAKING_LIMIT'|'TURN_LIMIT'|'NO_CLEAR_PATH')=>void;
+  onPatchProbe?:(diagnostic:PatchProbeDiagnostic)=>void;
   world: SurfaceProvider;
   worldUp: Vec3;
   bodyRadius: number;

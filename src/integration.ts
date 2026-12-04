@@ -2,6 +2,7 @@ import { FLIGHT } from './flight/flightModel.js';
 import { toggleGlide, type GlideState } from './flight/surfaceGlide.js';
 import { DEFAULT_MOTION } from './config.js';
 import { SOURCE, VERSION } from './identity.js';
+import { glideTuning } from './flight/surfaceTrajectory.js';
 
 export const MOTION_CAPABILITIES = Object.freeze({
   schema: 'jielliuq-host/1' as const,
@@ -15,6 +16,25 @@ export const MOTION_CAPABILITIES = Object.freeze({
   collisionOwner: 'host' as const,
   clockOwner: 'host' as const,
   crossRuntimeBitExact: false,
+  surfaceFlow: Object.freeze({
+    schema: 'jielliuq-surface-flow/1' as const,
+    clearanceM: DEFAULT_MOTION.clearance,
+    minimumSpeedMps: FLIGHT.minSpeed,
+    maximumSpeedMps: FLIGHT.maxSpeed,
+    followingAccelerationMps2: glideTuning.followingAcceleration,
+    designNormalAccelerationMps2: glideTuning.followingAcceleration * 0.65,
+    brakingDecelerationMps2: 90,
+    forwardAccelerationMps2: 55,
+    releaseAccelerationMps2: 110,
+    followingJerkTargetMps3: glideTuning.followingJerk,
+    planningHz: glideTuning.planningHz,
+    releaseHandoffSeconds: 0.25,
+    requiresSweptClearance: true,
+    curvatureSmoothingAccelerationLimitMps2: glideTuning.followingAcceleration * 0.65,
+    curvatureSmoothingHoldSeconds: 1 / glideTuning.planningHz,
+    continuityOverrides: Object.freeze(['COLLISION_CLEARANCE', 'SURFACE_CURVATURE'] as const),
+    dynamicGeometry: false,
+  }),
 });
 
 export interface MotionWorldRequirements {
@@ -56,5 +76,13 @@ export function inspectMotionState(state: GlideState, speed: number) {
     coastMeters: state.coast?.distance ?? 0,
     releasePending: state.phase === 'DETACHING',
     retryReleaseAt: state.retryReleaseAt ?? null,
+    contactLossReason: state.contactLossReason ?? null,
+    planningDepth: state.planningDepth ?? null,
+    turnRateRadps: state.turnRate ?? 0,
+    normalAccelerationMps2: state.normalAcceleration ?? 0,
+    predictedCurvaturePerMeter: state.peakCurvature ?? 0,
+    accelerationMps2: state.acceleration ? Math.hypot(state.acceleration.x, state.acceleration.y, state.acceleration.z) : null,
+    jerkMps3: state.jerk ?? null,
+    continuityOverride: state.continuityOverride ?? null,
   };
 }

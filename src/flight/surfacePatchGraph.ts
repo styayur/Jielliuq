@@ -67,18 +67,21 @@ interface Patch {
   distance: number;
   curvature: number;
   cost: number;
+  lateralAcceleration: number;
 }
 
 export interface PatchGuidance {
   speedLimit: number;
   turnRate: number;
   normalLead: number;
+  normalAcceleration: number;
+  peakCurvature: number;
   depth: number;
 }
 
 // Bounds apply per 15 Hz planning tick. A clear straight continuation needs
 // just one branch. At an edge retain alternatives for both steering signs.
-const stations = 5, beamWidth = 3;
+const stations = 8, beamWidth = 9;
 const following = glideTuning.followingAcceleration, braking = 90;
 const footprintTolerance = 0.10;
 
@@ -105,22 +108,31 @@ export function clearCoast(flight: FlightState, ctx: GlideContext) {
 }
 
 export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangent: Vector3,
-  ctx: GlideContext, dt: number): PatchGuidance | null {
+  ctx: GlideContext, dt: number, acceleration?: Vec3): PatchGuidance | null {
   const speed = tangent.length();
   if (!(speed > 1)) return null;
   const spacing = clamp(speed / glideTuning.planningHz, 2.8, 7), interval = spacing / speed;
   const steering = Math.min(0.30, following * 0.72 * interval / speed);
   const clearance = (ctx.config?.clearance??glideTuning.clearance) + 1.4 * flight.control.pitch;
   const root: Patch = { hit: rootHit, center: vec(flight.position), normal: vec(rootHit.contact.normal).normalize(),
-    heading: tangent.clone().normalize(), seconds: 0, cost: 0, distance: 0, curvature: 0, turn: 0, firstTurn: 0 };
+    heading: tangent.clone().normalize(), seconds: 0, cost: 0, distance: 0, curvature: 0, turn: 0, firstTurn: 0,
+    lateralAcceleration: acceleration ? vec(acceleration).dot(vec(rootHit.contact.normal).cross(tangent).normalize()) : 0 };
   const query = (p: Vector3, range: number, time: number) => ctx.world.queryGlideAhead
     ? ctx.world.queryGlideAhead(p, range, time) : ctx.world.queryGlide?.(p, range);
 
-  let lateralEdge = false;
+  let lateralEdge = false, blockedEdge = false;
   function extend(parent: Patch, turn: number, span = spacing): Patch | undefined {
     const stepTime = span / speed;
-    const heading = parent.heading.clone().applyAxisAngle(parent.normal, turn);
-    const chordHeading = parent.heading.clone().applyAxisAngle(parent.normal, turn / 2);
+    const requestedAcceleration = turn * speed / stepTime;
+    const targetAcceleration = Math.sign(requestedAcceleration) * Math.min(Math.abs(requestedAcceleration),
+      Math.sqrt(2 * glideTuning.followingJerk * Math.abs(requestedAcceleration) * dt));
+    const accelerationDelta = targetAcceleration - parent.lateralAcceleration;
+    const rampSeconds = Math.min(stepTime, Math.abs(accelerationDelta) / glideTuning.followingJerk);
+    const lateralAcceleration = parent.lateralAcceleration + Math.sign(accelerationDelta) * glideTuning.followingJerk * rampSeconds;
+    const averageAcceleration = lateralAcceleration - (lateralAcceleration - parent.lateralAcceleration) * rampSeconds / (2 * stepTime);
+    const appliedTurn = averageAcceleration * stepTime / speed;
+    const heading = parent.heading.clone().applyAxisAngle(parent.normal, appliedTurn);
+    const chordHeading = parent.heading.clone().applyAxisAngle(parent.normal, appliedTurn / 2);
     const velocity = parent.hit.contact.velocity;
     if (!ctx.world.queryGlideAhead && vec(velocity).lengthSq() > 1e-8) return;
     const seconds = parent.seconds + stepTime;
@@ -130,6 +142,12 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
     const height = clearance + (rootHit.distance - clearance) * Math.exp(-3.5 * seconds);
     const probe = foot.clone().addScaledVector(parent.normal, height);
     let hit = query(probe, 11, seconds);
+    if (hit?.contact) {
+      const footprint = probe.clone().sub(hit.point).addScaledVector(hit.contact.velocity, -seconds)
+        .projectOnPlane(parent.normal);
+      const lateral = Math.abs(footprint.dot(heading.clone().cross(parent.normal)));
+      if (lateral > footprintTolerance && lateral > Math.abs(footprint.dot(heading))) lateralEdge = true;
+    }
     // A cruising-height probe can land on the shared edge of two faces at a
     // convex ridge. Check its footprint close to the deck before deciding
     // whether there is finite support ahead.
@@ -142,10 +160,16 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
     }
     if (!hit?.contact || !Number.isFinite(hit.distance) ||
         !(vec(velocity).distanceTo(hit.contact.velocity) <= 0.5) ||
-        (hit.surfaceId === parent.hit.surfaceId && hit.contact.geometryId !== parent.hit.contact.geometryId)) return;
+        (hit.surfaceId === parent.hit.surfaceId && hit.contact.geometryId !== parent.hit.contact.geometryId)) {
+      ctx.onPatchProbe?.({ seconds, turn, span, reason: 'CONTACT' });
+      return;
+    }
     const point = vec(hit.point).addScaledVector(hit.contact.velocity, seconds);
     const normal = vec(hit.contact.normal);
-    if (!(Math.abs(normal.lengthSq() - 1) <= 0.01)) return;
+    if (!(Math.abs(normal.lengthSq() - 1) <= 0.01)) {
+      ctx.onPatchProbe?.({ seconds, turn, span, reason: 'FRAME' });
+      return;
+    }
     if (normal.dot(parent.normal) < 0) normal.negate();
     // The probe must land on the finite face. A closest vertex dangling
     // beside a gap can have the right normal and an unusable contact point.
@@ -153,23 +177,37 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
     const overhang = residual.length();
     const alignment = normal.dot(parent.normal);
     const sideways = Math.abs(residual.dot(heading.clone().cross(normal)));
-    if (sideways > footprintTolerance && sideways > Math.abs(residual.dot(heading)) && alignment > 0.999999) {
+    if (sideways > footprintTolerance && sideways > Math.abs(residual.dot(heading)) && alignment >= 0.70) {
       lateralEdge = true;
+      ctx.onPatchProbe?.({ seconds, turn, span, alignment, overhang, sideways, reason: 'LATERAL_EDGE' });
       return;
     }
-    if (alignment < 0.70 || overhang > 0.55) return;
+    if (alignment < 0.70 || overhang > 0.55) {
+      ctx.onPatchProbe?.({ seconds, turn, span, alignment, overhang, sideways, reason: 'FOOTPRINT',
+        origin: parent.center, position: point, normal, heading, lateralAcceleration });
+      return;
+    }
     const center = point.clone().addScaledVector(normal, height);
     const relativeChord = center.clone().sub(parent.center).addScaledVector(velocity, -stepTime);
     const distance = relativeChord.length();
-    if (!(relativeChord.dot(heading) >= span * 0.42 && distance <= span * 1.75) ||
-        !sweptEdge(ctx, parent.center, center, parent.seconds, seconds)) return;
+    if (!(relativeChord.dot(heading) >= span * 0.42 && distance <= span * 1.75)) {
+      ctx.onPatchProbe?.({ seconds, turn, span, alignment, overhang, sideways, reason: 'REACH' });
+      return;
+    }
+    if (!sweptEdge(ctx, parent.center, center, parent.seconds, seconds)) {
+      blockedEdge = true;
+      ctx.onPatchProbe?.({ seconds, turn, span, alignment, overhang, sideways, reason: 'COLLISION' });
+      return;
+    }
+    ctx.onPatchProbe?.({ seconds, turn, span, alignment, overhang, sideways, reason: 'ACCEPTED',
+      origin: parent.center, position: center, normal, heading, lateralAcceleration });
     const forward = transportTangent(heading, parent.normal, normal);
     const curvature = forward.distanceTo(parent.heading) / distance;
     const same = parent.hit.contact.logicalSurfaceId
       ? hit.contact.logicalSurfaceId === parent.hit.contact.logicalSurfaceId
       : hit.surfaceId === parent.hit.surfaceId;
     return { hit: { ...hit, contact: hit.contact }, center, normal, heading: forward, seconds, parent,
-      turn, firstTurn: parent === root ? turn : parent.firstTurn, distance, curvature,
+      turn, firstTurn: parent === root ? turn : parent.firstTurn, distance, curvature, lateralAcceleration,
       // With equal turn costs a receding horizon can keep deferring a needed
       // turn by one station until the aircraft runs off a narrowing ribbon.
       cost: parent.cost + Math.abs(turn) * (1 + parent.seconds / (stations * interval))
@@ -189,7 +227,19 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
     if (!next) break;
     best = next;
   }
-  if (depth < stations && lateralEdge) {
+  if (depth < stations && !blockedEdge) {
+    const complete: Patch[] = [];
+    const rank = (patch: Patch) => patch.cost - 0.25 * intent * patch.firstTurn;
+    for (const turn of [steering, -steering]) {
+      let turning: Patch | undefined = root;
+      for (let turningSteps = 1; turningSteps <= stations && turning; turningSteps++) {
+        turning = extend(turning, turn);
+        let endpoint = turning;
+        for (let level = turningSteps; level < stations && endpoint; level++)
+          endpoint = extend(endpoint, 0);
+        if (endpoint) complete.push(endpoint);
+      }
+    }
     let frontier = [root];
     for (let level = 1; level <= stations; level++) {
       const candidates: Patch[] = [];
@@ -198,7 +248,6 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
         if (child) candidates.push(child);
       }
       if (!candidates.length) break;
-      const rank=(p:Patch)=>p.cost-0.25*intent*p.firstTurn;
       candidates.sort((a,b)=>rank(a)-rank(b));
       frontier = [];
       for (const child of candidates) {
@@ -210,30 +259,37 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
       }
       // A bend needs a full verified run-out. Steering sideways merely to
       // postpone the end of a deck can point recovery into a canyon wall.
-      if (level === stations && level > depth) {
-        const winner = frontier[0];
-        const ambiguous = Math.abs(intent)<0.05 && winner.firstTurn !== 0 && frontier.some(p =>
-          p.firstTurn === -winner.firstTurn && Math.abs(p.cost - winner.cost) < 1e-5);
-        if (!ambiguous) { best = winner; depth = level; }
-      }
+      if (level === stations) complete.push(...frontier);
+    }
+    if (complete.length) {
+      complete.sort((left, right) => rank(left) - rank(right));
+      const winner = complete[0];
+      const ambiguous = Math.abs(intent)<0.05 && winner.firstTurn !== 0 && complete.some(p =>
+        p.firstTurn === -winner.firstTurn && Math.abs(p.cost - winner.cost) < 1e-5);
+      if (!ambiguous) { best = winner; depth = stations; }
     }
   }
   if (best === root) return null;
   // Propagate feasible corner speeds back to the first edge. Clamp the actual
   // velocity separately every physics tick so a new route cannot snap speed.
-  let speedLimit = Infinity, first = best;
+  let speedLimit = Infinity, first = best, peakCurvature = 0;
   for (let node = best; node.parent; node = node.parent) {
+    ctx.onPatchProbe?.({ seconds: node.seconds, turn: node.turn, span: node.distance, reason: 'SELECTED',
+      origin: node.parent.center, position: node.center, normal: node.normal, heading: node.heading,
+      lateralAcceleration: node.lateralAcceleration });
     // A regular faceted arc can alternate between one and two face changes
     // per chord. Integrate curvature over two chords, retaining a local cap
     // for isolated sharp folds.
     const mean = (node.curvature * node.distance + first.curvature * first.distance) / (node.distance + first.distance);
     const curvature = Math.max(node.curvature * 0.85, mean);
+    peakCurvature = Math.max(peakCurvature, curvature);
     speedLimit = Math.min(Math.sqrt(speedLimit ** 2 + 2 * braking * node.distance),
       curvature > 0 ? Math.sqrt(following * 0.65 / curvature) : Infinity);
     first = node;
   }
   const offsetChord = vec(first.hit.point).sub(root.hit.point)
     .addScaledVector(first.normal, clearance).addScaledVector(root.normal, -clearance);
-  return { speedLimit, turnRate: first.turn / first.seconds, depth,
+  return { speedLimit, turnRate: first.turn / first.seconds, depth, peakCurvature,
+    normalAcceleration: clamp(2 * offsetChord.dot(root.normal) / first.seconds ** 2, -following, following),
     normalLead: clamp(offsetChord.dot(root.normal) * dt / first.seconds ** 2, -8, 8) };
 }
