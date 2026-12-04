@@ -91,15 +91,20 @@ function sweptEdge(ctx: GlideContext, from: Vector3, to: Vector3, begin: number,
   // parallel walls before ruling out a corridor wide enough for the aircraft.
   const count = Math.min(8, Math.ceil(from.distanceTo(to) / 1.6));
   if (count < 2) return false;
-  let a = from, start = begin;
-  for (let i = 1; i <= count; i++) {
-    const b = from.clone().lerp(to, i / count);
-    const finish = begin + (end - begin) * i / count;
-    if (!clearChord(ctx, a, b, start, finish, following)) return false;
-    a = b;
-    start = finish;
+  function covered(first: number, last: number, startPoint: Vector3, endPoint: Vector3,
+    startTime: number, endTime: number): boolean {
+    if (clearChord(ctx, startPoint, endPoint, startTime, endTime, following)) return true;
+    return last - first > 1 && subdivide(first, last, startPoint, endPoint, startTime, endTime);
   }
-  return true;
+  function subdivide(first: number, last: number, startPoint: Vector3, endPoint: Vector3,
+    startTime: number, endTime: number): boolean {
+    const middle = Math.floor((first + last) / 2);
+    const point = from.clone().lerp(to, middle / count);
+    const time = begin + (end - begin) * middle / count;
+    return covered(first, middle, startPoint, point, startTime, time) &&
+      covered(middle, last, point, endPoint, time, endTime);
+  }
+  return subdivide(0, count, from, to, begin, end);
 }
 
 export function clearCoast(flight: FlightState, ctx: GlideContext) {
