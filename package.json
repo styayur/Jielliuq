@@ -1,6 +1,6 @@
 {
   "name": "jielliuq",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Fixed-step surface flight for finite static Three.js worlds",
   "license": "AGPL-3.0-only",
   "type": "module",

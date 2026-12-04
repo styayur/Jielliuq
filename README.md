@@ -8,7 +8,7 @@
 
 [下载 v0.3.0](https://github.com/styayur/Jielliuq/releases/tag/v0.3.0)。Minimal、Three.js Starter 和 Agent Starter 均带有同版内核。静态站可展示真实模型记录，部署推理服务后可执行新实验。
 
-主线接入候选见 [Confluence 0.4.0](docs/CONFLUENCE.md)：宿主能力契约、显式捕获/释放和只读运动诊断。候选尚未正式发行；不扩大已验证静态资产范围。
+已发行 [Confluence 0.4.0](docs/CONFLUENCE.md) 提供宿主能力契约、显式捕获/释放和只读运动诊断。当前 [Surface Flow 0.5.0 候选](docs/SURFACE-FLOW.md) 改善连续曲面、转移、曲率制动与动量交接；候选测试和正式发行资格分别记录。
 
 ## 从源码启动
 

@@ -8,10 +8,26 @@ import type { ControlSettings } from './controlSettings.js';
 export const glideTuning = Object.freeze({
   acceleration: 260, emergencyAcceleration: 560, planningHz: 15, clearance: 6, attitudeRate: 4.2,
   captureSeconds: 2, reacquireSeconds: 0.36, followingAcceleration: 230,
+  followingJerk: 2400,
 });
+export interface PatchProbeDiagnostic {
+  seconds: number;
+  turn: number;
+  reason: 'CONTACT' | 'FRAME' | 'LATERAL_EDGE' | 'FOOTPRINT' | 'REACH' | 'COLLISION' | 'ACCEPTED' | 'SELECTED';
+  alignment?: number;
+  overhang?: number;
+  sideways?: number;
+  span: number;
+  origin?: Vec3;
+  position?: Vec3;
+  normal?: Vec3;
+  heading?: Vec3;
+  lateralAcceleration?: number;
+}
 export interface GlideContext {
   config?:Readonly<MotionConfig>;
   onCaptureReject?:(reason:'BRAKING_LIMIT'|'TURN_LIMIT'|'NO_CLEAR_PATH')=>void;
+  onPatchProbe?:(diagnostic:PatchProbeDiagnostic)=>void;
   world: SurfaceProvider;
   worldUp: Vec3;
   bodyRadius: number;
@@ -237,7 +253,6 @@ export function planTransfer(flight: FlightState, wall: SurfaceQuery, ctx: Glide
     if (!hasFrame(roof)) continue;
     const roofNormal = vec(roof.contact.normal);
     const cosine = normal.dot(roofNormal);
-    const acrossDirection = heading.clone().applyQuaternion(new Quaternion().setFromUnitVectors(normal, roofNormal));
     const sine = Math.sqrt(Math.max(0, 1 - cosine * cosine));
     // The along-edge component of momentum stays continuous through an
     // oblique crossing. Only the perpendicular component rounds the corner.
@@ -245,6 +260,7 @@ export function planTransfer(flight: FlightState, wall: SurfaceQuery, ctx: Glide
         vec(roof.contact.velocity).distanceTo(surfaceVelocity) > 0.25) continue;
     const along = vec(roof.point).sub(wall.point).dot(roofNormal) / heading.dot(roofNormal);
     if (along <= 0.2) continue;
+    const acrossDirection = heading.clone().applyQuaternion(new Quaternion().setFromUnitVectors(normal, roofNormal));
     const edge = vec(wall.point).addScaledVector(heading, along);
     const before = ctx.world.queryGlide?.(edge.clone().addScaledVector(heading, -0.25).addScaledVector(normal, 0.15), 0.22);
     const after = ctx.world.queryGlide?.(edge.clone().addScaledVector(acrossDirection, 0.25).addScaledVector(roofNormal, 0.15), 0.22);
