@@ -8,6 +8,8 @@ type Contact = SurfaceQuery & { contact: NonNullable<SurfaceQuery['contact']> };
 const vec = (p: Vec3) => new Vector3().copy(p);
 
 export function transportTangent(tangent: Vec3, from: Vec3, to: Vector3) {
+  if (from.x === to.x && from.y === to.y && from.z === to.z)
+    return vec(tangent).projectOnPlane(to).normalize();
   return vec(tangent).applyQuaternion(new Quaternion().setFromUnitVectors(vec(from), to))
     .projectOnPlane(to).normalize();
 }
