@@ -1,0 +1,32 @@
+# Colorful Worlds Alpha
+
+See [qualification scope and reproduction](docs/COLORFUL-WORLDS.md) and [world records](acceptance/colorful-worlds). The following Phase 1 results describe the historical development build.
+
+# Continuity Phase 1
+
+The independent engine candidate is `0.6.0-dev.1`. The reviewed architecture branch is `73d9164698ea129cbbd3a01f569ff38e45b89b89`. Consumers use the new admission API only for verified finite static collision. The existing static API and legacy engines remain available. [Host contract](docs/CONTINUITY.md)
+
+| Check | Result |
+| --- | --- |
+| TypeScript package build | PASS |
+| Vitest | PASS, 50 tests across seven files |
+| Agent example | PASS, 240 fixed steps and replay |
+| Frozen gallery release | PASS, release requested at boundary 156, free flight at tick 268, final tick 396 |
+| Vertical Core arrival, seed 11 | PASS, 360 steps at 120 Hz against 72 real collision nodes, including five glide surfaces |
+| Route lifetime | PASS, retire closed admission while the active route retained its surface; final release disposed the generation once |
+| Historical oblique S-curve deadline and moving intersections | OPEN, outside this change |
+| Human flight, physical controller, Radeon 780M, Web and Windows | Tracked by the consuming game; independent engine replay covers simulation only |
+
+The Vertical Core replay captured at tick 1, entered GLIDING at tick 59, released at tick 121 and reached FLIGHT at tick 151. All committed chords passed the 3.2 m sweep. Minimum sampled centre-to-surface distance above the hull radius was 2.95843 m. Replaying all 360 positions, velocities, attitudes and receipts matched exactly in the same runtime. The physical record binds the package seed, source, collision GLB, motion data, spawn and transform. Its scope is the stock arrival trajectory. [Replay](acceptance/vertical-core-phase1/replay.json) · [Results](acceptance/vertical-core-phase1/evidence.json) · [Qualification](acceptance/vertical-core-phase1/qualification.json)
+
+The developer package SHA-256 is `524f9ed5966a4e5536de198fcb28c04a9ca0251350b84ca807c9f8b5917e23e4`. Rebuild with the locked Node dependencies. Supply a generated seed-11 district and a new results directory to the verifier. Reproducing the tested exchange requires the collision and motion hashes in the qualification file. The verifier checks these resources against the manifest, loads the game world's dedicated GLB and emits new evidence.
+
+```sh
+npm ci
+npm run build
+npm test
+npm run agent
+node verification/gallery-release.mjs
+node verification/district-replay.mjs /path/to/vertical-core/manifest.json /path/to/new-output
+npm pack
+```
