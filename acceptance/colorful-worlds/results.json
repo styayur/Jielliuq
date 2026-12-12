@@ -55,6 +55,11 @@
   ],
   "priorAttempts": [
     {
+      "result": "FAIL",
+      "check": "https://github.com/styayur/Jielliuq/runs/150583957886",
+      "detail": "CodeQL identified an indirect checkout ref on the first PR. The workflow now checks out a literal reviewed producer SHA and independently compares it to the package pin before replay."
+    },
+    {
       "result": "SETUP_ERROR",
       "check": "First dev.1 build was invoked while npm ci was still extracting TypeScript and Three. A rerun after installation passed the build, 50 tests, agent and gallery."
     },
