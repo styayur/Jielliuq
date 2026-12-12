@@ -1,3 +1,7 @@
+# Colorful Worlds Alpha
+
+See [qualification scope and reproduction](docs/COLORFUL-WORLDS.md) and [world records](acceptance/colorful-worlds). The following Phase 1 results describe the historical development build.
+
 # Continuity Phase 1
 
 The independent engine candidate is `0.6.0-dev.1`. The reviewed architecture branch is `73d9164698ea129cbbd3a01f569ff38e45b89b89`. Consumers use the new admission API only for verified finite static collision. The existing static API and legacy engines remain available. [Host contract](docs/CONTINUITY.md)
