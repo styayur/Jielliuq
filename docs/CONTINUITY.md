@@ -14,6 +14,19 @@ Permission to use surface assistance requires both an implemented capability and
 
 A lease pins collision data for the whole lifetime of a query or accepted route. Eviction must wait for every owner to release that exact generation. On a world reset the host discards pending work before installing the new generation. Visual and semantic loaders have independent lifetimes. Missing physics coverage rejects the proposed step.
 
+## Hybrid World Foundation, protocol v1
+
+| Boundary | Contract |
+| --- | --- |
+| World package | V2Wpro declares `v2w-hybrid-world` version 1. Asset IDs are unique within a manifest. SHA-256 uses 64 lowercase hexadecimal characters and covers the exact file bytes. The client verifies role, bounds, file length, digest and decoded format before use. |
+| Frame and roles | Right-handed, metres, +Y up. Matrices use glTF column-major order. The first district has an identity world transform. The visual GLB and optional splats supply appearance. A dedicated static collision GLB supplies every physical triangle. A semantic declaration identifies a possible interaction. |
+| Physical identity | Skimmer supplies the world ID, world version, unsigned 32-bit seed and actual collision and motion bytes. Jielliuq computes separate SHA-256 digests of those bytes, the collision transform and the spawn. Matrix values and the six spawn values are IEEE-754 binary64 little-endian, in field order, with negative zero written as positive zero. Spawn contains position followed by the point to face, each XYZ. |
+| Motion capability | The Phase 1 candidate interprets only `static-surface` on fully resident finite static geometry. The host decodes and validates this geometry, checks the actual configuration and owns final sweep, coverage and collision decisions. The stock profile uses 120 Hz and a 3.2 m body radius. |
+| Qualification record | The host looks up a reviewed `jielliuq-qualification/1` record packaged separately from the world. It binds the physical identity, stock profile, clock, radius, implementation version, source digest, capabilities and digest of a passing replay. V2Wpro can request a capability. Only a matching trusted record can authorize the new solver. |
+| Surface identity and lease | Bind an opaque local surface ID to the current collision digest, chunk ID, generation and world epoch. Leases pin a generation for queries and accepted trajectories. Retirement closes admission and defers final disposal until the last owner releases. A reloaded generation never inherits an old handle. |
+| World epoch and async completion | Skimmer owns a monotonically increasing safe integer epoch. Before switching, cancel pending loads and captures, discard accepted trajectories, then revoke the old pool and release its resources. A late completion can only dispose its own resources. The visual pool drains independently of physics. |
+| Legacy fallback | Missing, malformed or mismatched qualification selects the game's Legacy implementation for an otherwise usable physical world. Missing mandatory physics closes admission to that world. Existing pinned engines retain their previous selection rules for their own worlds. Toggling Spark preserves the same physical identity, leases, spawn, save and solver. |
+
 ## Frozen experiments
 
 * [Skimmer #76](https://github.com/styayur/Skimmer-Scraper/issues/76) uses two translating meshes, a carrier moving 8 m/s and an occupied crossing moving 32 m/s. Record the minimum swept hull clearance, phase transitions and host shield outcomes under neutral input, together with the unoccupied controls. Rotation, deformation and arbitrary non-manifold intersections need separate witnesses.
