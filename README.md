@@ -10,6 +10,8 @@
 
 已发行 [Confluence 0.4.0](docs/CONFLUENCE.md) 提供宿主能力契约、显式捕获/释放和只读运动诊断。当前 [Surface Flow 0.5.0 候选](docs/SURFACE-FLOW.md) 改善连续曲面、转移、曲率制动与动量交接；候选测试和正式发行资格分别记录。
 
+[Colorful Worlds Alpha 0.6.0-alpha.1](docs/COLORFUL-WORLDS.md) 为翠渊双路线及 Kinetic Metropolis 入口提供有限静态世界的资格验证。
+
 ## 从源码启动
 
 使用 Node.js 26、npm 11 和 Python 3。在仓库根目录运行以下命令。
