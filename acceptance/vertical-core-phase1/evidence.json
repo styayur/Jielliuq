@@ -9,7 +9,7 @@
     "spawnSha256": "b2e1558da45d8db70af25fb0ef8d35f97d21c816c1a1e46a83411f3d1180444c"
   },
   "source": "d1c9a28f7f8313c48f32f0ab2a44c5ec5c88fe10f796574639d1d3a777f11a30",
-  "version": "0.6.0-dev.1",
+  "version": "0.6.0-alpha.1",
   "profile": "stock",
   "fixedHz": 120,
   "bodyRadius": 3.2,
@@ -115,5 +115,5 @@
   "finalPhase": "FLIGHT",
   "minSampledHullClearanceM": 2.9584307712798674,
   "disposed": 1,
-  "replaySha256": "62d1431372ee12a62f2f598a5eea70f38d1cf8357a468527a9f8ca1537236fe1"
+  "replaySha256": "3e60ef70d79f82c7039b225940fdf07ea5016520cd23bf9e0b516da21f7ddaeb"
 }

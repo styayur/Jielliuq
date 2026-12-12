@@ -1,3 +1,8 @@
+# v0.6.0-alpha.1 · Colorful Worlds
+
+- 为翠渊双路线和 Kinetic Metropolis 入口提供各自的静态运动资格记录，使用实际碰撞资源、固定步长回放和显式资源租约。
+- Add physical identity checks, deferred retirement and reproducible route verification. The stock flight kernel and collision limits are unchanged. [Compatibility and replay](docs/COLORFUL-WORLDS.md)
+
 # v0.3.0 Developer Experience
 
 新增全屏飞行、在线构建器、开发指南和 Agent 实验入口。支持导入静态 GLB、用真实内核试飞、导出配置和可重建源码，提供包含发行内核的三个独立模板。模型适配增加结构化输出、独立动作校验、有限重试和精确回放。附 DGX Spark 单机 Compose 方案。沿用 v0.2 运动配置和运动实现。[验收记录](acceptance/v0.3.0.md)
