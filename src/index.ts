@@ -9,3 +9,5 @@ export { glideTuning } from './flight/surfaceTrajectory.js';
 export type { SurfaceProvider, SurfaceQuery, SweepHit } from './world/worldTypes.js';
 export * from './config.js';
 export * from './integration.js';
+export * from './capabilities.js';
+export * from './surfaceLease.js';
