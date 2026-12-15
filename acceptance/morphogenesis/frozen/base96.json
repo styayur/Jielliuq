@@ -1,0 +1,64 @@
+[
+  {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "engine": "legacy",
+    "source": "frozen-skimmer",
+    "deadlinePassed": false,
+    "covered": 52,
+    "firstFlight": 279,
+    "deadline": "RECOVERY",
+    "changes": [
+      [
+        31,
+        "ATTACHING"
+      ],
+      [
+        84,
+        "GLIDING"
+      ],
+      [
+        239,
+        "REACQUIRE"
+      ],
+      [
+        249,
+        "RECOVERY"
+      ],
+      [
+        279,
+        "FLIGHT"
+      ]
+    ],
+    "maxError": 0,
+    "mismatches": 0
+  },
+  {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "engine": "candidate",
+    "source": "d1c9a28f7f8313c48f32f0ab2a44c5ec5c88fe10f796574639d1d3a777f11a30",
+    "deadlinePassed": false,
+    "covered": 52,
+    "firstFlight": 307,
+    "deadline": "GLIDING",
+    "changes": [
+      [
+        31,
+        "ATTACHING"
+      ],
+      [
+        89,
+        "GLIDING"
+      ],
+      [
+        277,
+        "DETACHING"
+      ],
+      [
+        307,
+        "FLIGHT"
+      ]
+    ],
+    "maxError": 10.013837054827336,
+    "mismatches": 9
+  }
+]

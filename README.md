@@ -1,5 +1,27 @@
 # Jielliuq 界流
 
+## Morphogenesis 0.6.0-rc.1
+
+新 API `advanceStreamMotion` 供能同步提供分块碰撞的宿主使用。它要求 120 Hz、3.2 米机体半径、右手 Y 向上米制坐标。宿主负责时钟、装载、覆盖判断、护盾和碰撞后果。可从包根导入 `STREAM_MOTION` 查询参数。
+
+```js
+import { advanceStreamMotion } from 'jielliuq'
+const step = advanceStreamMotion(flight, glide, input, { world, settings, worldUp, bodyRadius: 3.2 })
+if (step.status === 'uncovered') return waitForTiles()
+return resolveContact(step.candidate, step.clear)
+```
+
+提供 queryNearest、queryGlide、queryGlideAhead、isGlideVolumeCovered 与 glideChordClear。缺覆盖须原样重试当前输入。每次替换几何时更换 geometryId，同一连续面跨区块保留 logicalSurfaceId。clear 为保守弦检测，宿主须继续执行实体碰撞。动态几何不在此接口的验证范围。有限世界仍按资源与内核身份独立校验。
+
+| 生产端 | 运动 | 宿主 | 范围 |
+| --- | --- | --- | --- |
+| v2w-stream 0.7.0-rc.1 | jielliuq 0.6.0-rc.1 | Skimmer 0.14.0-rc.1 | 天穹群岛、丝域、光脉地窟 |
+| V2Wpro 0.7.0-alpha.1 | jielliuq 0.6.0-alpha.1 | Skimmer 0.14.0-alpha.1 及上述候选 | 既有两套固定资源 |
+
+运行 npm ci、npm run build、npm test、npm run agent、npm pack。历史 Alpha 证据在 acceptance/colorful-worlds。候选的两个独立重放见 acceptance/morphogenesis。线上演示与 Stable 版本的身份单独记录。
+
+## 有限静态世界
+
 有限静态三角网格上的 120 Hz 贴面飞行内核。它保留 Skimmer 的街机飞行、捕获规划、表面转移、脱离和重捕获。Node.js 可独立推进模拟，浏览器 Lab 和 Skimmer 的有限世界入口消费同一包。
 
 [直接飞行](https://styayur.github.io/Jielliuq/) · [在线构建器](https://styayur.github.io/Jielliuq/?view=builder) · [开发指南](docs/START.md) · [Agent 实验](https://styayur.github.io/Jielliuq/?view=agent)

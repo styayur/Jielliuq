@@ -172,13 +172,7 @@ function orient(previous: FlightState, forward: Vector3, up: Vector3, dt: number
   up.normalize();
   const right = up.clone().cross(back).normalize();
   const target = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(right, up, back));
-  const relative = orientation.clone().invert().multiply(target).normalize();
-  if (relative.w < 0) relative.set(-relative.x, -relative.y, -relative.z, -relative.w);
-  const rotationAngle = 2 * Math.atan2(Math.hypot(relative.x, relative.y, relative.z), relative.w);
-  if (rotationAngle > 1e-12) {
-    const axis = new Vector3(relative.x, relative.y, relative.z).normalize();
-    orientation.multiply(new Quaternion().setFromAxisAngle(axis, Math.min(rotationAngle, glideTuning.attitudeRate * dt))).normalize();
-  }
+  orientation.rotateTowards(target, glideTuning.attitudeRate * dt);
   // Preserve small rotations as the nose crosses vertical. The default Euler
   // conversion snaps roll to zero throughout a wider near-pole band.
   const nose = new Vector3(0, 0, -1).applyQuaternion(orientation);
@@ -326,7 +320,7 @@ function advanceGlide(state: GlideState, previous: FlightState, free: FlightStat
   if (mayPlan && ctx) {
     const trajectory = state.phase === 'GLIDING' && planTransfer(previous, hit, ctx);
     if (trajectory) return followPlan({ phase: 'TRANSFER', time: 0, trajectory }, previous, free, dt, ctx);
-    const guidance = planSurfacePatches(previous, { ...hit, contact: hit.contact }, tangent, ctx, dt, state.acceleration);
+    const guidance = planSurfacePatches(previous, { ...hit, contact: hit.contact }, tangent, ctx, dt, state.tangent ? state.acceleration : undefined);
     if (state.phase !== 'ARMED' && (guidance?.depth ?? 0) < 2 && !clearCoast(previous, ctx)) {
       return releaseSurface({ phase: 'RECOVERY', time: 0, normal, contactLossReason: 'BLOCKED_RUNOUT' }, previous, free, dt, ctx);
     }
@@ -346,20 +340,30 @@ function advanceGlide(state: GlideState, previous: FlightState, free: FlightStat
   const velocity = tangent.clone().multiplyScalar(speed).addScaledVector(normal, correctedSpeed).add(surfaceVelocity);
   velocity.sub(previous.velocity).clampLength(0, maxVelocityChange).add(previous.velocity);
 
-  const desiredAcceleration = velocity.clone().sub(previous.velocity).divideScalar(dt);
-  const priorAcceleration = state.acceleration ?? { x: 0, y: 0, z: 0 };
-  const accelerationTarget = desiredAcceleration.clone().clampLength(0,
-    Math.sqrt(2 * glideTuning.followingJerk * velocity.distanceTo(previous.velocity)));
-  const acceleration = accelerationTarget.sub(priorAcceleration)
-    .clampLength(0, glideTuning.followingJerk * dt).add(priorAcceleration)
-    .clampLength(0, glideTuning.followingAcceleration);
-  const continuousVelocity = vector(previous.velocity).addScaledVector(acceleration, dt);
+  // Preserve the analytic tangent integration on a flat, unsteered face.
+  // Carrying the acceleration of a completed redirect into a plane causes
+  // artificial overshoot. Curvature and steering still use the jerk limiter.
+  const planar = peakCurvature < 1e-10 && turnRate === 0 && steering === 0 &&
+    (!state.normal || normal.distanceToSquared(state.normal) < 1e-18) &&
+    Math.abs(normalSpeed) < .01 && Math.abs(correction) < .01 &&
+    (state.continuityHoldUntil ?? 0) <= free.elapsed;
+  let continuousVelocity = velocity, continuityLimited = false;
+  if (!planar) {
+    const desiredAcceleration = velocity.clone().sub(previous.velocity).divideScalar(dt);
+    const priorAcceleration = state.acceleration ?? { x: 0, y: 0, z: 0 };
+    const accelerationTarget = desiredAcceleration.clone().clampLength(0,
+      Math.sqrt(2 * glideTuning.followingJerk * velocity.distanceTo(previous.velocity)));
+    const acceleration = accelerationTarget.sub(priorAcceleration)
+      .clampLength(0, glideTuning.followingJerk * dt).add(priorAcceleration)
+      .clampLength(0, glideTuning.followingAcceleration);
+    continuityLimited = acceleration.distanceToSquared(desiredAcceleration) > 1e-12;
+    continuousVelocity = vector(previous.velocity).addScaledVector(acceleration, dt);
+  }
   const position = vector(previous.position).addScaledVector(continuousVelocity, dt);
   let continuityOverride: GlideState['continuityOverride'];
   const curvatureAcceleration = state.normal ? normal.distanceTo(state.normal) * tangentSpeed / dt : 0;
   const continuityHoldUntil = curvatureAcceleration > glideTuning.followingAcceleration * 0.65
     ? free.elapsed + 1 / glideTuning.planningHz : state.continuityHoldUntil;
-  const continuityLimited = acceleration.distanceToSquared(desiredAcceleration) > 1e-12;
   const curvatureLimited = (continuityHoldUntil ?? 0) > free.elapsed;
   if (curvatureLimited || ctx && (!clearChord(ctx, vector(previous.position), position, 0, dt, glideTuning.followingAcceleration) ||
       continuityLimited && !clearCoast({ ...free, position, velocity: continuousVelocity }, ctx))) {
@@ -368,7 +372,7 @@ function advanceGlide(state: GlideState, previous: FlightState, free: FlightStat
       return loseContact(false, 'BLOCKED_STEP');
     continuityOverride = curvatureLimited ? 'SURFACE_CURVATURE' : 'COLLISION_CLEARANCE';
   } else velocity.copy(continuousVelocity);
-  tangent.copy(velocity).sub(surfaceVelocity).projectOnPlane(normal).normalize();
+  if (!planar) tangent.copy(velocity).sub(surfaceVelocity).projectOnPlane(normal).normalize();
   const { attitude, error } = orient(previous, tangent, normal.clone(), dt);
   const settled = Math.abs(offset.dot(normal) - desiredDistance) < 1 && error < 0.14;
   const phase = state.phase === 'GLIDING' || settled ? 'GLIDING' : 'ATTACHING';
