@@ -1,0 +1,1488 @@
+{
+  "source": "d1c9a28f7f8313c48f32f0ab2a44c5ec5c88fe10f796574639d1d3a777f11a30",
+  "version": "0.6.0-alpha.1",
+  "packageSha256": "15c4716161f8cde397a16ec1a8bbc6923e02a564674a04aa4405b2cfe0c023f4",
+  "stock": {
+    "profile": "stock",
+    "fixedHz": 120,
+    "bodyRadiusM": 3.2,
+    "glideClearanceM": 6,
+    "speed": {
+      "min": 34,
+      "cruise": 66,
+      "boost": 102,
+      "max": 116
+    },
+    "rate": {
+      "pitch": 1.18,
+      "roll": 2.55,
+      "yaw": 0.56,
+      "bankTurn": 1.02,
+      "pitchLimit": 1.18,
+      "rollLimit": 1.36
+    },
+    "control": {
+      "attack": 7.5,
+      "release": 5.2,
+      "autoLevel": 1.55,
+      "speedResponse": 1.35,
+      "gravityAlongNose": 6.8
+    },
+    "glide": {
+      "planningHz": 15,
+      "attitudeRate": 4.2,
+      "captureSeconds": 2,
+      "reacquireSeconds": 0.36,
+      "captureAcceleration": 260,
+      "emergencyAcceleration": 560,
+      "followingAcceleration": 230,
+      "followingJerk": 2400,
+      "releaseAcceleration": 110,
+      "glideRangeM": 11,
+      "handoffSeconds": 0.25
+    }
+  },
+  "turns": [
+    {
+      "profile": "classic",
+      "speed": 34,
+      "roll": 0,
+      "yaw": 1,
+      "firstYawRate": 0.035,
+      "radiusM": 61.35354030792953,
+      "bankRad": 0
+    },
+    {
+      "profile": "classic",
+      "speed": 34,
+      "roll": 1,
+      "yaw": 0,
+      "firstYawRate": 0.000697869113018025,
+      "radiusM": 66.86729829708042,
+      "bankRad": 1.36
+    },
+    {
+      "profile": "classic",
+      "speed": 34,
+      "roll": 1,
+      "yaw": 1,
+      "firstYawRate": 0.035697869113018026,
+      "radiusM": 31.99593393699714,
+      "bankRad": 1.36
+    },
+    {
+      "profile": "classic",
+      "speed": 66,
+      "roll": 0,
+      "yaw": 1,
+      "firstYawRate": 0.035,
+      "radiusM": 117.85714285714286,
+      "bankRad": 0
+    },
+    {
+      "profile": "classic",
+      "speed": 66,
+      "roll": 1,
+      "yaw": 0,
+      "firstYawRate": 0.001354687101740872,
+      "radiusM": 66.17059477538592,
+      "bankRad": 1.36
+    },
+    {
+      "profile": "classic",
+      "speed": 66,
+      "roll": 1,
+      "yaw": 1,
+      "firstYawRate": 0.036354687101740876,
+      "radiusM": 42.3777270845842,
+      "bankRad": 1.36
+    },
+    {
+      "profile": "classic",
+      "speed": 102,
+      "roll": 0,
+      "yaw": 1,
+      "firstYawRate": 0.035,
+      "radiusM": 182.1428571428571,
+      "bankRad": 0
+    },
+    {
+      "profile": "classic",
+      "speed": 102,
+      "roll": 1,
+      "yaw": 0,
+      "firstYawRate": 0.0018288275873501775,
+      "radiusM": 75.75084923781553,
+      "bankRad": 1.36
+    },
+    {
+      "profile": "classic",
+      "speed": 102,
+      "roll": 1,
+      "yaw": 1,
+      "firstYawRate": 0.036828827587350184,
+      "radiusM": 53.50063134463357,
+      "bankRad": 1.36
+    },
+    {
+      "profile": "classic",
+      "speed": 116,
+      "roll": 0,
+      "yaw": 1,
+      "firstYawRate": 0.035,
+      "radiusM": 206.86318325813795,
+      "bankRad": 0
+    },
+    {
+      "profile": "classic",
+      "speed": 116,
+      "roll": 1,
+      "yaw": 0,
+      "firstYawRate": 0.0018288275873501775,
+      "radiusM": 86.03171188619037,
+      "bankRad": 1.36
+    },
+    {
+      "profile": "classic",
+      "speed": 116,
+      "roll": 1,
+      "yaw": 1,
+      "firstYawRate": 0.036828827587350184,
+      "radiusM": 60.761706936389885,
+      "bankRad": 1.36
+    },
+    {
+      "profile": "precision",
+      "speed": 34,
+      "roll": 0,
+      "yaw": 1,
+      "firstYawRate": 0.036750000000000005,
+      "radiusM": 58.43194315040907,
+      "bankRad": 0
+    },
+    {
+      "profile": "precision",
+      "speed": 34,
+      "roll": 1,
+      "yaw": 0,
+      "firstYawRate": 0.0007327625465881752,
+      "radiusM": 66.56608612184216,
+      "bankRad": 1.3823125
+    },
+    {
+      "profile": "precision",
+      "speed": 34,
+      "roll": 1,
+      "yaw": 1,
+      "firstYawRate": 0.03748276254658818,
+      "radiusM": 31.117176668001907,
+      "bankRad": 1.3823125
+    },
+    {
+      "profile": "precision",
+      "speed": 66,
+      "roll": 0,
+      "yaw": 1,
+      "firstYawRate": 0.035,
+      "radiusM": 117.85714285714286,
+      "bankRad": 0
+    },
+    {
+      "profile": "precision",
+      "speed": 66,
+      "roll": 1,
+      "yaw": 0,
+      "firstYawRate": 0.0013546871017408718,
+      "radiusM": 65.88591126015419,
+      "bankRad": 1.38125
+    },
+    {
+      "profile": "precision",
+      "speed": 66,
+      "roll": 1,
+      "yaw": 1,
+      "firstYawRate": 0.036354687101740876,
+      "radiusM": 42.26078255292287,
+      "bankRad": 1.38125
+    },
+    {
+      "profile": "precision",
+      "speed": 102,
+      "roll": 0,
+      "yaw": 1,
+      "firstYawRate": 0.0252,
+      "radiusM": 252.97619047619045,
+      "bankRad": 0
+    },
+    {
+      "profile": "precision",
+      "speed": 102,
+      "roll": 1,
+      "yaw": 0,
+      "firstYawRate": 0.0013167560493232704,
+      "radiusM": 75.5124828775154,
+      "bankRad": 1.3753000000000002
+    },
+    {
+      "profile": "precision",
+      "speed": 102,
+      "roll": 1,
+      "yaw": 1,
+      "firstYawRate": 0.02651675604932327,
+      "radiusM": 58.15378672488677,
+      "bankRad": 1.3753000000000002
+    },
+    {
+      "profile": "precision",
+      "speed": 116,
+      "roll": 0,
+      "yaw": 1,
+      "firstYawRate": 0.0252,
+      "radiusM": 287.3099767474138,
+      "bankRad": 0
+    },
+    {
+      "profile": "precision",
+      "speed": 116,
+      "roll": 1,
+      "yaw": 0,
+      "firstYawRate": 0.0013167560493232704,
+      "radiusM": 85.76099457755241,
+      "bankRad": 1.3753000000000002
+    },
+    {
+      "profile": "precision",
+      "speed": 116,
+      "roll": 1,
+      "yaw": 1,
+      "firstYawRate": 0.02651675604932327,
+      "radiusM": 66.04638594743095,
+      "bankRad": 1.3753000000000002
+    }
+  ],
+  "issue96": [
+    {
+      "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+      "engine": "legacy",
+      "source": "frozen-skimmer",
+      "deadlinePassed": false,
+      "covered": 52,
+      "firstFlight": 279,
+      "deadline": "RECOVERY",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          84,
+          "GLIDING"
+        ],
+        [
+          239,
+          "REACQUIRE"
+        ],
+        [
+          249,
+          "RECOVERY"
+        ],
+        [
+          279,
+          "FLIGHT"
+        ]
+      ],
+      "maxError": 0,
+      "mismatches": 0
+    },
+    {
+      "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+      "engine": "candidate",
+      "source": "d1c9a28f7f8313c48f32f0ab2a44c5ec5c88fe10f796574639d1d3a777f11a30",
+      "deadlinePassed": false,
+      "covered": 52,
+      "firstFlight": 307,
+      "deadline": "GLIDING",
+      "changes": [
+        [
+          31,
+          "ATTACHING"
+        ],
+        [
+          89,
+          "GLIDING"
+        ],
+        [
+          277,
+          "DETACHING"
+        ],
+        [
+          307,
+          "FLIGHT"
+        ]
+      ],
+      "maxError": 10.013837054827336,
+      "mismatches": 9
+    }
+  ],
+  "bench": {
+    "pairedStatesPassed": false,
+    "diagnosticPassed": false,
+    "firstPitch": [
+      0.0011208102393139366,
+      0.0011208102393139362
+    ],
+    "speedAt104": [
+      83.72256350635858,
+      83.85102602323636
+    ],
+    "diagnostic": {
+      "version": "0.6.0-alpha.1",
+      "source": "d1c9a28f7f8313c48f32f0ab2a44c5ec5c88fe10f796574639d1d3a777f11a30",
+      "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+      "node": "v24.24.0",
+      "platform": "win32",
+      "triangles": 12,
+      "units": "microseconds per motion step including spatial queries",
+      "scope": "advanceMotion in game fixed step; excludes renderer, Agent recording, world build and shields",
+      "warmupPairs": 4,
+      "stepsPerTrial": 2880,
+      "pairedTrials": 15,
+      "baselineP95": [
+        12.8,
+        12.6,
+        12.7,
+        12.6,
+        12.4,
+        12.6,
+        10.2,
+        12.4,
+        11.9,
+        12.4,
+        12.3,
+        12.3,
+        11.4,
+        10.9,
+        10.9
+      ],
+      "packageP95": [
+        15.6,
+        12.6,
+        14.2,
+        14.6,
+        13.7,
+        15.5,
+        14.2,
+        12.2,
+        14.1,
+        16.3,
+        12.5,
+        10.3,
+        10.4,
+        16.5,
+        14.9
+      ],
+      "baselineMedian": 12.4,
+      "packageMedian": 14.2,
+      "regressionPercent": 14.516129032258052,
+      "thresholdPercent": 10
+    }
+  },
+  "samples": [
+    {
+      "folder": "silk-expanse-grammar-1000",
+      "identity": {
+        "worldId": "silk-expanse",
+        "worldVersion": "0.1.0",
+        "seed": 1000,
+        "collisionSha256": "461a3eae37bd85527b51e191447890881af99c8b332052a8177f9ad320fe21aa",
+        "motionSha256": "d0a64729512204583d68fc25b49e3c749a9df5ddb9148f7019f918acf0abbd05",
+        "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+        "spawnSha256": "e9ff9d1ab2f1ce1a7bcb9b17e379e6deabcf6f5b03bd9eb4c6ac934704c65b40"
+      },
+      "manifestSha256": "8481d086c988ec1620d412b19f9fcaa4ab7fcdb1ac08c8bb99e0422b9de99184",
+      "motionQualified": false,
+      "probes": [
+        {
+          "id": "precision-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6081,
+          "released": true
+        },
+        {
+          "id": "precision-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5759,
+          "released": true
+        },
+        {
+          "id": "precision-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4274,
+          "released": true
+        },
+        {
+          "id": "precision-116",
+          "firstGlideTick": 53,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4192,
+          "released": true
+        },
+        {
+          "id": "classic-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6081,
+          "released": true
+        },
+        {
+          "id": "classic-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5759,
+          "released": true
+        },
+        {
+          "id": "classic-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4274,
+          "released": true
+        },
+        {
+          "id": "classic-116",
+          "firstGlideTick": 53,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4192,
+          "released": true
+        },
+        {
+          "id": "drop",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5212,
+          "drop": true
+        },
+        {
+          "id": "transfer-9",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5149,
+          "from": "ribbon-e0",
+          "target": "ribbon-e1",
+          "reached": true
+        },
+        {
+          "id": "transfer-10",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4364,
+          "from": "ribbon-e1",
+          "target": "ribbon-e2",
+          "reached": true
+        },
+        {
+          "id": "transfer-11",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5091,
+          "from": "ribbon-e3",
+          "target": "ribbon-e4",
+          "reached": true
+        },
+        {
+          "id": "transfer-12",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.2612,
+          "from": "ribbon-e4",
+          "target": "ribbon-e5",
+          "reached": true
+        },
+        {
+          "id": "transfer-13",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4096,
+          "from": "ribbon-e5",
+          "target": "ribbon-e6",
+          "reached": true
+        },
+        {
+          "id": "transfer-14",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.3072,
+          "from": "ribbon-e6",
+          "target": "ribbon-e7",
+          "reached": true
+        },
+        {
+          "id": "transfer-15",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4301,
+          "from": "ribbon-e7",
+          "target": "ribbon-e8",
+          "reached": true
+        }
+      ]
+    },
+    {
+      "folder": "silk-expanse-grammar-16838",
+      "identity": {
+        "worldId": "silk-expanse",
+        "worldVersion": "0.1.0",
+        "seed": 16838,
+        "collisionSha256": "e321b9a56c4383ca699a98d85222e8e878656377822c98c0f8d6a171023db13d",
+        "motionSha256": "f25b7f7a7cc3a065e29259ab6a611d02926f2569ec8f9e1bf264c3781a5af89e",
+        "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+        "spawnSha256": "8897f618c4b38bf6f77751138998f1da7a911ea9a94ec6a2beec681a7581c7cd"
+      },
+      "manifestSha256": "ec4b026654650f9a0a800a783732a26be7d6117102e5d7b0b017f08e2906b030",
+      "motionQualified": false,
+      "probes": [
+        {
+          "id": "precision-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6081,
+          "released": true
+        },
+        {
+          "id": "precision-66",
+          "firstGlideTick": 55,
+          "clear": false,
+          "blocked": null,
+          "minimumBoundM": -0.2631,
+          "released": false
+        },
+        {
+          "id": "precision-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4273,
+          "released": true
+        },
+        {
+          "id": "precision-116",
+          "firstGlideTick": 53,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4192,
+          "released": true
+        },
+        {
+          "id": "classic-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6081,
+          "released": true
+        },
+        {
+          "id": "classic-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 0.0342,
+          "released": true
+        },
+        {
+          "id": "classic-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4273,
+          "released": true
+        },
+        {
+          "id": "classic-116",
+          "firstGlideTick": 53,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4192,
+          "released": true
+        },
+        {
+          "id": "drop",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5062,
+          "drop": true
+        },
+        {
+          "id": "transfer-9",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4948,
+          "from": "ribbon-e0",
+          "target": "ribbon-e1",
+          "reached": true
+        },
+        {
+          "id": "transfer-10",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.441,
+          "from": "ribbon-e1",
+          "target": "ribbon-e2",
+          "reached": true
+        },
+        {
+          "id": "transfer-11",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4589,
+          "from": "ribbon-e2",
+          "target": "ribbon-e3",
+          "reached": true
+        },
+        {
+          "id": "transfer-12",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4589,
+          "from": "ribbon-e2",
+          "target": "ribbon-e5",
+          "reached": true
+        },
+        {
+          "id": "transfer-13",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.521,
+          "from": "ribbon-e3",
+          "target": "ribbon-e4",
+          "reached": true
+        },
+        {
+          "id": "transfer-14",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5201,
+          "from": "ribbon-e5",
+          "target": "ribbon-e1",
+          "reached": false
+        },
+        {
+          "id": "transfer-15",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5153,
+          "from": "ribbon-e6",
+          "target": "ribbon-e7",
+          "reached": true
+        },
+        {
+          "id": "transfer-16",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5043,
+          "from": "ribbon-e7",
+          "target": "ribbon-e8",
+          "reached": true
+        }
+      ]
+    },
+    {
+      "folder": "silk-expanse-grammar-72271",
+      "identity": {
+        "worldId": "silk-expanse",
+        "worldVersion": "0.1.0",
+        "seed": 72271,
+        "collisionSha256": "3542a8151b6bb8532cd19b693c3554168df762e8bfed33081c2d22c4706d54ee",
+        "motionSha256": "519f063e8db73400d1a7cf71d3f483decc057595716727fa28416234c7948db5",
+        "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+        "spawnSha256": "b87dd1b5f30b6497ab9d7c10f75deaf331ddb9dd4272633ea2ed5e6b411fbc69"
+      },
+      "manifestSha256": "bee32a4bc5df2cc657fafbb27bdd1c0e454c366654ba5b4034e7461b94d0141a",
+      "motionQualified": false,
+      "probes": [
+        {
+          "id": "precision-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6097,
+          "released": true
+        },
+        {
+          "id": "precision-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5762,
+          "released": true
+        },
+        {
+          "id": "precision-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4278,
+          "released": true
+        },
+        {
+          "id": "precision-116",
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 5.2677,
+          "released": false
+        },
+        {
+          "id": "classic-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6097,
+          "released": true
+        },
+        {
+          "id": "classic-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5762,
+          "released": true
+        },
+        {
+          "id": "classic-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4278,
+          "released": true
+        },
+        {
+          "id": "classic-116",
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 5.2677,
+          "released": false
+        },
+        {
+          "id": "drop",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.395,
+          "drop": true
+        },
+        {
+          "id": "transfer-9",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4386,
+          "from": "ribbon-e0",
+          "target": "ribbon-e1",
+          "reached": true
+        },
+        {
+          "id": "transfer-10",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.3916,
+          "from": "ribbon-e1",
+          "target": "ribbon-e2",
+          "reached": true
+        },
+        {
+          "id": "transfer-11",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5033,
+          "from": "ribbon-e2",
+          "target": "ribbon-e3",
+          "reached": true
+        },
+        {
+          "id": "transfer-12",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5049,
+          "from": "ribbon-e3",
+          "target": "ribbon-e0",
+          "reached": false
+        },
+        {
+          "id": "transfer-13",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5049,
+          "from": "ribbon-e3",
+          "target": "ribbon-e4",
+          "reached": false
+        },
+        {
+          "id": "transfer-14",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5247,
+          "from": "ribbon-e4",
+          "target": "ribbon-e5",
+          "reached": true
+        },
+        {
+          "id": "transfer-15",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5027,
+          "from": "ribbon-e5",
+          "target": "ribbon-e6",
+          "reached": true
+        },
+        {
+          "id": "transfer-16",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.2539,
+          "from": "ribbon-e6",
+          "target": "ribbon-e7",
+          "reached": true
+        },
+        {
+          "id": "transfer-17",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.3206,
+          "from": "ribbon-e7",
+          "target": "ribbon-e8",
+          "reached": true
+        },
+        {
+          "id": "transfer-18",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.0693,
+          "from": "ribbon-e8",
+          "target": "ribbon-e1",
+          "reached": false
+        }
+      ]
+    },
+    {
+      "folder": "luminous-subterra-lsystem-16838",
+      "identity": {
+        "worldId": "luminous-subterra",
+        "worldVersion": "0.1.0",
+        "seed": 16838,
+        "collisionSha256": "7d30e2e18cef31ee748b25a4edc5f2dd0f1d5252221999a3e5be9cb8947f6a22",
+        "motionSha256": "efc6838c08f5097a33b054f557db072a69550f7e22c2a8da7fe6a20de8858de7",
+        "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+        "spawnSha256": "e1d6215d7dc09cd90a522cf4058b9046b6bb63f9b14d70684db0cabb605d2862"
+      },
+      "manifestSha256": "6a785c0a29162731ba79909f41debf28f6a39d31fab28c4772c1752af11c896c",
+      "motionQualified": false,
+      "probes": [
+        {
+          "id": "precision-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6081,
+          "released": true
+        },
+        {
+          "id": "precision-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5759,
+          "released": true
+        },
+        {
+          "id": "precision-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.3322,
+          "released": true
+        },
+        {
+          "id": "precision-116",
+          "firstGlideTick": 53,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4192,
+          "released": true
+        },
+        {
+          "id": "classic-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6081,
+          "released": true
+        },
+        {
+          "id": "classic-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5759,
+          "released": true
+        },
+        {
+          "id": "classic-102",
+          "firstGlideTick": 54,
+          "clear": false,
+          "blocked": "COLLISION",
+          "minimumBoundM": -0.1156,
+          "released": false
+        },
+        {
+          "id": "classic-116",
+          "firstGlideTick": 53,
+          "clear": false,
+          "blocked": null,
+          "minimumBoundM": -0.1656,
+          "released": false
+        },
+        {
+          "id": "drop",
+          "firstGlideTick": 55,
+          "clear": false,
+          "blocked": "COLLISION",
+          "minimumBoundM": 0.1346,
+          "drop": false
+        },
+        {
+          "id": "transfer-9",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5077,
+          "from": "span-e0",
+          "target": "span-e1",
+          "reached": true
+        },
+        {
+          "id": "transfer-10",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.3584,
+          "from": "span-e1",
+          "target": "span-e2",
+          "reached": true
+        },
+        {
+          "id": "transfer-11",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5028,
+          "from": "span-e2",
+          "target": "span-e3",
+          "reached": true
+        },
+        {
+          "id": "transfer-12",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5067,
+          "from": "span-e2",
+          "target": "span-e6",
+          "reached": true
+        },
+        {
+          "id": "transfer-13",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4625,
+          "from": "span-e3",
+          "target": "span-e4",
+          "reached": true
+        },
+        {
+          "id": "transfer-14",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5032,
+          "from": "span-e4",
+          "target": "span-e5",
+          "reached": true
+        },
+        {
+          "id": "transfer-15",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.2681,
+          "from": "span-e6",
+          "target": "span-e7",
+          "reached": true
+        }
+      ]
+    },
+    {
+      "folder": "celestial-archipelago-ridge-16838",
+      "identity": {
+        "worldId": "celestial-archipelago",
+        "worldVersion": "0.1.0",
+        "seed": 16838,
+        "collisionSha256": "afcdd35fe7d35d697867fe42f9e3f5bd69966ad0e0dc84f442d0af9a85a606ed",
+        "motionSha256": "bbde5812f03e0228a165016e23eff2d82736b1c6affc3528cd1d93eda40dbdc1",
+        "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+        "spawnSha256": "9318c2f19e02f6015c038388f61021fd2ae16bc2808da1efe85f01d632032361"
+      },
+      "manifestSha256": "9764962078578515b7d8a3bb13dd645c0e4b7fa129dfcc9de7e984b1b0a1d6c9",
+      "motionQualified": false,
+      "probes": [
+        {
+          "id": "precision-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6081,
+          "released": true
+        },
+        {
+          "id": "precision-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5759,
+          "released": true
+        },
+        {
+          "id": "precision-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4274,
+          "released": true
+        },
+        {
+          "id": "precision-116",
+          "firstGlideTick": 53,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4192,
+          "released": true
+        },
+        {
+          "id": "classic-34",
+          "firstGlideTick": 57,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6081,
+          "released": true
+        },
+        {
+          "id": "classic-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5759,
+          "released": true
+        },
+        {
+          "id": "classic-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4274,
+          "released": true
+        },
+        {
+          "id": "classic-116",
+          "firstGlideTick": 53,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4192,
+          "released": true
+        },
+        {
+          "id": "drop",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5288,
+          "drop": true
+        },
+        {
+          "id": "transfer-9",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5131,
+          "from": "span-e0",
+          "target": "span-e1",
+          "reached": true
+        },
+        {
+          "id": "transfer-10",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5169,
+          "from": "span-e0",
+          "target": "span-e2",
+          "reached": true
+        },
+        {
+          "id": "transfer-11",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5011,
+          "from": "span-e1",
+          "target": "span-e3",
+          "reached": true
+        },
+        {
+          "id": "transfer-12",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5011,
+          "from": "span-e2",
+          "target": "span-e4",
+          "reached": true
+        },
+        {
+          "id": "transfer-13",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.2511,
+          "from": "span-e3",
+          "target": "span-e5",
+          "reached": true
+        },
+        {
+          "id": "transfer-14",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.2552,
+          "from": "span-e4",
+          "target": "span-e6",
+          "reached": true
+        },
+        {
+          "id": "transfer-15",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.2552,
+          "from": "span-e4",
+          "target": "span-e7",
+          "reached": true
+        }
+      ]
+    },
+    {
+      "folder": "silk-expanse-search-721629",
+      "identity": {
+        "worldId": "silk-expanse",
+        "worldVersion": "0.1.0",
+        "seed": 721629,
+        "collisionSha256": "60f6206db97a84bf68bf4054316370f47cc8be8aa483de2f0eca8de9f7e6554f",
+        "motionSha256": "fdf5cdabca6668508721b1874399da7934d27edd530ac448321faa45d8f27e7c",
+        "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+        "spawnSha256": "ecf0810bc86ac7e907fac86de331b1c4926934c8f40a94f675057d6119a0d031"
+      },
+      "manifestSha256": "b977e9996a32c78107209dae3ec190cb62a342be0c8b75f18bdd2f8ba7a6eedf",
+      "motionQualified": false,
+      "probes": [
+        {
+          "id": "precision-34",
+          "firstGlideTick": 56,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6163,
+          "released": true
+        },
+        {
+          "id": "precision-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 0.9782,
+          "released": true
+        },
+        {
+          "id": "precision-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 0.2348,
+          "released": true
+        },
+        {
+          "id": "precision-116",
+          "firstGlideTick": 57,
+          "clear": false,
+          "blocked": "COLLISION",
+          "minimumBoundM": 0.0652,
+          "released": false
+        },
+        {
+          "id": "classic-34",
+          "firstGlideTick": 56,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.6163,
+          "released": true
+        },
+        {
+          "id": "classic-66",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 0.9791,
+          "released": true
+        },
+        {
+          "id": "classic-102",
+          "firstGlideTick": 54,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 0.2348,
+          "released": true
+        },
+        {
+          "id": "classic-116",
+          "firstGlideTick": 57,
+          "clear": false,
+          "blocked": "COLLISION",
+          "minimumBoundM": 0.0661,
+          "released": false
+        },
+        {
+          "id": "drop",
+          "firstGlideTick": 55,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5195,
+          "drop": true
+        },
+        {
+          "id": "transfer-9",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5246,
+          "from": "ribbon-e0",
+          "target": "ribbon-e1",
+          "reached": true
+        },
+        {
+          "id": "transfer-10",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5043,
+          "from": "ribbon-e0",
+          "target": "ribbon-e2",
+          "reached": true
+        },
+        {
+          "id": "transfer-11",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4831,
+          "from": "ribbon-e1",
+          "target": "ribbon-e4",
+          "reached": true
+        },
+        {
+          "id": "transfer-12",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4831,
+          "from": "ribbon-e1",
+          "target": "ribbon-e10",
+          "reached": true
+        },
+        {
+          "id": "transfer-13",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4953,
+          "from": "ribbon-e2",
+          "target": "ribbon-e3",
+          "reached": true
+        },
+        {
+          "id": "transfer-14",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4953,
+          "from": "ribbon-e2",
+          "target": "ribbon-e9",
+          "reached": true
+        },
+        {
+          "id": "transfer-15",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.472,
+          "from": "ribbon-e4",
+          "target": "ribbon-e5",
+          "reached": false
+        },
+        {
+          "id": "transfer-16",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.3127,
+          "from": "ribbon-e6",
+          "target": "ribbon-e7",
+          "reached": true
+        },
+        {
+          "id": "transfer-17",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5158,
+          "from": "ribbon-e6",
+          "target": "ribbon-e14",
+          "reached": true
+        },
+        {
+          "id": "transfer-18",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5104,
+          "from": "ribbon-e7",
+          "target": "ribbon-e8",
+          "reached": true
+        },
+        {
+          "id": "transfer-19",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5076,
+          "from": "ribbon-e7",
+          "target": "ribbon-e11",
+          "reached": true
+        },
+        {
+          "id": "transfer-20",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5003,
+          "from": "ribbon-e9",
+          "target": "ribbon-e0",
+          "reached": false
+        },
+        {
+          "id": "transfer-21",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.5014,
+          "from": "ribbon-e9",
+          "target": "ribbon-e6",
+          "reached": false
+        },
+        {
+          "id": "transfer-22",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.2603,
+          "from": "ribbon-e11",
+          "target": "ribbon-e12",
+          "reached": false
+        },
+        {
+          "id": "transfer-23",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.2603,
+          "from": "ribbon-e11",
+          "target": "ribbon-e13",
+          "reached": true
+        },
+        {
+          "id": "transfer-24",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 1.7504,
+          "from": "ribbon-e12",
+          "target": "ribbon-e4",
+          "reached": false
+        },
+        {
+          "id": "transfer-25",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 1.7504,
+          "from": "ribbon-e12",
+          "target": "ribbon-e10",
+          "reached": false
+        },
+        {
+          "id": "transfer-26",
+          "firstGlideTick": 1,
+          "clear": true,
+          "blocked": null,
+          "minimumBoundM": 2.4277,
+          "from": "ribbon-e13",
+          "target": "ribbon-e5",
+          "reached": true
+        }
+      ]
+    }
+  ]
+}
