@@ -30,10 +30,23 @@ jobs:
           sparse-checkout: |
             examples/vertical-core
             examples/verdant-abyss
-      - name: Rebuild and verify the consumer package
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: af4d1a95be5ecab0bc794b35a34c04a555096883
+          path: release/frozen-rc1
+          persist-credentials: false
+      - name: Reproduce the frozen RC.1 from its original tree
+        working-directory: release/frozen-rc1
+        run: |
+          npm ci
+          npm run build
+          npm pack --silent --pack-destination ..
+      - name: Verify both consumer archives independently
         run: |
           npm pack --silent --pack-destination release
           sha256sum --check acceptance/morphogenesis/SHA256SUMS
+          sha256sum --check acceptance/morphogenesis-rc2/SHA256SUMS
+          python verification/compare-docs-package.py
       - name: Replay the two pilot routes, recovery cases and Metropolis arrival
         run: npm run verify:worlds -- release/producer
       - name: Retain evidence outside Git
