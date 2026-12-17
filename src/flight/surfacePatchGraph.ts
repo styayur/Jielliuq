@@ -114,6 +114,41 @@ export function clearCoast(flight: FlightState, ctx: GlideContext) {
   return sweptEdge(ctx, from, from.clone().addScaledVector(flight.velocity, seconds), 0, seconds);
 }
 
+// A settled straight segment has zero steering cost. Verify every station
+// and swept edge, but avoid constructing a search graph when no edge can
+// improve the solution. Re-enter the general solver at the first ambiguity.
+function straightSupport(root: Patch, ctx: GlideContext, spacing: number, interval: number,
+  clearance: number, dt: number): PatchGuidance | undefined {
+  const { normal, heading, hit } = root;
+  if (ctx.onPatchProbe || Math.abs(root.lateralAcceleration) > 1e-12 ||
+      normal.lengthSq() !== 1 || Math.abs(heading.lengthSq()-1)>1e-12 || heading.dot(normal) !== 0 ||
+      vec(hit.contact.velocity).lengthSq() !== 0 || Math.abs(hit.distance-clearance)>1e-12 ||
+      vec(hit.point).addScaledVector(normal,clearance).distanceToSquared(root.center)>1e-18) return;
+  let prev = root.center, seconds = 0, point = hit.point, rise = 0;
+  const probe = new Vector3(), offset = new Vector3();
+  for (let i = 0; i < stations; ++i) {
+    const end = seconds + interval;
+    const height = clearance + (hit.distance-clearance)*Math.exp(-3.5*end);
+    probe.copy(point).addScaledVector(heading,spacing).addScaledVector(normal,height);
+    const next = ctx.world.queryGlideAhead ? ctx.world.queryGlideAhead(probe,11,end) :
+      ctx.world.queryGlide?.(probe,11);
+    if (!next?.contact || next.surfaceId !== hit.surfaceId || next.contact.geometryId !== hit.contact.geometryId ||
+        !(Math.abs(next.distance-height)<1e-12) || !(normal.distanceToSquared(next.contact.normal)<1e-26) ||
+        offset.copy(next.contact.velocity).lengthSq() !== 0 ||
+        offset.subVectors(next.point,point).dot(normal) !== 0) return;
+    const center = vec(next.point).addScaledVector(next.contact.normal,height);
+    if (!(probe.distanceToSquared(center) < 1e-16) ||
+        !clearChord(ctx,prev,center,seconds,end,following)) return;
+    if (i===0) rise = offset.subVectors(next.point,hit.point)
+      .addScaledVector(next.contact.normal,clearance).addScaledVector(normal,-clearance).dot(normal);
+    prev = center;
+    seconds = end;
+    point = next.point;
+  }
+  return { speedLimit: Infinity, turnRate: 0, normalLead: clamp(rise * dt / interval ** 2, -8, 8),
+    normalAcceleration: clamp(2 * rise / interval ** 2, -following, following), peakCurvature: 0, depth: stations };
+}
+
 export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangent: Vector3,
   ctx: GlideContext, dt: number, acceleration?: Vec3): PatchGuidance | null {
   const speed = tangent.length();
@@ -124,9 +159,14 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
   const root: Patch = { hit: rootHit, center: vec(flight.position), normal: vec(rootHit.contact.normal).normalize(),
     heading: tangent.clone().normalize(), seconds: 0, cost: 0, distance: 0, curvature: 0, turn: 0, firstTurn: 0,
     lateralAcceleration: acceleration ? vec(acceleration).dot(vec(rootHit.contact.normal).cross(tangent).normalize()) : 0 };
+  const direct = straightSupport(root,ctx,spacing,interval,clearance,dt);
+  if (direct) return direct;
   const query = (p: Vector3, range: number, time: number) => ctx.world.queryGlideAhead
     ? ctx.world.queryGlideAhead(p, range, time) : ctx.world.queryGlide?.(p, range);
 
+  // Scratch vectors belong to this plan. No reference escapes via a probe,
+  // collision callback or a retained node in the beam.
+  const scratch = new Vector3(), cross = new Vector3(), displacement = new Vector3();
   let lateralEdge = false, blockedEdge = false;
   function extend(parent: Patch, turn: number, span = spacing): Patch | undefined {
     const stepTime = span / speed;
@@ -138,10 +178,10 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
     const lateralAcceleration = parent.lateralAcceleration + Math.sign(accelerationDelta) * glideTuning.followingJerk * rampSeconds;
     const averageAcceleration = lateralAcceleration - (lateralAcceleration - parent.lateralAcceleration) * rampSeconds / (2 * stepTime);
     const appliedTurn = averageAcceleration * stepTime / speed;
-    const heading = parent.heading.clone().applyAxisAngle(parent.normal, appliedTurn);
-    const chordHeading = parent.heading.clone().applyAxisAngle(parent.normal, appliedTurn / 2);
+    const heading = appliedTurn === 0 ? parent.heading : parent.heading.clone().applyAxisAngle(parent.normal, appliedTurn);
+    const chordHeading = appliedTurn === 0 ? heading : scratch.copy(parent.heading).applyAxisAngle(parent.normal, appliedTurn / 2);
     const velocity = parent.hit.contact.velocity;
-    if (!ctx.world.queryGlideAhead && vec(velocity).lengthSq() > 1e-8) return;
+    if (!ctx.world.queryGlideAhead && displacement.copy(velocity).lengthSq() > 1e-8) return;
     const seconds = parent.seconds + stepTime;
     // queryGlideAhead accepts a future world-space probe, but returns a point
     // in the current pose. Store nodes in world space at their arrival time.
@@ -150,28 +190,28 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
     const probe = foot.clone().addScaledVector(parent.normal, height);
     let hit = query(probe, 11, seconds);
     if (hit?.contact) {
-      const footprint = probe.clone().sub(hit.point).addScaledVector(hit.contact.velocity, -seconds)
+      const footprint = displacement.copy(probe).sub(hit.point).addScaledVector(hit.contact.velocity, -seconds)
         .projectOnPlane(parent.normal);
-      const lateral = Math.abs(footprint.dot(heading.clone().cross(parent.normal)));
+      const lateral = Math.abs(footprint.dot(cross.crossVectors(heading,parent.normal)));
       if (lateral > footprintTolerance && lateral > Math.abs(footprint.dot(heading))) lateralEdge = true;
     }
     // A cruising-height probe can land on the shared edge of two faces at a
     // convex ridge. Check its footprint close to the deck before deciding
     // whether there is finite support ahead.
-    if (!hit?.contact || vec(hit.contact.normal).dot(parent.normal) < 0.70 ||
+    if (!hit?.contact || scratch.copy(hit.contact.normal).dot(parent.normal) < 0.70 ||
         Math.abs(hit.distance - height) > 1.2 || hit.surfaceId !== parent.hit.surfaceId ||
-        probe.clone().sub(hit.point).addScaledVector(hit.contact.velocity, -seconds)
-          .projectOnPlane(vec(hit.contact.normal)).lengthSq() > footprintTolerance ** 2) {
+        displacement.copy(probe).sub(hit.point).addScaledVector(hit.contact.velocity, -seconds)
+          .projectOnPlane(scratch.copy(hit.contact.normal)).lengthSq() > footprintTolerance ** 2) {
       probe.copy(foot).addScaledVector(parent.normal, 0.35);
       hit = query(probe, Math.max(3.2, spacing * 0.65), seconds);
     }
     if (!hit?.contact || !Number.isFinite(hit.distance) ||
-        !(vec(velocity).distanceTo(hit.contact.velocity) <= 0.5) ||
+        !(scratch.copy(velocity).distanceToSquared(hit.contact.velocity) <= 0.25) ||
         (hit.surfaceId === parent.hit.surfaceId && hit.contact.geometryId !== parent.hit.contact.geometryId)) {
       ctx.onPatchProbe?.({ seconds, turn, span, reason: 'CONTACT' });
       return;
     }
-    const point = vec(hit.point).addScaledVector(hit.contact.velocity, seconds);
+    const point = foot.copy(hit.point).addScaledVector(hit.contact.velocity, seconds);
     const normal = vec(hit.contact.normal);
     if (!(Math.abs(normal.lengthSq() - 1) <= 0.01)) {
       ctx.onPatchProbe?.({ seconds, turn, span, reason: 'FRAME' });
@@ -180,10 +220,10 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
     if (normal.dot(parent.normal) < 0) normal.negate();
     // The probe must land on the finite face. A closest vertex dangling
     // beside a gap can have the right normal and an unusable contact point.
-    const residual = probe.clone().sub(point).projectOnPlane(normal);
+    const residual = displacement.copy(probe).sub(point).projectOnPlane(normal);
     const overhang = residual.length();
     const alignment = normal.dot(parent.normal);
-    const sideways = Math.abs(residual.dot(heading.clone().cross(normal)));
+    const sideways = Math.abs(residual.dot(cross.crossVectors(heading,normal)));
     if (sideways > footprintTolerance && sideways > Math.abs(residual.dot(heading)) && alignment >= 0.70) {
       lateralEdge = true;
       ctx.onPatchProbe?.({ seconds, turn, span, alignment, overhang, sideways, reason: 'LATERAL_EDGE' });
@@ -194,8 +234,8 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
         origin: parent.center, position: point, normal, heading, lateralAcceleration });
       return;
     }
-    const center = point.clone().addScaledVector(normal, height);
-    const relativeChord = center.clone().sub(parent.center).addScaledVector(velocity, -stepTime);
+    const center = point.addScaledVector(normal, height);
+    const relativeChord = displacement.copy(center).sub(parent.center).addScaledVector(velocity, -stepTime);
     const distance = relativeChord.length();
     if (!(relativeChord.dot(heading) >= span * 0.42 && distance <= span * 1.75)) {
       ctx.onPatchProbe?.({ seconds, turn, span, alignment, overhang, sideways, reason: 'REACH' });
@@ -213,7 +253,7 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
     const same = parent.hit.contact.logicalSurfaceId
       ? hit.contact.logicalSurfaceId === parent.hit.contact.logicalSurfaceId
       : hit.surfaceId === parent.hit.surfaceId;
-    return { hit: { ...hit, contact: hit.contact }, center, normal, heading: forward, seconds, parent,
+    return { hit: hit as Contact, center, normal, heading: forward, seconds, parent,
       turn, firstTurn: parent === root ? turn : parent.firstTurn, distance, curvature, lateralAcceleration,
       // With equal turn costs a receding horizon can keep deferring a needed
       // turn by one station until the aircraft runs off a narrowing ribbon.
@@ -234,7 +274,24 @@ export function planSurfacePatches(flight: FlightState, rootHit: Contact, tangen
     if (!next) break;
     best = next;
   }
-  if (depth < stations && !blockedEdge) {
+  // Distinguish a narrow guide ribbon from the open side of a broad slope.
+  // A normal change plus an unsolicited hard turn can reattach to a lower
+  // ledge. Prefer a proven straight runout there. Retain assistance on thin
+  // ribbons and named surfaces, and always honour active pilot steering.
+  const hasShoulder = () => {
+    const side = root.heading.clone().cross(root.normal).setLength(ctx.bodyRadius);
+    for (const sign of [-1,1]) {
+      const p = vec(rootHit.point).addScaledVector(side,sign).addScaledVector(root.normal, .35);
+      const support = query(p,.55,0);
+      if (support?.contact && root.normal.dot(support.contact.normal) >= .98 &&
+          p.sub(support.point).projectOnPlane(root.normal).length() <= footprintTolerance) return true;
+    }
+    return false;
+  };
+  const freeEdge = depth < stations && !rootHit.contact.logicalSurfaceId &&
+    Math.abs(intent) < .05 && root.normal.clone().cross(ctx.worldUp).length() > .01 &&
+    hasShoulder() && clearCoast(flight,ctx);
+  if (depth < stations && !blockedEdge && !freeEdge) {
     const complete: Patch[] = [];
     const rank = (patch: Patch) => patch.cost - 0.25 * intent * patch.firstTurn;
     for (const turn of [steering, -steering]) {

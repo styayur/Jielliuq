@@ -4,13 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { MOTION_CAPABILITIES, negotiateMotionCapabilities, type MotionQualification } from '../../src/index';
 import { invalidField } from '../../src/contracts';
 
-const read = (path:string) => readFileSync('acceptance/colorful-worlds/'+path);
+const read = (path:string) => readFileSync('acceptance/morphogenesis/'+path);
 const parse = (path:string) => JSON.parse(read(path).toString('utf8'));
 const verdant:MotionQualification = parse('verdant-abyss/qualification.json');
 const metro:MotionQualification = parse('vertical-core/qualification.json');
 const request = { ...MOTION_CAPABILITIES, profile:'stock', required:['static-surface'], identity:verdant.identity };
 
-describe('Colorful Worlds Alpha admission', () => {
+describe('Morphogenesis admission', () => {
   it('rejects stale and cross-world authorizations even if both captures used stock motion', () => {
     expect(verdant.identity).toMatchObject({worldId:'verdant-abyss', seed:630317, worldVersion:'1.0.0'});
     expect(metro.identity).toMatchObject({worldId:'kinetic-metropolis', seed:11});
@@ -29,7 +29,7 @@ describe('Colorful Worlds Alpha admission', () => {
   });
 
   it('ties the generated qualification records to both manifests and their evidence', () => {
-    const source = JSON.parse(readFileSync('verification/world-source.json','utf8'));
+    const source = JSON.parse(readFileSync('verification/morph-source.json','utf8'));
     for (const name of ['vertical-core','verdant-abyss']) {
       const file = name+'/qualification.json', record = parse(file);
       expect(createHash('sha256').update(read(file)).digest('hex')).toBe(source[name].qualificationSha256);

@@ -57,7 +57,11 @@ export async function readVerdant(manifestFile) {
 }
 
 // Decode only the dedicated static GLB. No optional visuals or external glTF resources are consulted.
-export async function loadCollision({ manifest, collisionBytes:bytes }) {
+export async function loadCollision(source) {
+  return decodeStaticCollision(source, [shelf]);
+}
+
+export async function decodeStaticCollision({ manifest, collisionBytes:bytes }, requiredSurfaces) {
   assert.equal(bytes.toString('ascii', 0, 4), 'glTF');
   assert.equal(bytes.readUInt32LE(4), 2);
   assert.equal(bytes.readUInt32LE(8), bytes.length);
@@ -88,7 +92,7 @@ export async function loadCollision({ manifest, collisionBytes:bytes }) {
     resources.add(node.material);
   });
   assert.equal(names.length, doc.meshes.length);
-  assert(surfaces.includes(shelf));
+  for (const id of requiredSurfaces) assert(surfaces.includes(id), "Unknown support " + id);
   const solid = await createStaticWorld(sceneColliders(scene, names));
   const glide = await createStaticWorld(sceneColliders(scene, surfaces));
   const world = { ...solid, queryGlide:glide.queryGlide, querySurface:glide.querySurface,

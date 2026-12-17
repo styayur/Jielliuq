@@ -1,5 +1,6 @@
 export * from './runtime.js';
 export * from './motion.js';
+export * from './stream.js';
 export * from './contracts.js';
 export * from './core/fixedStep.js';
 export * from './flight/flightModel.js';

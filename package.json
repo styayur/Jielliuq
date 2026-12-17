@@ -1,7 +1,7 @@
 {
   "name": "jielliuq",
-  "version": "0.6.0-alpha.1",
-  "description": "Fixed-step surface flight for finite static Three.js worlds",
+  "version": "0.6.0-rc.1",
+  "description": "Fixed-step surface flight for finite and streamed static Three.js geometry",
   "license": "AGPL-3.0-only",
   "type": "module",
   "repository": "github:styayur/Jielliuq",
