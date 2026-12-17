@@ -22,7 +22,9 @@ npm run agent
 npm run lab
 ```
 
-## Streamed static worlds · 0.6.0-rc.1
+## Streamed static worlds · 0.6.0-rc.2
+
+The npm package is RC.2. Only documentation and package metadata changed. The exported VERSION and replay identity remain [RC.1](acceptance/morphogenesis). The [joint tests](acceptance/morphogenesis-rc2) use Skimmer 0.17.0 and v2w-stream 0.7.0-rc.7 in an isolated checkout.
 
 This checkout is a candidate. Check the [published release](https://github.com/styayur/Jielliuq/releases/latest)
 separately. The host owns the clock, tile loading, collision response and shields.

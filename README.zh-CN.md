@@ -20,7 +20,9 @@ npm run lab
 
 执行 `npm run build:lab` 生成静态 Lab，完成 Skimmer 构建后按接入说明执行发行脚本，得到可手动上传的 modelscope-upload 目录。
 
-## 流式静态世界 · 0.6.0-rc.1
+## 流式静态世界 · 0.6.0-rc.2
+
+npm 包 RC.2 仅更新文档与包版本。导出的 VERSION、运动源码和回放身份均保留 [RC.1](acceptance/morphogenesis)。[联测](acceptance/morphogenesis-rc2) 在独立副本中运行，未更换线上客户端的依赖。
 
 新 API `advanceStreamMotion` 供能同步提供分块碰撞的宿主使用。它要求 120 Hz、3.2 米机体半径、右手 Y 向上米制坐标。宿主负责时钟、装载、覆盖判断、护盾和碰撞后果。可从包根导入 `STREAM_MOTION` 查询参数。
 
@@ -35,6 +37,7 @@ return resolveContact(step.candidate, step.clear)
 
 | 生产端 | 运动 | 宿主 | 范围 |
 | --- | --- | --- | --- |
+| v2w-stream 0.7.0-rc.7 | jielliuq 0.6.0-rc.2 | Skimmer 0.17.0 | 天穹群岛、丝域、光脉地窟 |
 | v2w-stream 0.7.0-rc.1 | jielliuq 0.6.0-rc.1 | Skimmer 0.14.0-rc.1 | 天穹群岛、丝域、光脉地窟 |
 | V2Wpro 0.7.0-alpha.1 | jielliuq 0.6.0-alpha.1 | Skimmer 0.14.0-alpha.1 及上述候选 | 既有两套固定资源 |
 
