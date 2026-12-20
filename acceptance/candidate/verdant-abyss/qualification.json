@@ -1,0 +1,21 @@
+{
+  "schema": "jielliuq-qualification/1",
+  "identity": {
+    "worldId": "verdant-abyss",
+    "worldVersion": "1.0.0",
+    "seed": 630317,
+    "collisionSha256": "ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727",
+    "motionSha256": "4790ccbde5072bef2754d1cec3f212ba2cdbb829c31666b79d2b107d9da3017f",
+    "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+    "spawnSha256": "4b58606ef783fde0e2fb21812feb2fc04d9ddee01ef370812715361ebc48569c"
+  },
+  "version": "0.7.0-dev.2",
+  "source": "0036ec4be8277ef30a056a2832aea13af0c44670beab44bf4229931d7ca9532e",
+  "profile": "stock",
+  "fixedHz": 120,
+  "bodyRadius": 3.2,
+  "capabilities": [
+    "static-surface"
+  ],
+  "replaySha256": "f96acab20c0cb635227f64f4f88584c2e5f4e0d5ffd09cfe6ca9d710d1849463"
+}

@@ -8,6 +8,8 @@ export interface RigidSurface {
   revision: number;
   geometry: BufferGeometry;
   origin: Vec3;
+  /** Initial local-to-world rotation, followed by world-axis spin. */
+  orientation?: {x:number;y:number;z:number;w:number};
   linear?: Vec3;
   acceleration?: Vec3;
   angular?: Vec3;
@@ -33,6 +35,10 @@ export interface Encounter {
   start: number;
   end: number;
   inflation: number;
+  /** Linearized estimate inside the conservative interval. */
+  estimate: number;
+  relativeVelocity: Vec3;
+  normal: Vec3;
 }
 
 export const HZ = 120;
@@ -56,7 +62,7 @@ const digest = async (x: unknown) => {
 };
 
 async function compile(spec: RigidSurface) {
-  if (!spec || Object.keys(spec).some(k=>!['id','revision','geometry','origin','linear','angular','acceleration',
+  if (!spec || Object.keys(spec).some(k=>!['id','revision','geometry','origin','orientation','linear','angular','acceleration',
     'firstTick','endTick','obstacle'].includes(k))) throw Error('INVALID_SURFACE');
   const { id, revision, obstacle = false, firstTick = 0, endTick = 3600*HZ+1 } = spec;
   if (!validId(id) || !integral(revision) || typeof obstacle !== 'boolean' ||
@@ -64,6 +70,13 @@ async function compile(spec: RigidSurface) {
     throw Error('INVALID_SURFACE');
   const p = vector(spec.origin), v = vector(spec.linear ?? zero, 2000);
   const a = vector(spec.acceleration ?? zero, 500), omega = vector(spec.angular ?? zero, 100);
+  const initial = new Quaternion();
+  if (spec.orientation !== undefined) {
+    const q = spec.orientation;
+    if (!q || ![q.x,q.y,q.z,q.w].every(Number.isFinite) ||
+        Math.abs(initial.set(q.x,q.y,q.z,q.w).lengthSq()-1)>1e-6) throw Error('INVALID_ROTATION');
+    initial.normalize();
+  }
   const speed = omega.length(), axis = omega.clone().normalize();
   // The caller can release or edit its render geometry after construction.
   const geometry = spec.geometry.clone();
@@ -75,10 +88,10 @@ async function compile(spec: RigidSurface) {
     throw Error('INVALID_GEOMETRY_BOUNDS');
   const radius = Math.hypot(...box.min.toArray().map((x,i) => Math.max(Math.abs(x),Math.abs(box.max.getComponent(i)))));
   const local = await createStaticWorld([{id,geometry}]);
-  const identity = [id,revision,local.fingerprint,p,v,a,omega,obstacle,firstTick,endTick];
+  const identity = [id,revision,local.fingerprint,p,v,a,omega,initial.toArray(),obstacle,firstTick,endTick];
   const origin = (t: number) => p.clone().addScaledVector(v,t).addScaledVector(a,t*t/2);
   const velocity = (t: number) => v.clone().addScaledVector(a,t);
-  const rotation = (t: number) => new Quaternion().setFromAxisAngle(axis,speed*t);
+  const rotation = (t: number) => new Quaternion().setFromAxisAngle(axis,speed*t).multiply(initial);
   const active = (t: number) => t >= firstTick/HZ && t < endTick/HZ;
   const toLocal = (b: Vector3,t: number) => b.clone().sub(origin(t)).applyQuaternion(rotation(t).invert());
   function pose(t: number) {
@@ -136,7 +149,15 @@ async function compile(spec: RigidSurface) {
     let start = lo, left = toLocal(b0,lo);
     for (let i = 1; i <= n; i++) {
       const end = i === n ? hi : lo+(hi-lo)*i/n, right = toLocal(at(end),end);
-      if (local.sweepSphere!(left,right,r+inflation)) return {id,revision,start,end,inflation};
+      const impact = local.sweepSphere!(left,right,r+inflation);
+      if (impact) {
+        const estimate = start+(end-start)*impact.fraction;
+        const q = rotation(estimate);
+        const lever = new Vector3().copy(impact.point).applyQuaternion(q);
+        const relativeVelocity = body.clone().sub(velocity(estimate)).sub(omega.clone().cross(lever));
+        const normal = new Vector3().subVectors(impact.center,impact.point).normalize().applyQuaternion(q);
+        return {id,revision,start,end,inflation,estimate,relativeVelocity:point(relativeVelocity),normal:point(normal)};
+      }
       start = end; left = right;
     }
     return null;
@@ -158,6 +179,19 @@ export async function createRigidWorld(surfaces: readonly RigidSurface[], epoch 
   const get = (id: string,t: number) => parts.find(x => x.id === id && x.firstTick/HZ <= t && t < x.endTick/HZ);
   return Object.freeze({
     epoch, fingerprint,
+    nearby(center:Vec3,t:number,range:number,includeObstacles=false) {
+      seconds(t);
+      if (!Number.isFinite(range) || range <= 0) throw Error('INVALID_RANGE');
+      const x=vector(center);
+      const hits:RigidContact[]=[];
+      for (const part of parts) {
+        if ((!includeObstacles && part.obstacle) || part.firstTick/HZ>t || part.endTick/HZ<=t ||
+            part.bounds(t,t).distanceToPoint(x)>range) continue;
+        const hit=part.contact(x,t,range);
+        if (hit) hits.push(hit);
+      }
+      return hits.sort((a,b)=>a.distance-b.distance);
+    },
     pose(id: string,t: number) { return get(id,seconds(t))?.pose(t) ?? null; },
     bounds(id: string,t: number,u: number) {
       if (seconds(t) > seconds(u)) throw Error('REVERSED_INTERVAL');
@@ -178,7 +212,7 @@ export async function createRigidWorld(surfaces: readonly RigidSurface[], epoch 
       let earliest: Encounter | null = null;
       for (const part of parts) {
         const hit = part.sweep(a,b,radius,t,u);
-        if (hit && (!earliest || hit.start < earliest.start)) earliest = hit;
+        if (hit && (!earliest || hit.start < earliest.start || (hit.start===earliest.start && hit.estimate<earliest.estimate))) earliest = hit;
       }
       return earliest;
     }

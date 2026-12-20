@@ -1,3 +1,17 @@
+## Kinematogenesis development build
+
+Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes
+[rigid motion, host clocks, local planning and V2Wpro](docs/RIGID.md).
+Open the experiment library with B and the inspector with X. I opens help.
+Existing static entry points and the previous builder remain available.
+The candidate has no production admission. Use the tagged 0.6.0 package for its archived records.
+
+## 运动创生开发版
+
+在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
+B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](docs/RIGID.md)。
+保留静态入口和旧构建器。候选包尚未取得生产准入，历史记录需使用对应版本重放。
+
 # 从零开始 · Jielliuq 0.6.0
 
 在 [飞行实验场](https://styayur.github.io/Jielliuq/) 试飞。打开构建器后可选择碰撞场景、调节兼容配置、导入本地 GLB、试飞并导出工程。资产和试飞在浏览器本地处理。下载源工程后使用 Node.js 24 或 26 和 npm，在解压目录执行工程 README 的命令。

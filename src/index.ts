@@ -12,3 +12,7 @@ export * from './config.js';
 export * from './integration.js';
 export * from './capabilities.js';
 export * from './surfaceLease.js';
+export * from './rigid.js';
+export {createRigidRuntime,sphereDefaults,type SphereProfile,type RigidCommand,type RigidSpawn,type Frame as RigidFrame} from './rigidRuntime.js';
+export * from './realtime.js';
+export * from './exchange.js';

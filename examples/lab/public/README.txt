@@ -1,3 +1,2 @@
-Jielliuq Lab 0.6.0 Morphogenesis · AGPL-3.0-only
-将构建目录上传至静态空间。使用 HTTPS 或 localhost。本地预览可运行 python -m http.server 8080。
-源码与重新构建：https://github.com/styayur/Jielliuq/tree/v0.6.0
+Jielliuq Spatial Motion Laboratory · development · AGPL-3.0-only
+https://github.com/styayur/Jielliuq

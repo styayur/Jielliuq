@@ -54,6 +54,19 @@ jobs:
           npm test
           npm pack --silent --pack-destination ..
           npm run verify:worlds -- ../producer
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5b3446b598d82a531770d4fb7c663eac19794fd3
+          path: release/stable
+          persist-credentials: false
+      - name: Reproduce 0.6.0 and run its original suite with its own records
+        working-directory: release/stable
+        run: |
+          npm ci
+          npm run build
+          npm test
+          npm pack --silent --pack-destination ..
+          npm run verify:worlds -- ../producer
       - name: Verify both consumer archives independently
         run: |
           npm pack --silent --pack-destination release
@@ -73,6 +86,9 @@ jobs:
           export CHROME_BIN="$(command -v google-chrome)"
           if [ -z "$CHROME_BIN" ]; then npx --no-install playwright install chromium --only-shell; fi
           node verification/packaged-lab.mjs
+          node verification/scenarios.mjs
+          node verification/spatial.mjs
+          node verification/rigid-consumer.mjs
       - name: Retain evidence outside Git
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -81,6 +97,8 @@ jobs:
           path: |
             release/worlds-*/
             release/lab-checks/
+            release/screens/
+            release/rigid-results/
             release/*.tgz
 
   rigid-preview:
@@ -89,6 +107,8 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          # Immutable pre-release with its own archive hashes and original sources.
+          ref: 5b3446b598d82a531770d4fb7c663eac19794fd3
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

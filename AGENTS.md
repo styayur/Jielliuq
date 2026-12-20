@@ -1,3 +1,17 @@
+## Kinematogenesis development build
+
+Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes
+[rigid motion, host clocks, local planning and V2Wpro](docs/RIGID.md).
+Open the experiment library with B and the inspector with X. I opens help.
+Existing static entry points and the previous builder remain available.
+The candidate has no production admission. Use the tagged 0.6.0 package for its archived records.
+
+## 运动创生开发版
+
+在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
+B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](docs/RIGID.md)。
+保留静态入口和旧构建器。候选包尚未取得生产准入，历史记录需使用对应版本重放。
+
 # Jielliuq development
 
 Install with npm ci. Run npm run build, npm test and npm run agent before changing a release. Rebuild the static site with npm run build:lab. The independent low-level step lives in src/motion.ts. Keep the Agent command owner separate from browser frame delivery. Keep UI, storage, game rules and renderers out of core. Preserve attribution and the original Skimmer assertions.

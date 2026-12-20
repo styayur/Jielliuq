@@ -1,2 +1,2 @@
-export const VERSION = '0.6.0';
-export const SOURCE = 'a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18';
+export const VERSION = '0.7.0-dev.2';
+export const SOURCE = '0036ec4be8277ef30a056a2832aea13af0c44670beab44bf4229931d7ca9532e';

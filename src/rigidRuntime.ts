@@ -23,13 +23,13 @@ export interface RigidCommand {
   acceleration?: Vec3;
 }
 export interface RigidSpawn { position: Vec3; velocity: Vec3 }
-interface Frame extends RigidSpawn {
+export interface Frame extends RigidSpawn {
   tick: number;
   phase: 'FLIGHT' | 'CAPTURING' | 'GLIDING' | 'RECOVERY';
   contact: RigidContact | null;
 }
 const copy = <T>(value:T):T => structuredClone(value);
-const canonical = (value:unknown) => JSON.stringify(value,(_,v) => {
+export const canonical = (value:unknown) => JSON.stringify(value,(_,v) => {
   if (typeof v === 'number' && !Number.isFinite(v)) throw Error('NONFINITE_RECORD');
   return v && typeof v === 'object' && !Array.isArray(v)
     ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v;
@@ -50,7 +50,7 @@ const phaseFor = (distance:number,clearance:number) =>
   Math.abs(distance-clearance) < 0.08 ? 'GLIDING' as const : 'CAPTURING' as const;
 
 /** A single tick is atomic. A blocked tick does not advance the world or agent clock. */
-export function createRigidRuntime(world: RigidWorld, spawn: RigidSpawn, config: Partial<SphereProfile> = {}) {
+export function rigidSolver(world: RigidWorld, spawn: RigidSpawn, config: Partial<SphereProfile> = {}) {
   const profile = limits(config);
   const {radius,clearance,captureWindow,maxAcceleration,maxSpeed,maxBend} = profile;
   const start = {position:point(vector(spawn.position)),velocity:point(vector(spawn.velocity,maxSpeed))};
@@ -58,7 +58,7 @@ export function createRigidRuntime(world: RigidWorld, spawn: RigidSpawn, config:
   const initial: Frame = {...start,tick:0,phase:'FLIGHT',contact:null};
   const identity = {version:VERSION,source:SOURCE,format:'jielliuq-rigid/1',world:world.fingerprint,
     epoch:world.epoch,profile,spawn:start};
-  function propose(frame: Frame, input: RigidCommand) {
+  function validate(frame: Frame, input: RigidCommand) {
     if (!input || Array.isArray(input) || input.tick !== frame.tick || !Number.isSafeInteger(input.tick)) throw Error('STALE_TICK');
     if (input.tick >= HZ*3600) throw Error('TIME_LIMIT');
     if (Object.keys(input).some(k=>!['tick','capture','release','acceleration'].includes(k)) ||
@@ -68,7 +68,11 @@ export function createRigidRuntime(world: RigidWorld, spawn: RigidSpawn, config:
     if (input.acceleration && Object.keys(input.acceleration).some(k=>!['x','y','z'].includes(k)))
       throw Error('INVALID_ACCELERATION');
     const a = input.acceleration === undefined ? new Vector3() : vector(input.acceleration,maxAcceleration);
-    if (a.length() > maxAcceleration) throw Error('EXCESS_ACCELERATION');
+    if (a.length() > maxAcceleration+1e-10) throw Error('EXCESS_ACCELERATION');
+    return a;
+  }
+  function propose(frame:Frame,input:RigidCommand){
+    const a=validate(frame,input);
     const t = frame.tick/HZ, u = (frame.tick+1)/HZ;
     const x = vector(frame.position), v = vector(frame.velocity);
     const old = frame.contact, target = input.capture ?? old?.id;
@@ -84,12 +88,16 @@ export function createRigidRuntime(world: RigidWorld, spawn: RigidSpawn, config:
         (!old || (old.id !== hit.id || old.revision === hit.revision) &&
           vector(old.normal).dot(hit.normal) >= Math.cos(maxBend))) {
       const normal = vector(hit.normal);
-      const localV = v.clone().sub(hit.velocity).projectOnPlane(normal);
-      const pose = world.pose(hit.id,t)!;
+      // The offset center rotates too. Remove omega cross (clearance * n)
+      // before transporting its tangent, then restore it at the new normal.
+      const omega = vector(world.pose(hit.id,t)!.angular);
+      const spin = omega.clone().cross(normal).multiplyScalar(hit.distance);
+      const localV = v.clone().sub(hit.velocity).sub(spin).projectOnPlane(normal);
+
       // d(v_surface)/dt at the attachment point plus rotation of the tangent.
       // The next sampled patch supplies the new normal and point velocity.
       const tangent = localV.addScaledVector(a.projectOnPlane(normal),dt);
-      const angular = vector(pose.angular);
+      const angular = omega;
       if (angular.lengthSq()) tangent.applyAxisAngle(angular.clone().normalize(),angular.length()*dt);
       const predicted = world.contact(hit.id,nextX,u,reach+maxSpeed*dt);
       if (predicted && predicted.revision === hit.revision &&
@@ -97,6 +105,7 @@ export function createRigidRuntime(world: RigidWorld, spawn: RigidSpawn, config:
         const n = vector(predicted.normal);
         const radial = v.clone().sub(hit.velocity).dot(normal);
         const desired = tangent.projectOnPlane(n).add(predicted.velocity)
+          .add(omega.clone().cross(n).multiplyScalar(predicted.distance))
           .addScaledVector(n,radial + (144*(clearance-hit.distance)-24*radial)*dt);
         const dv = desired.sub(v).clampLength(0,maxAcceleration*dt);
         const followed = v.clone().add(dv).clampLength(0,maxSpeed);
@@ -121,6 +130,11 @@ export function createRigidRuntime(world: RigidWorld, spawn: RigidSpawn, config:
     return {ok:true as const,state,events};
   }
 
+  return {initial,identity,profile,propose,validate};
+}
+
+export function createRigidRuntime(world:RigidWorld, spawn:RigidSpawn, config:Partial<SphereProfile>={}) {
+  const {initial,identity,propose} = rigidSolver(world,spawn,config);
   type Outcome = ReturnType<typeof propose>;
   type Entry = {input:RigidCommand;outcome:Outcome};
   let frame = initial, log: Entry[] = [];

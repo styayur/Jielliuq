@@ -1,3 +1,9 @@
+// Root candidates share the official SDK and Lab. Historical CI checks out the alpha commit.
+if(!process.argv[2]){
+  const {execFileSync}=await import('node:child_process');
+  execFileSync(process.execPath,['verification/rigid-consumer.mjs'],{stdio:'inherit'});
+  process.exit(0);
+}
 import assert from 'node:assert/strict';
 import {execFileSync,execSync} from 'node:child_process';
 import {createHash} from 'node:crypto';

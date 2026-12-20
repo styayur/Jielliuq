@@ -1,0 +1,35 @@
+#spatial {color:#153c40;background:linear-gradient(#71accd 0%,#b9d8e1 31%,#ffefdc 58%,#e9e9d2);overflow:hidden;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+#spatial #app{background:linear-gradient(#73b0db,#eaf2ec 49%,#efdec7 63%,#98c4ca)}
+#spatial #app,#spatial canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#spatial button,#spatial input {font:inherit;color:inherit;cursor:pointer;border:0;padding:9px 13px;border-radius:12px;background:#e6eeeb;min-height:42px;min-width:42px;box-shadow:none}
+#spatial button:hover,#spatial [aria-pressed=true],#spatial #apply{background:#164e4f;color:white}
+#spatial :focus-visible{outline:3px solid #df5325;outline-offset:2px}
+#spatial .brand,#spatial .tools,#spatial .dock,#spatial #readout,#spatial #message{position:fixed;z-index:1}
+#spatial .brand,#spatial .tools,#spatial .bar,#spatial .caption,#spatial .head,#spatial label{display:flex;align-items:center;gap:6px}
+#spatial .brand{left:24px;top:25px;font-size:21px;letter-spacing:-.8px}
+#spatial .tools{right:20px;top:19px}
+#spatial .tools button{border-radius:50%;background:#f8fbf5eb;font-weight:600}
+#spatial .tools button:hover{background:#124747}
+#spatial i{font:italic bold 21px Georgia}
+#spatial .dock{bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#spatial .bar,#spatial .caption,#spatial .hint,#spatial #readout,#spatial #message:not(:empty){background:#fbfcf5ef;backdrop-filter:blur(14px);box-shadow:0 5px 28px #103b4621}
+#spatial .bar{padding:6px;border-radius:32px;gap:2px;justify-content:center}
+#spatial .bar button{background:transparent;border-radius:25px;font-weight:600;font-size:16px;padding:7px 12px}
+#spatial .bar #run,#spatial .bar button:hover,#spatial #diag[aria-pressed=true]{background:#105551;color:white}
+#spatial .caption,#spatial .hint{display:inline-flex;border-radius:6px;padding:4px 10px;font-size:12px}
+#spatial .caption{gap:18px;font-weight:600;margin-bottom:7px}
+#spatial #clock{font-variant-numeric:tabular-nums;color:#536364}
+#spatial .hint{margin-top:9px}
+#spatial #readout{top:84px;left:20px;font:13px/1.65 Consolas,monospace;white-space:pre-line;padding:12px 18px;border-radius:10px;max-width:90vw;overflow-wrap:anywhere}
+#spatial #message:not(:empty){left:50%;transform:translateX(-50%);top:20%;padding:10px 18px;border-radius:12px}
+#spatial dialog{width:min(480px,94vw);max-height:85dvh;overflow:auto;padding:21px;border:1px solid #fff9;border-radius:21px;background:#fafcf7;color:inherit;box-shadow:0 24px 80px #122d3840}
+#spatial dialog::backdrop{background:#18313836}
+#spatial .head,#spatial label{justify-content:space-between;margin-bottom:10px}
+#spatial h2{font-size:19px;line-height:1.3}
+#spatial p{margin:14px 0;line-height:1.7}
+#spatial a{color:#105551;margin:0 5px;display:inline-block}
+#spatial .choices,#spatial .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:14px}
+#spatial .choices button{text-align:left;font-size:14px;padding:12px 9px}
+#spatial small{font:11px Consolas,monospace;opacity:.75;margin-right:8px}
+#spatial input{width:50%}
+@media(max-width:520px){#spatial .brand{top:19px;left:12px;font-size:17px}#spatial .tools{top:12px;right:10px}#spatial .bar button{padding:5px 8px}#spatial dialog{padding:14px}#spatial .choices button{font-size:13px}#spatial .hint{font-size:11px}}

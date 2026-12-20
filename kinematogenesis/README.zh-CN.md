@@ -1,3 +1,5 @@
+Historical 0.7.0-alpha.1 instructions for Git revision 5b3446b only. Current SDK and Lab use the repository root. 旧版记录仅适用于 5b3446b，当前版本请参阅根目录。
+
 # 界流 0.7.0-alpha.1 · Kinematogenesis
 
 面向复杂静态与动态三维环境，具备几何感知能力的连续高速空间运动引擎。
