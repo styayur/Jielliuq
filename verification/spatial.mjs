@@ -4,17 +4,19 @@ import {preview} from 'vite';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 const server=await preview({configFile:false,build:{outDir:resolve('modelscope-upload')},preview:{port:0,host:'127.0.0.1'}});
-const url='http://127.0.0.1:'+server.httpServer.address().port;
+const url=process.argv[2]||'http://127.0.0.1:'+server.httpServer.address().port;
+const version=JSON.parse(await readFile('package.json','utf8')).version;
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined,args:['--enable-unsafe-swiftshader']});
-const folder='release/screens/';
+const folder=process.argv[2]?'release/public-screens/':'release/screens/';
 await mkdir(folder,{recursive:true});
 try{
- const page=await browser.newPage({viewport:{width:1440,height:900}});
+ const page=await browser.newPage({viewport:{width:1440,height:900},hasTouch:true});
  const errors=[];
+ page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
  page.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
  const $=s=>page.locator(s), press=k=>page.keyboard.press(k);
  const shot=async n=>page.screenshot({path:folder+n+'.jpg',quality:91});
- page.setDefaultTimeout(14000);
+ page.setDefaultTimeout(process.argv[2]?45000:14000);
  await page.goto(url+'/?lang=en');
  await $('#clock').getByText('0.00 s').waitFor();
  await shot('desktop');
@@ -24,7 +26,10 @@ try{
  await press('.');await $('#diag').click();await shot('metrics');
  await press('x');const pending=page.waitForEvent('download');await $('#export').click();
  const replay=JSON.parse(await readFile(await (await pending).path(),'utf8'));
+ assert.equal(replay.version,version);
  assert.equal(replay.state.tick,1);
+ assert.ok(Math.abs(Math.hypot(...Object.values(replay.state.velocity))-54)<1);
+ console.log('Exported',replay.version,replay.source,replay.state.velocity);
  await $('#record').setInputFiles({name:'flight.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(replay))});
  await page.getByText('Replay verified').waitFor();
  await $('#record').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({
@@ -70,7 +75,19 @@ try{
  await page.getByText(/Load or verification failed/).waitFor();
  await page.setViewportSize({width:390,height:844});
  await page.goto(url+'/?lang=zh&experiment=6');await page.getByText('多面接力',{exact:true}).waitFor();
- await shot('mobile');await press('i');await shot('help');
+ await shot('mobile');await $('#info').tap();await shot('help');
+ assert.ok((await $('#inside').innerText()).includes('Jielliuq '+version));
+ await $('#close').tap();await $('#single').tap();
+ assert.equal(await $('#clock').innerText(),'0.01 s');
+ await $('#library').tap();await $('[data-i="11"]').tap();
+ await page.waitForFunction(()=>new URLSearchParams(location.search).get('experiment')==='11');
+ await $('#run').tap();
+ await page.getByText(/已飞越交叉口/).waitFor();
+ assert.equal(await $('#clock').innerText(),'1.60 s');
+ await $('#info').tap();await $('#language').tap();
+ await page.getByText('Pilot replay',{exact:true}).waitFor();
+ assert.equal(await $('#clock').innerText(),'0.00 s');
+ console.log('Verified touch, 192 crossing steps, language and reset');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(errors,[]);
 }finally{await browser.close();await server.close()}
