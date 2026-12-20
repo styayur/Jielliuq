@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>界流 · Kinematogenesis</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#143839;background:#f3f6f4;font:15px/1.5 system-ui,sans-serif}
+main{margin:auto;width:min(1120px,94%);padding:3vh 0}
+header,footer,section,nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+strong{letter-spacing:.08em}small{color:#50706e;letter-spacing:.07em}
+h1{font-size:clamp(29px,4vw,45px);font-weight:520;letter-spacing:-.04em;margin:2rem 0 .6rem}
+canvas{display:block;width:100%;height:clamp(290px,55vh,560px);border-radius:24px}
+button,select{appearance:none;color:inherit;font:inherit;cursor:pointer;border:1px solid #cadad5;border-radius:40px;background:white;padding:.54rem 1rem}
+select{background:#e1eee9;border-color:transparent}
+button:focus-visible,select:focus-visible{outline:3px solid #ee7534}
+#play{background:#00675c;color:white;border-color:#00675c;min-width:5.4rem}
+#info{width:40px;height:40px;padding:0}
+footer{margin-top:1rem}output{font:14px/1.5 ui-monospace,monospace}
+p{max-width:65ch;margin:.2rem 0 1.3rem;color:#486765}
+dialog{border:none;border-radius:18px;color:inherit;max-width:min(90vw,440px);padding:1.8rem}
+dialog::backdrop{background:#0d353962}
+@media(max-width:520px){canvas{height:clamp(270px,46vh,420px)}main{padding:1rem 0}h1{margin-top:1.5rem}button,select{padding:.48rem .8rem}header>small{display:none}footer{gap:1rem}}
+</style>
+<main>
+<header><strong>JIELLIUQ　界流</strong><small>0.7.0 ALPHA 1　/　120 Hz</small><nav><button id="lang">EN</button><button id="info" aria-label="说明 / Guide">i</button></nav></header>
+<h1 id="title"></h1>
+<p id="detail"></p>
+<canvas id="view" aria-label="刚性曲面运动 / Rigid motion"></canvas>
+<footer><section><select id="preset" aria-label="实验 / Experiment"></select><button id="play"></button><button id="step"></button><button id="reset"></button></section>
+<output id="status" aria-live="off"></output></footer>
+<dialog id="guide"><p id="copy"></p><form method="dialog"><button id="close">OK</button></form></dialog>
+</main>
+<script type="module" src="./lab.js"></script>
+</html>
