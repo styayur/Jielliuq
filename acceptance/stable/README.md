@@ -32,7 +32,7 @@ The issue remains open. [Flight frame](skimmer-96.png)
 
 Use the upstream producer's tools/check-morphogenesis.js with the original
 RC.2 probe JSON and a separate host checkout. To repeat the comparison run
-\`node verification/frozen.mjs ORIGINAL_JSON NEW_JSON\`. [Joint results](joint.json)
+`node verification/frozen.mjs ORIGINAL_JSON NEW_JSON`. [Joint results](joint.json)
 bind the three archives, candidate host and full probe digests. Scope excludes
 dynamic surfaces, physical input and human flight. The last two require
 independent acceptance on the target builds before release.
