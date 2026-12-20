@@ -1,0 +1,13 @@
+{
+  "repository": "styayur/V2Wpro",
+  "version": "0.7.0-alpha.1",
+  "commit": "d5d1008af76b35d05ab81d88a893243ff86732a2",
+  "vertical-core": {
+    "manifestSha256": "5358638989276ef3665b444c9abd0c48c44d645fd4a09769e9c81365056c28ae",
+    "qualificationSha256": "8ea7eb13a78f04faccd9daa1f910c19a3205548781d6c6f58da8e4fed50b2f0e"
+  },
+  "verdant-abyss": {
+    "manifestSha256": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d",
+    "qualificationSha256": "dee52e735b8247dd2248da197369403e8bd897dd941df5689756bf93165498df"
+  }
+}

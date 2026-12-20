@@ -1,0 +1,28 @@
+{
+  "original": "56621961f47f995e5b60c471e9ff3dcfca43d4bdda48ff07609ca47cd31baf82",
+  "release": "1d2501f501394562e74790c40e482bc3c78dce3a53d45a2bf958c65a504254ec",
+  "files": 77,
+  "changed": {
+    "package/docs/API.md": {
+      "before": "b1a9cd789ee9f8ca88b6461f4870a504897d13cf50c2adaa31d3b8db49bedb69",
+      "after": "575a8d39bdcd4b6c934943d7fe21277239dc29486862f2c9177d0bdb15665f9a"
+    },
+    "package/README.md": {
+      "before": "89d256486d68b0db68918fd3e5ee28d03dcbd5f01bd543d81b6b439bedb44f13",
+      "after": "20ff3bd03649782dce5136362545ef64c2bd07131d67052005cc08e5453250f2"
+    },
+    "package/README.zh-CN.md": {
+      "before": "f7592add45ad99bd1e0f54395effb076216d60db1c532af1efd269c9bcc7ac9d",
+      "after": "0b1f8a421b9b020f47b9da24a5c20fb6def8e389ad489e20f1fa43ed4ace7646"
+    },
+    "package/docs/START.md": {
+      "before": "070835af28b08eee585c17143d9d122e6688f1ab18febdfc99c0cea756760b24",
+      "after": "a8adcbf8dd958940782e926b020085080c4c59f95c9093c3a547154d25073b91"
+    },
+    "package/llms.txt": {
+      "before": "4da7f1abbd8cf3981c9c0608249c389c2b6ae325cbd50b0715e67f74a7becf56",
+      "after": "8cd212e5a6245de8fa99c65460874f7d53b777a7950c83051ad94b7727a9d834"
+    }
+  },
+  "unchangedFileModes": true
+}

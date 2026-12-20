@@ -1,0 +1,187 @@
+[
+  {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "yaw": -0.45,
+    "source": "a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18",
+    "requestedCapture": 30,
+    "requestedRelease": 276,
+    "atRelease": "FLIGHT",
+    "firstFlight": 250,
+    "changes": [
+      [
+        31,
+        "ATTACHING"
+      ],
+      [
+        89,
+        "GLIDING"
+      ],
+      [
+        239,
+        "REACQUIRE"
+      ],
+      [
+        249,
+        "RECOVERY"
+      ],
+      [
+        250,
+        "FLIGHT"
+      ]
+    ],
+    "blocked": 0,
+    "minClearance": 2.368249076089262,
+    "captured": true,
+    "lost": true,
+    "phaseDeltas": 1,
+    "maxError": 2.4335754196776995
+  },
+  {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "yaw": -0.4,
+    "source": "a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18",
+    "requestedCapture": 30,
+    "requestedRelease": 276,
+    "atRelease": "FLIGHT",
+    "firstFlight": 258,
+    "changes": [
+      [
+        31,
+        "ATTACHING"
+      ],
+      [
+        89,
+        "GLIDING"
+      ],
+      [
+        247,
+        "REACQUIRE"
+      ],
+      [
+        257,
+        "RECOVERY"
+      ],
+      [
+        258,
+        "FLIGHT"
+      ]
+    ],
+    "blocked": 0,
+    "minClearance": 2.4745482546554496,
+    "captured": true,
+    "lost": true,
+    "phaseDeltas": 3,
+    "maxError": 3.2479596202288064
+  },
+  {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "yaw": -0.425,
+    "source": "a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18",
+    "requestedCapture": 30,
+    "requestedRelease": 276,
+    "atRelease": "FLIGHT",
+    "firstFlight": 258,
+    "changes": [
+      [
+        31,
+        "ATTACHING"
+      ],
+      [
+        89,
+        "GLIDING"
+      ],
+      [
+        247,
+        "REACQUIRE"
+      ],
+      [
+        257,
+        "RECOVERY"
+      ],
+      [
+        258,
+        "FLIGHT"
+      ]
+    ],
+    "blocked": 0,
+    "minClearance": 2.488106489804183,
+    "captured": true,
+    "lost": true,
+    "phaseDeltas": 3,
+    "maxError": 2.7673809849699533
+  },
+  {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "yaw": -0.475,
+    "source": "a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18",
+    "requestedCapture": 30,
+    "requestedRelease": 276,
+    "atRelease": "FLIGHT",
+    "firstFlight": 250,
+    "changes": [
+      [
+        31,
+        "ATTACHING"
+      ],
+      [
+        89,
+        "GLIDING"
+      ],
+      [
+        239,
+        "REACQUIRE"
+      ],
+      [
+        249,
+        "RECOVERY"
+      ],
+      [
+        250,
+        "FLIGHT"
+      ]
+    ],
+    "blocked": 0,
+    "minClearance": 2.3821391377145105,
+    "captured": true,
+    "lost": true,
+    "phaseDeltas": 1,
+    "maxError": 2.416699053125486
+  },
+  {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "yaw": -0.5,
+    "source": "a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18",
+    "requestedCapture": 30,
+    "requestedRelease": 276,
+    "atRelease": "FLIGHT",
+    "firstFlight": 242,
+    "changes": [
+      [
+        31,
+        "ATTACHING"
+      ],
+      [
+        89,
+        "GLIDING"
+      ],
+      [
+        231,
+        "REACQUIRE"
+      ],
+      [
+        241,
+        "RECOVERY"
+      ],
+      [
+        242,
+        "FLIGHT"
+      ]
+    ],
+    "blocked": 0,
+    "minClearance": 2.402336848868013,
+    "captured": true,
+    "lost": true,
+    "phaseDeltas": 3,
+    "maxError": 2.7117255856772005
+  }
+]

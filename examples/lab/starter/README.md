@@ -1,6 +1,6 @@
 # 界流 Three.js Starter
 
-在 Node.js 22.12+ 或 24+ 环境中运行 `npm install`，再运行 `npm run dev`。vendor/jielliuq-0.3.0.tgz 随 ZIP 提供。Three.js 和 Vite 按锁定版本从 npm 安装。
+在 Node.js 22.12+ 或 24+ 环境中运行 `npm install`，再运行 `npm run dev`。vendor/ 中的 Jielliuq 归档 随 ZIP 提供。Three.js 和 Vite 按锁定版本从 npm 安装。
 
 `project.json` 保存场景、碰撞网格、出生状态和运动参数。修改后刷新页面。空网格列表使用所有静态三角网格。坐标与速度单位为 m 和 m/s，角度使用弧度。自带拱廊与本地导入模型均从 public/worlds 读取。
 

@@ -1,0 +1,20 @@
+{
+  "base": "1e3549a5504cc2230a7f9448127dcd2d309833ed",
+  "files": {
+    "acceptance/baseline.json": "f38539cd87be9c7763ce46d587a73bf89ddd445e788f952176e92734e7b9da66",
+    "verification/paired-motion.test.ts": "d1426df850a756dcd1152ae251c3258c5a00f97bf22155241bef7616c1b24f2a",
+    "verification/departure.test.ts": "b45cf90228e138c01f1be13ce5de186a676f4278e1cfc9c7248f1723ea60712d",
+    "acceptance/confluence/issue96.glb": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "acceptance/confluence/issue96-schedule-2-candidate-samples.json": "960ae8d53bdf5e6c8473137a489e33eb0d37345c95b941c7748c1829a646ec64",
+    "verification/morph-source.json": "f72b52efab2b962246874cc724fc7c9e939d882749f13c04b2f2df7413b35ba5",
+    "verification/source-suites.mjs": "39cbb993c02587ab2fccf11fa1f0c8b90726801459a4577e54eb3ba1e57c6582",
+    "verification/district-replay.mjs": "85945a7e9d43351e2201963071cbc7aad86b0f8d4ee90e0d6cdf8db421bf457e",
+    "verification/verdant-replay.mjs": "6b80f2017d0aede2b81297a2c73248e220861bcf9658ac833930fd55c91eab76",
+    "acceptance/morphogenesis/SHA256SUMS": "d99bb5b9dc046496d3af1be942fda1062c622bf4b71b18a65de54733d025e753",
+    "acceptance/morphogenesis-rc2/SHA256SUMS": "abc8e70e4612f9f0ee0bfbd19a00ef9779483ca82faeb9de30a1470584ed0ec2"
+  },
+  "host": "0104f7c975869a6b75d8add06587cfed03f6f8e4",
+  "producer": "b39ffa9326e1a8de9993d780999a542639b30300",
+  "harnessSha256": "19296ce347396e13959e04d82602c16507f886e6cf9e4996ef1eccd5b8e9153c",
+  "probesSha256": "24966b037e894024dea2e223843f46bdaf050ec79f8a6b6f2010484da94eac8a"
+}

@@ -1,0 +1,1266 @@
+{
+  "experiment": {
+    "module": "s-curve",
+    "seed": 661077278,
+    "profile": "cruise",
+    "ruleRevision": 2,
+    "inputId": "lb4-release36-cruise-yaw",
+    "disposition": "may-reject",
+    "approach": "yaw",
+    "wingmates": 2
+  },
+  "schedule": {
+    "captureTick": 4,
+    "releaseTick": 36,
+    "releasePulse": true,
+    "postReleaseTicks": 16,
+    "yawAxis": 0.45,
+    "wingmates": 2,
+    "launchFrameOffsetMs": 0
+  },
+  "releaseTick": 36,
+  "sha256": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+  "fixedHz": 120,
+  "sampleMs": 64,
+  "browser": "160.0.8195.19",
+  "input": "emulated standard gamepad LB",
+  "trace": [
+    {
+      "time": 0,
+      "position": {
+        "x": 8.754900932312012,
+        "y": 28,
+        "z": -217.75
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": 8.082668874372531e-15,
+        "y": 0,
+        "z": 66
+      },
+      "solidDistance": 10
+    },
+    {
+      "time": 0.05833333333333333,
+      "position": {
+        "x": 8.743295351221565,
+        "y": 28,
+        "z": -213.9000255299874
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -0.4107672960301165,
+        "y": 0,
+        "z": 65.99872173177684
+      },
+      "solidDistance": 10
+    },
+    {
+      "time": 0.12499999999999999,
+      "position": {
+        "x": 8.693766650596723,
+        "y": 28,
+        "z": -209.50031874835827
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -1.0012714322636806,
+        "y": 0,
+        "z": 65.99240452899812
+      },
+      "solidDistance": 10
+    },
+    {
+      "time": 0.19166666666666665,
+      "position": {
+        "x": 8.60487375504812,
+        "y": 28,
+        "z": -205.10123123961057
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -1.5916954081586443,
+        "y": 0,
+        "z": 65.98080407002969
+      },
+      "solidDistance": 10
+    },
+    {
+      "time": 0.24999999999999997,
+      "position": {
+        "x": 8.494807047505608,
+        "y": 28,
+        "z": -201.25281453233964
+      },
+      "speed": 66,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 10,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.108213471000528,
+        "y": 0,
+        "z": 65.96632046704357
+      },
+      "solidDistance": 10
+    },
+    {
+      "time": 0.3166666666666668,
+      "position": {
+        "x": 8.341625125746639,
+        "y": 27.85019849901888,
+        "z": -196.85363654470416
+      },
+      "speed": 66.29238215965177,
+      "phase": "ATTACHING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 9.85019849901888,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3375498809440898,
+        "y": -4.858907704583748,
+        "z": 66.07273877230874
+      },
+      "solidDistance": 9.85019849901888
+    },
+    {
+      "time": 0.3833333333333337,
+      "position": {
+        "x": 8.184139448609217,
+        "y": 27.31887166287898,
+        "z": -192.40217645364572
+      },
+      "speed": 68.39800925619006,
+      "phase": "ATTACHING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 9.31887166287898,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.395119450555323,
+        "y": -9.447884953629266,
+        "z": 67.69998923877624
+      },
+      "solidDistance": 9.31887166287898
+    },
+    {
+      "time": 0.4416666666666672,
+      "position": {
+        "x": 8.041441830609417,
+        "y": 26.788700532981252,
+        "z": -188.36871281961044
+      },
+      "speed": 70.92227472532201,
+      "phase": "ATTACHING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 8.788700532981252,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.487277928073675,
+        "y": -9.000015454763474,
+        "z": 70.30492317424567
+      },
+      "solidDistance": 8.788700532981252
+    },
+    {
+      "time": 0.508333333333334,
+      "position": {
+        "x": 7.871598705139014,
+        "y": 26.208768258289606,
+        "z": -183.56795945260808
+      },
+      "speed": 73.71499898910419,
+      "phase": "ATTACHING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 8.208768258289606,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5908206076125455,
+        "y": -8.019695229774198,
+        "z": 73.23164079115215
+      },
+      "solidDistance": 8.208768258289606
+    },
+    {
+      "time": 0.5750000000000004,
+      "position": {
+        "x": 7.696083352588109,
+        "y": 25.742401621371467,
+        "z": -178.60687599759234
+      },
+      "speed": 75.47610430484993,
+      "phase": "ATTACHING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 7.742401621371467,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.659298539980628,
+        "y": -6.281619579193274,
+        "z": 75.16722495725206
+      },
+      "solidDistance": 7.742401621371467
+    },
+    {
+      "time": 0.6333333333333335,
+      "position": {
+        "x": 7.539931615963044,
+        "y": 25.41631880584556,
+        "z": -174.19312081445022
+      },
+      "speed": 76.1550458610591,
+      "phase": "ATTACHING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 7.41631880584556,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.686502640932209,
+        "y": -5.106042046825198,
+        "z": 75.93617088236891
+      },
+      "solidDistance": 7.41631880584556
+    },
+    {
+      "time": 0.7,
+      "position": {
+        "x": 7.360453813286784,
+        "y": 25.117682513364322,
+        "z": -169.12003550049445
+      },
+      "speed": 76.29506738406245,
+      "phase": "ATTACHING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 7.117682513364322,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.693747542612394,
+        "y": -4.029413352901413,
+        "z": 76.14095389044427
+      },
+      "solidDistance": 7.117682513364322
+    },
+    {
+      "time": 0.7666666666666664,
+      "position": {
+        "x": 7.181095198345236,
+        "y": 24.882014837001748,
+        "z": -164.05031912429897
+      },
+      "speed": 76.04101160175787,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.882014837001748,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.686178064005406,
+        "y": -3.1797959788904233,
+        "z": 75.92699645290708
+      },
+      "solidDistance": 6.882014837001748
+    },
+    {
+      "time": 0.8249999999999995,
+      "position": {
+        "x": 7.0248277829856915,
+        "y": 24.716949631679697,
+        "z": -159.63329418812737
+      },
+      "speed": 75.63843448270755,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.716949631679697,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.672734226710871,
+        "y": -2.5847111185019127,
+        "z": 75.54699551393227
+      },
+      "solidDistance": 6.716949631679697
+    },
+    {
+      "time": 0.8916666666666659,
+      "position": {
+        "x": 6.847358652368425,
+        "y": 24.565778031742642,
+        "z": -154.61698561520072
+      },
+      "speed": 75.07174591603929,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.565778031742642,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.6532801854124517,
+        "y": -2.039714792548578,
+        "z": 74.9971112957367
+      },
+      "solidDistance": 6.565778031742642
+    },
+    {
+      "time": 0.9583333333333324,
+      "position": {
+        "x": 6.671270363185537,
+        "y": 24.446481547738053,
+        "z": -149.63970764270042
+      },
+      "speed": 74.45595451936467,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.446481547738053,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.631872731095142,
+        "y": -1.609633047639333,
+        "z": 74.39201227799235
+      },
+      "solidDistance": 6.446481547738053
+    },
+    {
+      "time": 1.0166666666666655,
+      "position": {
+        "x": 6.518381993063356,
+        "y": 24.362924485817853,
+        "z": -145.31819415425798
+      },
+      "speed": 73.90932794091542,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.362924485817853,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.6127517703278205,
+        "y": -1.3083972879270256,
+        "z": 73.85154285051448
+      },
+      "solidDistance": 6.362924485817853
+    },
+    {
+      "time": 1.083333333333332,
+      "position": {
+        "x": 6.3450077462590295,
+        "y": 24.286400455742157,
+        "z": -140.41763078560743
+      },
+      "speed": 73.29754399359994,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.286400455742157,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5912737072003442,
+        "y": -1.0325166644781643,
+        "z": 73.24444801761884
+      },
+      "solidDistance": 6.286400455742157
+    },
+    {
+      "time": 1.1499999999999984,
+      "position": {
+        "x": 6.173034113401437,
+        "y": 24.226519000523254,
+        "z": -135.5566569034435
+      },
+      "speed": 72.71205634174403,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.225866266658774,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5706744531605232,
+        "y": -0.800259686014232,
+        "z": 72.66219343465876
+      },
+      "solidDistance": 6.225866266658774
+    },
+    {
+      "time": 1.2083333333333315,
+      "position": {
+        "x": 6.023652697542564,
+        "y": 24.197967771659485,
+        "z": -131.33420519008723
+      },
+      "speed": 72.22582679086769,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.183696399455124,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5535629995993965,
+        "y": -0.42338708497345595,
+        "z": 72.17942999918866
+      },
+      "solidDistance": 6.183696399455124
+    },
+    {
+      "time": 1.274999999999998,
+      "position": {
+        "x": 5.854108663837813,
+        "y": 24.184949667019186,
+        "z": -126.54185066638195
+      },
+      "speed": 71.7072293746192,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.141427479010806,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.535383450670756,
+        "y": 0.2045878892465251,
+        "z": 71.66210099583942
+      },
+      "solidDistance": 6.141427479010806
+    },
+    {
+      "time": 1.3416666666666643,
+      "position": {
+        "x": 5.685740512020479,
+        "y": 24.20300653086846,
+        "z": -121.78282479846676
+      },
+      "speed": 71.22074765063434,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.111559890077593,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.5180516569003157,
+        "y": 0.3956419435696267,
+        "z": 71.17512050724612
+      },
+      "solidDistance": 6.111559890077593
+    },
+    {
+      "time": 1.3999999999999975,
+      "position": {
+        "x": 5.539317902924,
+        "y": 24.239982311352552,
+        "z": -117.64439914392794
+      },
+      "speed": 70.82387674331231,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.091449693244531,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.504209715697657,
+        "y": 0.6719405464046083,
+        "z": 70.77640105680564
+      },
+      "solidDistance": 6.091449693244531
+    },
+    {
+      "time": 1.466666666666664,
+      "position": {
+        "x": 5.372909197499315,
+        "y": 24.302071280970843,
+        "z": -112.94212168691627
+      },
+      "speed": 70.40313656381836,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.070646785981392,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.489858965222506,
+        "y": 1.0145635503821635,
+        "z": 70.35177965879183
+      },
+      "solidDistance": 6.070646785981392
+    },
+    {
+      "time": 1.5333333333333303,
+      "position": {
+        "x": 5.207425559712059,
+        "y": 24.37398278893173,
+        "z": -108.26672685518723
+      },
+      "speed": 70.01937802479637,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.051697858377289,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.4771098011408816,
+        "y": 1.3133482430631442,
+        "z": 69.9632213552583
+      },
+      "solidDistance": 6.051697858377289
+    },
+    {
+      "time": 1.5999999999999968,
+      "position": {
+        "x": 5.042694311864474,
+        "y": 24.473227063528046,
+        "z": -103.61640905134549
+      },
+      "speed": 69.66046024055821,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.0465033966842014,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.464997332503359,
+        "y": 1.3641275855115385,
+        "z": 69.60346733466365
+      },
+      "solidDistance": 6.0465033966842014
+    },
+    {
+      "time": 1.6583333333333299,
+      "position": {
+        "x": 4.899206879679071,
+        "y": 24.558693036397056,
+        "z": -99.56599215138779
+      },
+      "speed": 69.37466567813168,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.032519088116995,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.4581184216787046,
+        "y": 1.8339125924503379,
+        "z": 69.30684422465647
+      },
+      "solidDistance": 6.032519088116995
+    },
+    {
+      "time": 1.7249999999999963,
+      "position": {
+        "x": 4.735790599185214,
+        "y": 24.67217348721682,
+        "z": -94.95691539992194
+      },
+      "speed": 69.0696503163242,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.029368155545032,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.4463108204900794,
+        "y": 1.6544876258253685,
+        "z": 69.00648396263098
+      },
+      "solidDistance": 6.029368155545032
+    },
+    {
+      "time": 1.7916666666666627,
+      "position": {
+        "x": 4.573002534254871,
+        "y": 24.79152096604452,
+        "z": -90.36733351015785
+      },
+      "speed": 68.78962411761367,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.022317854124659,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.438460080270614,
+        "y": 1.8967744518528808,
+        "z": 68.72021933432912
+      },
+      "solidDistance": 6.022317854124659
+    },
+    {
+      "time": 1.8499999999999959,
+      "position": {
+        "x": 4.431024200574154,
+        "y": 24.90246392552892,
+        "z": -86.36627153449058
+      },
+      "speed": 68.5638202338013,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.0181411656848525,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.4305903994400944,
+        "y": 1.9053353025525188,
+        "z": 68.49422875504196
+      },
+      "solidDistance": 6.0181411656848525
+    },
+    {
+      "time": 1.9166666666666623,
+      "position": {
+        "x": 4.269218362856581,
+        "y": 25.03828319523667,
+        "z": -81.80928437705897
+      },
+      "speed": 68.32557344435513,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.013906419000573,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.425094602399621,
+        "y": 2.2003418186011667,
+        "z": 68.24706146458391
+      },
+      "solidDistance": 6.013906419000573
+    },
+    {
+      "time": 1.9833333333333287,
+      "position": {
+        "x": 4.1078488767580374,
+        "y": 25.183955927939877,
+        "z": -77.26777313536124
+      },
+      "speed": 68.10639461600505,
+      "phase": "GLIDING",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.010974196823701,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.4172424907189516,
+        "y": 2.1864267937623074,
+        "z": 68.02835779443438
+      },
+      "solidDistance": 6.010974196823701
+    },
+    {
+      "time": 2.041666666666662,
+      "position": {
+        "x": 3.9668430647994297,
+        "y": 25.311497490909353,
+        "z": -73.29945226401922
+      },
+      "speed": 68.10639461600505,
+      "phase": "REACQUIRE",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.000379235958138,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.4172424907189516,
+        "y": 2.1864267937623074,
+        "z": 68.02835779443438
+      },
+      "solidDistance": 6.000379235958138
+    },
+    {
+      "time": 2.1083333333333285,
+      "position": {
+        "x": 3.8057103708513247,
+        "y": 25.458801929048956,
+        "z": -68.7674896940807
+      },
+      "speed": 67.97902428774974,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.1075020170196135,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.415049518419261,
+        "y": 2.221803999337213,
+        "z": 67.89977073544934
+      },
+      "solidDistance": 6.1075020170196135
+    },
+    {
+      "time": 2.174999999999995,
+      "position": {
+        "x": 3.644962789460389,
+        "y": 25.60668693782175,
+        "z": -64.24802794413421
+      },
+      "speed": 67.78956330874371,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.243600256856375,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.4083186532604595,
+        "y": 2.215611719214272,
+        "z": 67.71053064010214
+      },
+      "solidDistance": 6.243600256856375
+    },
+    {
+      "time": 2.233333333333328,
+      "position": {
+        "x": 3.504659982124166,
+        "y": 25.73576310627311,
+        "z": -60.30337654919928
+      },
+      "speed": 67.63721070390353,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.228887841302264,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.402906114778122,
+        "y": 2.210632276948221,
+        "z": 67.55835565600987
+      },
+      "solidDistance": 6.228887841302264
+    },
+    {
+      "time": 2.2999999999999945,
+      "position": {
+        "x": 3.344682252814259,
+        "y": 25.882939864378795,
+        "z": -55.80555939883694
+      },
+      "speed": 67.47716921491732,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.033293325709037,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3972204179774854,
+        "y": 2.205401533729779,
+        "z": 67.39850075188053
+      },
+      "solidDistance": 6.033293325709037
+    },
+    {
+      "time": 2.366666666666661,
+      "position": {
+        "x": 3.1850649780888673,
+        "y": 26.02978501046934,
+        "z": -51.317876526659134
+      },
+      "speed": 67.33090230719563,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 5.854924422110811,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3920240823613885,
+        "y": 2.2006209943803006,
+        "z": 67.25240436987825
+      },
+      "solidDistance": 5.854924422110811
+    },
+    {
+      "time": 2.424999999999994,
+      "position": {
+        "x": 3.0456710922924097,
+        "y": 26.158024986744618,
+        "z": -47.39877970677367
+      },
+      "speed": 67.21328365817232,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 5.890259197523699,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.387845516036599,
+        "y": 2.1967767852652877,
+        "z": 67.13492284691476
+      },
+      "solidDistance": 5.890259197523699
+    },
+    {
+      "time": 2.4916666666666605,
+      "position": {
+        "x": 2.8866481556934533,
+        "y": 26.304323351986078,
+        "z": -42.92780681185163
+      },
+      "speed": 67.08972906754367,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 5.980292081398597,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3834560671187512,
+        "y": 2.1927385677934805,
+        "z": 67.01151230278154
+      },
+      "solidDistance": 5.980292081398597
+    },
+    {
+      "time": 2.558333333333327,
+      "position": {
+        "x": 2.7279034958020687,
+        "y": 26.45036570744509,
+        "z": -38.46465774186611
+      },
+      "speed": 66.97680867408474,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.09164868186565,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.379444412866575,
+        "y": 2.1890479149130893,
+        "z": 66.89872355790689
+      },
+      "solidDistance": 6.09164868186565
+    },
+    {
+      "time": 2.61666666666666,
+      "position": {
+        "x": 2.58921131197971,
+        "y": 26.577960129978926,
+        "z": -34.56528946286667
+      },
+      "speed": 66.88600519479681,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.207356593914192,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.376218492794571,
+        "y": 2.186080123957725,
+        "z": 66.80802594213156
+      },
+      "solidDistance": 6.207356593914192
+    },
+    {
+      "time": 2.6833333333333265,
+      "position": {
+        "x": 2.43092549063308,
+        "y": 26.723580361872358,
+        "z": -30.115040762731052
+      },
+      "speed": 66.79061907359714,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.341270552627167,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3728297679859884,
+        "y": 2.1829625554462146,
+        "z": 66.71275102713153
+      },
+      "solidDistance": 6.341270552627167
+    },
+    {
+      "time": 2.749999999999993,
+      "position": {
+        "x": 2.2728545033579355,
+        "y": 26.86900295011683,
+        "z": -25.67083218065047
+      },
+      "speed": 66.70344272279071,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.49404108009221,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.369732706705123,
+        "y": 2.180113312361326,
+        "z": 66.62567631113893
+      },
+      "solidDistance": 6.49404108009221
+    },
+    {
+      "time": 2.808333333333326,
+      "position": {
+        "x": 2.1347040446888625,
+        "y": 26.996098994831527,
+        "z": -21.786694650929324
+      },
+      "speed": 66.63334098365952,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.631116970219921,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3672422447853916,
+        "y": 2.1778221302504606,
+        "z": 66.5556563003336
+      },
+      "solidDistance": 6.631116970219921
+    },
+    {
+      "time": 2.8749999999999925,
+      "position": {
+        "x": 1.9769872881130262,
+        "y": 27.141195696928147,
+        "z": -17.35244536081646
+      },
+      "speed": 66.55970137163683,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.7983094909729305,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.364626095003671,
+        "y": 2.1754153174693727,
+        "z": 66.48210254127665
+      },
+      "solidDistance": 6.7983094909729305
+    },
+    {
+      "time": 2.941666666666659,
+      "position": {
+        "x": 1.8194363868783483,
+        "y": 27.28613981496491,
+        "z": -12.922859138501627
+      },
+      "speed": 66.49239983373802,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 6.979875310869342,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3622351141328157,
+        "y": 2.1732156562116267,
+        "z": 66.41487946708057
+      },
+      "solidDistance": 6.979875310869342
+    },
+    {
+      "time": 2.999999999999992,
+      "position": {
+        "x": 1.6817041486967965,
+        "y": 27.412851104027727,
+        "z": -9.0504799909598
+      },
+      "speed": 66.43828016929616,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 7.149603319878402,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3603124376761184,
+        "y": 2.171446826956433,
+        "z": 66.36082289821417
+      },
+      "solidDistance": 7.149603319878402
+    },
+    {
+      "time": 3.0666666666666584,
+      "position": {
+        "x": 1.52442671923071,
+        "y": 27.557543632743222,
+        "z": -4.628582501421806
+      },
+      "speed": 66.38142921036575,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 7.361792361171447,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3582927281785917,
+        "y": 2.169588728973398,
+        "z": 66.30403821914719
+      },
+      "solidDistance": 7.361792361171447
+    },
+    {
+      "time": 3.133333333333325,
+      "position": {
+        "x": 1.3672773327421688,
+        "y": 27.70211836412271,
+        "z": -0.2102849748465937
+      },
+      "speed": 66.32947134608666,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 7.594096534749392,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.356446852683613,
+        "y": 2.1678905552814127,
+        "z": 66.25214093010226
+      },
+      "solidDistance": 7.594096534749392
+    },
+    {
+      "time": 3.1999999999999913,
+      "position": {
+        "x": 1.2102449687238608,
+        "y": 27.846585436843284,
+        "z": 4.20472243331111
+      },
+      "speed": 66.28198543360192,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 7.8382153265668055,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.3547598495046245,
+        "y": 2.1663385413863,
+        "z": 66.20471037921307
+      },
+      "solidDistance": 7.8382153265668055
+    },
+    {
+      "time": 3.2583333333333244,
+      "position": {
+        "x": 1.0729297055628906,
+        "y": 27.97291311606238,
+        "z": 8.065378215313643
+      },
+      "speed": 66.24380024898915,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 8.077139141736328,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.353403267637261,
+        "y": 2.16509050941207,
+        "z": 66.16656971291397
+      },
+      "solidDistance": 8.077139141736328
+    },
+    {
+      "time": 3.324999999999991,
+      "position": {
+        "x": 0.916090294883775,
+        "y": 28.117202675031187,
+        "z": 12.474960688125762
+      },
+      "speed": 66.2036879462881,
+      "phase": "FLIGHT",
+      "engine": "jielliuq/0.6.0",
+      "clearance": 8.373458408404224,
+      "impacts": 0,
+      "mode": "running",
+      "shield": true,
+      "deployed": 2,
+      "velocity": {
+        "x": -2.351978222215738,
+        "y": 2.163779492146118,
+        "z": 66.12650417526307
+      },
+      "solidDistance": 8.373458408404224
+    }
+  ],
+  "errors": [],
+  "build": {
+    "version": "0.17.0",
+    "sourceCommit": "c080ee42558874be7b5368a5a8a4a6e5d113e0f0",
+    "sourceCommitTime": "2026-12-20T15:58:59+08:00",
+    "dirty": false,
+    "sourceUrl": "https://github.com/styayur/Skimmer-Scraper/tree/c080ee42558874be7b5368a5a8a4a6e5d113e0f0",
+    "toolchain": {
+      "node": "v24.24.0",
+      "platform": "win32",
+      "architecture": "x64"
+    },
+    "experiment": "morphogenesis"
+  },
+  "imported": {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "spawn": {
+      "x": 8.754900932312012,
+      "y": 28,
+      "z": -217.75
+    },
+    "variant": 0,
+    "bounds": {
+      "x": 75.49019813537598,
+      "y": 88,
+      "z": 451.5
+    },
+    "collisionTriangles": 420
+  },
+  "world": {
+    "sha256": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "bytes": 29556,
+    "layoutSeed": "glb-world:WzEsIjc0ZDA1MjhiMTI0ZjA3NzgxZDg4ODM3NjRkYmQ2YWRlMDdlZGZiOThkNWExMDJmMzQxN2ViMjMxMzlmYmUwNzUiLDAseyJzY2FsZSI6MSwieWF3IjowLCJ1cCI6InkiLCJzcGF3bllhdyI6MCwic3Bhd24iOm51bGx9XQ"
+  },
+  "replayed": {
+    "id": "74d0528b124f07781d8883764dbd6ade07edfb98d5a102f3417eb23139fbe075",
+    "spawn": {
+      "x": 8.754900932312012,
+      "y": 28,
+      "z": -217.75
+    },
+    "variant": 0,
+    "bounds": {
+      "x": 75.49019813537598,
+      "y": 88,
+      "z": 451.5
+    },
+    "collisionTriangles": 420
+  },
+  "returnedToBuiltin": true,
+  "outcome": "contact-lost",
+  "metrics": {
+    "captured": true,
+    "continuousPass": false,
+    "activeRelease": false,
+    "safeRejection": false,
+    "safeExit": true,
+    "shieldImpacts": 0,
+    "sampledHullIntrusion": false,
+    "minimumSampledSolidDistanceM": 5.854924422110811,
+    "minimumSampledGlideClearanceM": 6.010974196823701,
+    "sampledGlideM": 86.85757917152642,
+    "longestSampledGlideM": 86.85757917152642,
+    "contactLossesBeforeRelease": 1,
+    "releaseSpeedRetention": null,
+    "peakSampledAccelerationMps2": 73.03932754927142,
+    "flightDistanceM": 230.58239176719925,
+    "approachesPerKm": 4.336844597438389,
+    "completed": true,
+    "meetsDisposition": true
+  }
+}

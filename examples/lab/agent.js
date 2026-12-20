@@ -22,7 +22,9 @@ export async function showAgent(app) {
       return item;
     });
     const tick = commands.at(-1)?.receipt.tick ?? 0;
-    el('origin').textContent = live ? '本次 Compose 实验' : '已保存的离线实验';
+    el('origin').textContent = live ? '本次 Compose 实验' :
+      record.inputOrigin ? '采用 ' + record.inputOrigin.version + ' 的历史模型指令，以 ' + record.version + ' 重新仿真，未调用模型' :
+      '已保存的离线实验';
     el('summary').textContent = `${record.model} · ${record.completed ? '已完成' : '未完成'} · ${commands.length} 次决策 · tick ${tick}`;
     el('decisions').replaceChildren(...rows);
     const start = record.replay.initial.spawn.position;
