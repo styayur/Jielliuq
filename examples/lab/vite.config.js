@@ -1,12 +1,12 @@
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {vendor} from './starter-files.js';
+import {vendor, version} from './starter-files.js';
 
 const workspaceFile = path => new URL('../../' + path, import.meta.url);
 const previewFiles = new Map([
-  ['/evidence/model.json', 'acceptance/v030/model.json'],
-  ['/guide.md', 'docs/START.md'], ['/' + vendor, 'release/jielliuq-0.3.0.tgz'],
-  ...['three', 'minimal', 'agent'].map(name => ['/starters/' + name + '.zip', 'release/jielliuq-' + name + '-0.3.0.zip'])
+  ['/evidence/model.json', 'release/model.json'],
+  ['/guide.md', 'docs/START.md'], ['/' + vendor, 'release/jielliuq-' + version + '.tgz'],
+  ...['three', 'minimal', 'agent'].map(name => ['/starters/' + name + '.zip', 'release/jielliuq-' + name + '-' + version + '.zip'])
 ]);
 
 export default {

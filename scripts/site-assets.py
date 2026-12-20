@@ -22,7 +22,9 @@ def copy(source, dest):
 copy(tgz, site / "vendor" / tgz.name)
 copy(root / "docs/START.md", site / "guide.md")
 copy(root / "llms.txt", site / "llms.txt")
-copy(root / "acceptance/v030/model.json", site / "evidence/model.json")
+subprocess.run(["node", "scripts/replay-model-inputs.mjs"], cwd=root, check=True)
+copy(out / "model.json", site / "evidence/model.json")
+copy(root / "acceptance/v030/model.json", site / "evidence/model-v030.json")
 
 for name in ("minimal", "three", "agent"):
     archive = out / f"jielliuq-{name}-{version}.zip"
@@ -43,9 +45,11 @@ for name in ("minimal", "three", "agent"):
             else:
                 for f in ["demo.mjs", "pilot.mjs", "model.mjs"]:
                     copy(root / "examples/agent-test" / f, stage / f)
-                copy(root / "acceptance/v030/model.json", stage / "recording.json")
+                # The historical model experiment keeps its original engine identity in the Lab.
+                subprocess.run(["node", "examples/agent-test/demo.mjs", "--record", str(stage / "recording.json")],
+                               cwd=root, check=True)
                 pkg = {"private": True, "type": "module", "scripts": {"start": "node demo.mjs", "model": "node model.mjs", "replay": "node model.mjs --replay recording.json"}}
-                instructions = "Run npm ci and npm start for a scripted pilot. Run npm run replay to verify the included real flight offline. Set DEEPSEEK_API_KEY and run npm run model -- new-flight.json for a fresh DeepSeek flight. For vLLM set JIELLIUQ_MODEL and JIELLIUQ_MODEL_URL to the model name and full chat-completions endpoint. See API.md."
+                instructions = "Run npm ci and npm start for a scripted pilot. Run npm run replay to verify the included scripted wall flight offline. Set DEEPSEEK_API_KEY and run npm run model -- new-flight.json for a fresh DeepSeek flight. For vLLM set JIELLIUQ_MODEL and JIELLIUQ_MODEL_URL to the model name and full chat-completions endpoint. See API.md."
                 copy(root / "docs/API.md", stage / "API.md")
             pkg.update(name=f"jielliuq-{name}-starter", version=version, license="AGPL-3.0-only",
                        dependencies={"jielliuq": f"file:vendor/{tgz.name}", "three": "0.187.0"})

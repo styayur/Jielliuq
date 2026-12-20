@@ -11,7 +11,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {unzipSync} from 'three/addons/libs/fflate.module.js';
-import {assets, sourceFiles, vendor} from '../examples/lab/starter-files.js';
+import {assets, sourceFiles, vendor, version} from '../examples/lab/starter-files.js';
 
 const [url, out] = process.argv.slice(2);
 assert.ok(url, 'node verification/builder.mjs URL [output-directory]');
@@ -42,7 +42,11 @@ try {
     assert.equal(await loc('a[href="' + path + '"]').count(), 1);
     const response = await page.request.get(link(path));
     assert.equal(response.status(), 200, path);
-    if (path.endsWith('.zip')) assert.ok(unzipSync(await response.body())[vendor], path);
+    if (path.endsWith('.zip')) {
+      const packageBytes = unzipSync(await response.body())[vendor];
+      assert.ok(packageBytes, path);
+      assert.deepEqual(Buffer.from(packageBytes), await readFile('release/jielliuq-' + version + '.tgz'));
+    }
     else assert.match(await response.text(), /Jielliuq/);
   }
   await click('nav a[href="?view=agent"]');
@@ -132,8 +136,8 @@ try {
     execFileSync(windows ? 'cmd.exe' : 'npm', windows ? ['/d','/c','npm.cmd',...args] : args,
       {cwd: work, stdio: 'inherit', windowsHide: true, timeout: 180000});
   }
-  npm(['install','--no-audit','--no-fund','--prefer-offline']);
-  assert.equal(JSON.parse(await readFile(join(work,'node_modules/jielliuq/package.json'))).version, '0.3.0');
+  npm(['install','--include=dev','--no-audit','--no-fund','--prefer-offline']);
+  assert.equal(JSON.parse(await readFile(join(work,'node_modules/jielliuq/package.json'))).version, version);
   npm(['run','build']);
   server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
@@ -157,7 +161,7 @@ try {
   await click('#capture');
   assert.deepEqual(await readJSON('#report'), original);
   assert.deepEqual(errors, []);
-  const result = {version:'0.3.0',browser:browser.version(), rebuilt:work, course:project.course,
+  const result = {version,browser:browser.version(), rebuilt:work, course:project.course,
     spawn:project.spawn, config:project.config, sameReport:true, agent:evidence.model,
     vendorSHA256:createHash('sha256').update(files[vendor]).digest('hex'), errors};
   if (out) await writeFile(join(out,'builder.json'), JSON.stringify(result,null,2));

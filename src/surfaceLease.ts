@@ -29,6 +29,7 @@ const validId = (value: string) => typeof value === 'string' && value.length > 0
 export class SurfaceLeasePool {
   private epoch: number;
   private generation = 0;
+  private readonly pending = new Map<string, symbol>();
   private readonly chunks = new Map<string, Resident>();
 
   constructor(worldEpoch: number) {
@@ -37,6 +38,21 @@ export class SurfaceLeasePool {
   }
 
   get worldEpoch() { return this.epoch; }
+
+  /** Reserve the latest asynchronous load of a chunk, including within one epoch. */
+  beginLoad(chunkId: string) {
+    if (!validId(chunkId)) throw Error('INVALID_CHUNK_ID');
+    const ticket = Symbol(), epoch = this.epoch;
+    this.pending.set(chunkId, ticket);
+    const cancel = () => this.pending.get(chunkId) === ticket && this.pending.delete(chunkId);
+    return Object.freeze({
+      cancel,
+      publish: (digest: string, dispose: () => void) => {
+        if (!cancel()) { dispose(); return; }
+        return this.publish(chunkId, digest, dispose, epoch);
+      },
+    });
+  }
 
   /** Takes ownership of candidate resources, including stale or duplicate completions. */
   publish(chunkId: string, collisionSha256: string, dispose: () => void, expectedEpoch: number): number | undefined {
@@ -48,6 +64,7 @@ export class SurfaceLeasePool {
       dispose();
       throw Error('SURFACE_GENERATION_EXHAUSTED');
     }
+    this.pending.delete(chunkId);
     const generation = ++this.generation;
     this.chunks.set(chunkId, { generation, collisionSha256, owners: 0, retiring: false, dispose });
     return generation;
@@ -91,6 +108,7 @@ export class SurfaceLeasePool {
   reset(nextEpoch: number) {
     if (!validEpoch(nextEpoch) || nextEpoch <= this.epoch) throw Error('INVALID_WORLD_EPOCH');
     const old = Array.from(this.chunks.values());
+    this.pending.clear();
     this.chunks.clear();
     this.epoch = nextEpoch;
     const errors: unknown[] = [];

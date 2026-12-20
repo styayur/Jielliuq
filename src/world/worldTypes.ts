@@ -36,6 +36,8 @@ export interface SweepHit {
   fraction:number; surfaceId:string; point:Vec3; center:Vec3;
 }
 export interface SurfaceProvider {
+  /** Increment on activation, retirement or reset if a query can change the collision set. */
+  readonly collisionRevision?: number;
   querySurface?(position:Vec3,range:number,surfaceId:string):SurfaceQuery|null;
   sweepSphere?(from:Vec3,to:Vec3,radius:number):SweepHit|null;
   /** True when the whole ball has loaded collision data. */

@@ -1,0 +1,196 @@
+{
+  "manifestSha256": "d8f856ceb458d6477a8a0aa9e33c248ca9c5829c2fd51233f39f01424b02320d",
+  "identity": {
+    "worldId": "verdant-abyss",
+    "worldVersion": "1.0.0",
+    "seed": 630317,
+    "collisionSha256": "ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727",
+    "motionSha256": "4790ccbde5072bef2754d1cec3f212ba2cdbb829c31666b79d2b107d9da3017f",
+    "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+    "spawnSha256": "4b58606ef783fde0e2fb21812feb2fc04d9ddee01ef370812715361ebc48569c"
+  },
+  "version": "0.6.0",
+  "source": "a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18",
+  "fixedHz": 120,
+  "bodyRadius": 3.2,
+  "profile": "stock",
+  "routes": [
+    {
+      "id": "riftline",
+      "ticks": 1848,
+      "glideAt": 59,
+      "releaseAt": 1608,
+      "handoffAt": 1639,
+      "finalPhase": "FLIGHT",
+      "phases": [
+        {
+          "tick": 1,
+          "code": "CAPTURE",
+          "phase": "ARMED"
+        },
+        {
+          "tick": 1,
+          "code": "PHASE_CHANGE",
+          "phase": "ATTACHING",
+          "surfaceId": "rift-shelf"
+        },
+        {
+          "tick": 59,
+          "code": "PHASE_CHANGE",
+          "phase": "GLIDING",
+          "surfaceId": "rift-shelf"
+        },
+        {
+          "tick": 1609,
+          "code": "RELEASE",
+          "phase": "DETACHING"
+        },
+        {
+          "tick": 1639,
+          "code": "PHASE_CHANGE",
+          "phase": "FLIGHT"
+        }
+      ],
+      "chords": 1848,
+      "distanceM": 1040.9651957004955,
+      "minSweepBoundM": 2.4974444257991606,
+      "minSampleM": 2.77541069047838,
+      "maxTurnRad": 0.38748020365664404,
+      "gateCount": 179,
+      "maxGateErrorM": 4,
+      "replayResult": {
+        "ok": true,
+        "tick": 1848
+      },
+      "lease": {
+        "worldEpoch": 1,
+        "chunkId": "verdant-abyss-base",
+        "surfaceId": "rift-shelf",
+        "generation": 1,
+        "collisionSha256": "ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727",
+        "retired": true,
+        "disposed": 1
+      },
+      "uncommandedExit": {
+        "phases": [
+          {
+            "tick": 1977,
+            "code": "PHASE_CHANGE",
+            "phase": "REACQUIRE",
+            "surfaceId": "rift-shelf"
+          },
+          {
+            "tick": 1987,
+            "code": "PHASE_CHANGE",
+            "phase": "RECOVERY"
+          },
+          {
+            "tick": 1988,
+            "code": "PHASE_CHANGE",
+            "phase": "FLIGHT"
+          }
+        ],
+        "chords": 2088,
+        "distanceM": 1172.9611764055205,
+        "minSweepBoundM": 2.4974444257991606,
+        "minSampleM": 2.77541069047838,
+        "maxTurnRad": 0.38748020365664404,
+        "gateCount": 179,
+        "maxGateErrorM": 4
+      }
+    },
+    {
+      "id": "waterfall-veil",
+      "ticks": 1860,
+      "glideAt": 59,
+      "releaseAt": 1620,
+      "handoffAt": 1651,
+      "finalPhase": "FLIGHT",
+      "phases": [
+        {
+          "tick": 1,
+          "code": "CAPTURE",
+          "phase": "ARMED"
+        },
+        {
+          "tick": 1,
+          "code": "PHASE_CHANGE",
+          "phase": "ATTACHING",
+          "surfaceId": "rift-shelf"
+        },
+        {
+          "tick": 59,
+          "code": "PHASE_CHANGE",
+          "phase": "GLIDING",
+          "surfaceId": "rift-shelf"
+        },
+        {
+          "tick": 1621,
+          "code": "RELEASE",
+          "phase": "DETACHING"
+        },
+        {
+          "tick": 1651,
+          "code": "PHASE_CHANGE",
+          "phase": "FLIGHT"
+        }
+      ],
+      "chords": 1860,
+      "distanceM": 1039.6334590081256,
+      "minSweepBoundM": 2.4603445500549204,
+      "minSampleM": 2.7414338577648802,
+      "maxTurnRad": 0.43087143415119494,
+      "gateCount": 179,
+      "maxGateErrorM": 4,
+      "replayResult": {
+        "ok": true,
+        "tick": 1860
+      },
+      "lease": {
+        "worldEpoch": 1,
+        "chunkId": "verdant-abyss-base",
+        "surfaceId": "rift-shelf",
+        "generation": 1,
+        "collisionSha256": "ba8262fa8afc8dd348e96dd544328e7b7de28ac6777bef6b17fe37e178f9b727",
+        "retired": true,
+        "disposed": 1
+      },
+      "uncommandedExit": {
+        "phases": [
+          {
+            "tick": 1993,
+            "code": "PHASE_CHANGE",
+            "phase": "REACQUIRE",
+            "surfaceId": "rift-shelf"
+          },
+          {
+            "tick": 2003,
+            "code": "PHASE_CHANGE",
+            "phase": "RECOVERY"
+          },
+          {
+            "tick": 2004,
+            "code": "PHASE_CHANGE",
+            "phase": "FLIGHT"
+          }
+        ],
+        "chords": 2100,
+        "distanceM": 1171.6455635345603,
+        "minSweepBoundM": 2.4603445500549204,
+        "minSampleM": 2.7414338577648802,
+        "maxTurnRad": 0.43087143415119494,
+        "gateCount": 179,
+        "maxGateErrorM": 4
+      }
+    }
+  ],
+  "decoded": {
+    "fingerprint": "ae6b22ad3cd9982f8b1495abbd23278034eb7d1ca35a2eeb6c5689d521fe8335",
+    "glideFingerprint": "fcc2000cbaa036f6db6681752632d2ddd9aeec556381ec5dd705d842771cfa2c",
+    "meshCount": 127,
+    "surfaceCount": 15,
+    "triangles": 38084
+  },
+  "replaySha256": "130c1bd21ce18d5e76889fd41d5000c908f3baf9e2ad1f928ee8e82f21997463",
+  "recoverySha256": "04bed69cfe26bcbb9931d75eb8ccd1bd6ca5b99f031876d94a7c0b44a517232b"
+}

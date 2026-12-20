@@ -1,3 +1,4 @@
+import { writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { BoxGeometry } from 'three';
 import { createRuntime, NEUTRAL_INPUT } from 'jielliuq';
@@ -29,4 +30,9 @@ assert.ok(sim.restoreSnapshot(snap).ok);
 act('release',120);
 assert.deepEqual(sim.observe(),finish);
 assert.ok(sim.runReplay(record).ok);
+assert.deepEqual(sim.observe(), finish);
+if (process.argv[2] === '--record') {
+  await writeFile(process.argv[3], JSON.stringify({ version:finish.version, course:'wall',
+    policy:'scripted', completed:true, replay:record, final:finish })+'\n', { flag:'wx' });
+}
 console.log(JSON.stringify({engine:finish.version,tick:finish.tick,phase:finish.phase,replayed:true}));

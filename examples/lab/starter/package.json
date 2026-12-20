@@ -1,6 +1,6 @@
 {
   "name": "jielliuq-three-starter",
-  "version": "0.3.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-only",
@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "jielliuq": "file:vendor/jielliuq-0.3.0.tgz",
+    "jielliuq": "file:vendor/jielliuq-0.6.0.tgz",
     "three": "0.187.0"
   },
   "devDependencies": {
