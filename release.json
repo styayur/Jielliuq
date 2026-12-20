@@ -1,10 +1,11 @@
 {
   "name": "Jielliuq",
-  "version": "0.6.0",
-  "sourceCommit": "aeb4f32d3634fa521d2eb2b1e4ff6791c41c489a",
-  "source": "a979610adef2a5d4e4e42e570b7ba1ca76dfddc9fcd39fd0fe04338b33ec8e18",
-  "archive": "jielliuq-0.6.0.tgz",
-  "archiveSha256": "1d2501f501394562e74790c40e482bc3c78dce3a53d45a2bf958c65a504254ec",
-  "release": "https://github.com/styayur/Jielliuq/releases/tag/v0.6.0",
-  "legacyGalleryDemo": "Skimmer 0.11.0 / Jielliuq 0.3.0"
+  "version": "0.7.0",
+  "sourceCommit": "d10d99554a4ac9ae22b29079eea27da3694d90a4",
+  "source": "b115482756a571bd9aba412c862fcc5686e96726690babcaec1f1cd702f1f715",
+  "archive": "jielliuq-0.7.0.tgz",
+  "archiveSha256": "3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d",
+  "worldSha256": "705b2cf52ab2dfc0c37f551abbe9aaa63c7262496ddbc106fec0682c6c9a22c9",
+  "release": "https://github.com/styayur/Jielliuq/releases/tag/v0.7.0",
+  "legacyGalleryDemo": "Skimmer 0.11.0 / Jielliuq 0.3.0 (historical)"
 }
