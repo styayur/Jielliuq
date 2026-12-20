@@ -1,0 +1,32 @@
+{
+  "scope": "Jielliuq v0.6.0 Morphogenesis and the associated integration PRs only",
+  "date": "2026-12-20",
+  "authority": "Explicit release instruction from the project owner in the current session",
+  "instruction": "本次豁免实体验收和审查，直接发布。",
+  "waived": [
+    {
+      "item": "physical controller and target-device acceptance",
+      "status": "waived",
+      "performed": false
+    },
+    {
+      "item": "human flight evaluation",
+      "status": "waived",
+      "performed": false
+    },
+    {
+      "item": "independent human review",
+      "status": "waived",
+      "performed": false
+    }
+  ],
+  "retained": [
+    "protected pull requests",
+    "required CI checks",
+    "CodeQL",
+    "frozen motion and performance gates",
+    "merged-source verification",
+    "release asset verification"
+  ],
+  "changesProductionWorldAdmission": false
+}

@@ -8,7 +8,7 @@
 
 ## 在本地启动
 
-使用 Node.js 26、npm 11 和 Python 3。在仓库根目录运行以下命令。
+使用 Node.js 24.24、npm 11 和 Python 3。在仓库根目录运行以下命令。
 
 ```sh
 npm ci
@@ -18,11 +18,11 @@ npm run agent
 npm run lab
 ```
 
-执行 `npm run build:lab` 生成静态 Lab，完成 Skimmer 构建后按接入说明执行发行脚本，得到可手动上传的 modelscope-upload 目录。
+执行 `npm run build:lab` 在 modelscope-upload 生成静态 Lab。独立项目可下载[归档](https://github.com/styayur/Jielliuq/releases/tag/v0.6.0)后运行 `npm install ./jielliuq-0.6.0.tgz`。Skimmer 常规版保留原准入。独立试验版在原始 S 曲线失去支撑后、第二次 LB 前已恢复自由飞行。
 
-## 流式静态世界 · 0.6.0 候选
+## 流式静态世界 · 0.6.0 Morphogenesis
 
-未发布的候选包、导出 VERSION 和回放版本统一为 0.6.0。使用[独立生成的记录](acceptance/stable)。RC.1 与 [RC.2 文档重打包](acceptance/morphogenesis-rc2) 的旧回放应由原归档验证，不能直接改写版本。
+发行包、导出 VERSION 和回放版本统一为 0.6.0。使用[独立生成的记录](acceptance/stable)。RC.1 与 [RC.2 文档重打包](acceptance/morphogenesis-rc2) 的旧回放应由原归档验证，不能直接改写版本。
 
 新 API `advanceStreamMotion` 供能同步提供分块碰撞的宿主使用。它要求 120 Hz、3.2 米机体半径、右手 Y 向上米制坐标。宿主负责时钟、装载、覆盖判断、护盾和碰撞后果。可从包根导入 `STREAM_MOTION` 查询参数。
 
@@ -37,11 +37,11 @@ return resolveContact(step.candidate, step.clear)
 
 | 生产端 | 运动 | 宿主 | 范围 |
 | --- | --- | --- | --- |
-| v2w-stream 0.7.0-rc.7 | jielliuq 0.6.0-rc.2 | Skimmer 0.17.0 | 天穹群岛、丝域、光脉地窟 |
+| v2w-stream 0.7.0-rc.7 | jielliuq 0.6.0 | Skimmer 0.17.0 独立试验版 | 天穹群岛、丝域、光脉地窟 |
 | v2w-stream 0.7.0-rc.1 | jielliuq 0.6.0-rc.1 | Skimmer 0.14.0-rc.1 | 天穹群岛、丝域、光脉地窟 |
-| V2Wpro 0.7.0-alpha.1 | jielliuq 0.6.0-alpha.1 | Skimmer 0.14.0-alpha.1 及上述候选 | 既有两套固定资源 |
+| V2Wpro 0.7.0-alpha.1 | jielliuq 0.6.0-alpha.1 | Skimmer 0.14.0-alpha.1 及后续兼容版 | 既有两套固定资源 |
 
 
-[候选重放](acceptance/morphogenesis) · [有限世界验证](docs/COLORFUL-WORLDS.md) · [正式发行](https://github.com/styayur/Jielliuq/releases/latest)
+[发行验证](acceptance/stable) · [有限世界验证](docs/COLORFUL-WORLDS.md) · [正式发行](https://github.com/styayur/Jielliuq/releases/latest)
 
-[API、配置与回放](docs/API.md) · [DGX Spark 单机部署](deployment/dgx-spark/README.md) · [Skimmer 接入](integration/README.md) · [发行验收](acceptance/v0.3.0.md) · [来源与许可](CREDITS.md) · [AGPL-3.0-only](LICENSE)
+[API、配置与回放](docs/API.md) · [DGX Spark 单机部署](deployment/dgx-spark/README.md) · [Skimmer 接入](integration/README.md) · [验收范围与豁免](acceptance/stable/RELEASE.md) · [来源与许可](CREDITS.md) · [AGPL-3.0-only](LICENSE)

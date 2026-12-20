@@ -1,4 +1,11 @@
-# Public API · 0.2
+# Public API · Jielliuq 0.6.0
+
+The motion configuration version remains 0.2. Streamed static hosts can call
+`advanceStreamMotion` once per 120 Hz tick. Keep the same state and input
+while waiting for missing collision coverage. Check each resulting chord
+against solid geometry in the host. See [the host example](../README.md).
+Historical recordings require the original engine archive, profile, world
+identity, configuration and epoch.
 
 Coordinates use metres, seconds and radians in a right-handed Y-up world. Forward is local −Z. Attitude uses Euler pitch (X), yaw (Y), roll (Z) in YXZ order. Three quaternions use x,y,z,w. Surface normals point toward the probe. Distance is from the centre to the nearest triangle. Subtract the 3.2 m spherical envelope for hull clearance. The compatibility profile seeks 6 m centre distance with a 2 s capture window. Cruise is 66 m/s, boost 102 m/s, input speed range 34–116 m/s. All flight and planner constants ship in `FLIGHT` and `glideTuning`.
 
@@ -38,7 +45,7 @@ The static adapter consumes every indexed triangle (or every position triple wit
 
 The runtime pins both epoch and fingerprint. After a world change, explicitly reset or create a runtime. Query errors return WORLD_QUERY_FAILED and roll the entire batch/reset back. Retry with the same command ID once the provider recovers. `observeAgent()` returns a small decision record including suggestion, blocked reason and at most eight events. Capture planning reports BRAKING_LIMIT, TURN_LIMIT or NO_CLEAR_PATH when candidate plans fail. A safe alternative can still succeed. CURVATURE_BRAKING marks entry into a planning speed limit. A constrained active departure remains DETACHING and retries a preflighted exit; WAIT/CONTINUE_TO_EXIT can take several planning intervals. A new capture requires a new request.
 
-All three v0.3.0 Starter downloads include the release tarball. The Minimal starter exercises strict TypeScript with public Three types. See [Getting started](START.md).
+All three v0.6.0 Starter downloads include the release tarball. The Minimal starter exercises strict TypeScript with public Three types. See [Getting started](START.md).
 
 ## Batch model pilot
 

@@ -12,7 +12,7 @@ in flight for diagnostics. For the original Skimmer camera and controls, try
 
 ## Run the Lab
 
-Use Node.js 26, npm 11 and Python 3 from the repository root.
+Use Node.js 24.24, npm 11 and Python 3 from the repository root.
 
 ```sh
 npm ci
@@ -22,12 +22,12 @@ npm run agent
 npm run lab
 ```
 
-## Streamed static worlds · 0.6.0 candidate
+## Streamed static worlds · 0.6.0 Morphogenesis
 
-The unpublished candidate uses 0.6.0 for the package, exported VERSION and replay identity. Use the [new records](acceptance/stable) with this build. Replay RC.1 and the [RC.2 documentation repack](acceptance/morphogenesis-rc2) with their original archives. Never relabel an old recording.
+Morphogenesis uses 0.6.0 for the package, exported VERSION and replay identity. Use the [new records](acceptance/stable) with this build. Replay RC.1 and the [RC.2 documentation repack](acceptance/morphogenesis-rc2) with their original archives. Never relabel an old recording.
 
-This checkout is a candidate. Check the [published release](https://github.com/styayur/Jielliuq/releases/latest)
-separately. The host owns the clock, tile loading, collision response and shields.
+Install `npm install ./jielliuq-0.6.0.tgz` from the [versioned release](https://github.com/styayur/Jielliuq/releases/tag/v0.6.0).
+The host owns the clock, tile loading, collision response and shields.
 Use right-handed Y-up coordinates in meters and a 3.2 m body radius.
 
 ```js
@@ -48,4 +48,9 @@ input after missing tiles load. Keep logical surface IDs across seams and replac
 geometry IDs on changes. Always check solid collisions after the chord test.
 Dynamic geometry is outside the verified scope.
 
-[API and replays](docs/API.md) · [Skimmer](integration/README.md) · [Candidate replays](acceptance/morphogenesis) · [Credits](CREDITS.md) · [AGPL-3.0-only](LICENSE)
+Skimmer's separate Morphogenesis build pairs this engine with v2w-stream
+0.7.0-rc.7 for three static themes. Its regular build keeps the existing
+admissions. The original S-curve recovers before the second LB input after
+losing contact. See the [release scope and exceptions](acceptance/stable/RELEASE.md).
+
+[API and replays](docs/API.md) · [Skimmer](integration/README.md) · [Static route evidence](acceptance/stable) · [Credits](CREDITS.md) · [AGPL-3.0-only](LICENSE)
