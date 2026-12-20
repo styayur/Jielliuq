@@ -8,7 +8,7 @@ const cwd=mkdtempSync(join(tmpdir(),'rigid-check-'));
 const version=JSON.parse(readFileSync('package.json')).version;
 const archive='release/jielliuq-'+version+'.tgz';
 const hash=createHash('sha256').update(readFileSync(archive)).digest('hex');
-assert.equal(hash,'a555166da98588e6a14f2dfdbb108aef690040408d1702a5838c54f8d91f53f9');
+assert.equal(hash,'3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d');
 copyFileSync(archive,join(cwd,'engine.tgz'));
 copyFileSync('kinematogenesis/starter/demo.mjs',join(cwd,'demo.mjs'));
 writeFileSync(join(cwd,'package.json'),JSON.stringify({private:true,type:'module'}));

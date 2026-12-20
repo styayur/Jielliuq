@@ -106,3 +106,35 @@ it('checks nonzero initial rotations and keeps all conservative margins on a fas
     expect(world.sweep(v(),v(),radius,0,1/120)).toBeTruthy();
   }
 });
+it('certifies an exact 120-tick coverage gap even when seconds round apart',async()=>{
+  const world=await createRigidWorld([]);
+  const rt=createRealtimeRuntime(world,spawn,{},128);
+  for(let tick=128;tick<248;tick++)rt.step({tick},false);
+  expect(rt.step({tick:248})).toMatchObject({ok:true,worldTick:249,committed:1,events:['RESUMED']});
+  expect(()=>world.sweep(v(),v(),3,128/120,249/120)).toThrow(/INVALID_SWEEP/);
+});
+it('validates input before a coverage-gap refusal and requires a reset after expiry',async()=>{
+  const rt=createRealtimeRuntime(await createRigidWorld([]),spawn);
+  for(let tick=0;tick<121;tick++)rt.step({tick},false);
+  expect(()=>rt.step({tick:121,acceleration:v(NaN)})).toThrow();
+  expect(rt.observe().worldTick).toBe(121);
+  expect(rt.step({tick:121})).toMatchObject({reason:'RESET_REQUIRED',worldTick:122,committed:0});
+  expect(rt.step({tick:122})).toMatchObject({reason:'RESET_REQUIRED',worldTick:123,committed:0});
+});
+it('detaches restored applied acceleration from the caller-owned command',async()=>{
+  const rt=createRealtimeRuntime(await createRigidWorld([]),spawn);
+  rt.step({tick:0,acceleration:v(1)});
+  const log=rt.exportReplay();
+  rt.restore(log);
+  log.log[0].input.acceleration!.x=2;
+  expect(rt.exportReplay().log[0].outcome.applied?.acceleration).toEqual(v(1));
+  expect(rt.restore(rt.exportReplay())).toEqual(rt.observe());
+});
+it('checks slope at the executed contact on a rotating transfer target',async()=>{
+  const world=await createRigidWorld([deck('a',0,{endTick:2}),deck('b',0,{angular:v(0,0,2)})]);
+  const rt=createRealtimeRuntime(world,{position:v(0,6),velocity:v(0,0,-68)},{maxSlope:.02,predictionDistance:1});
+  expect(rt.step({tick:0,capture:'a'}).state.contact?.id).toBe('a');
+  const next=rt.step({tick:1,autoTransfer:true});
+  expect(next.events).not.toContain('TRANSFERRED');
+  expect(next.state.contact).toBeNull();
+});

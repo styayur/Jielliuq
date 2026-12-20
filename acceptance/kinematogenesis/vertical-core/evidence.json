@@ -1,0 +1,119 @@
+{
+  "identity": {
+    "worldId": "kinetic-metropolis",
+    "worldVersion": "1.0.0",
+    "seed": 11,
+    "collisionSha256": "1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5",
+    "motionSha256": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7",
+    "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+    "spawnSha256": "b2e1558da45d8db70af25fb0ef8d35f97d21c816c1a1e46a83411f3d1180444c"
+  },
+  "source": "b115482756a571bd9aba412c862fcc5686e96726690babcaec1f1cd702f1f715",
+  "version": "0.7.0",
+  "profile": "stock",
+  "fixedHz": 120,
+  "bodyRadius": 3.2,
+  "decodedWorldFingerprint": "833e005264dd6e6fd06a6e66178318f160d306acce944d5a44adc6dc677195fa",
+  "meshCount": 72,
+  "surfaceCount": 5,
+  "schedule": [
+    [
+      "capture",
+      120
+    ],
+    [
+      "release",
+      120
+    ],
+    [
+      "none",
+      120
+    ]
+  ],
+  "receipts": [
+    {
+      "ok": true,
+      "tick": 120,
+      "executed": 120,
+      "events": [
+        {
+          "tick": 1,
+          "code": "CAPTURE",
+          "phase": "ARMED"
+        },
+        {
+          "tick": 1,
+          "code": "PHASE_CHANGE",
+          "phase": "ATTACHING",
+          "surfaceId": "arrival-deck"
+        },
+        {
+          "tick": 59,
+          "code": "PHASE_CHANGE",
+          "phase": "GLIDING",
+          "surfaceId": "arrival-deck"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "tick": 240,
+      "executed": 120,
+      "events": [
+        {
+          "tick": 121,
+          "code": "RELEASE",
+          "phase": "DETACHING"
+        },
+        {
+          "tick": 151,
+          "code": "PHASE_CHANGE",
+          "phase": "FLIGHT"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "tick": 360,
+      "executed": 120,
+      "events": []
+    }
+  ],
+  "replayResult": {
+    "ok": true,
+    "tick": 360
+  },
+  "phases": [
+    {
+      "tick": 1,
+      "code": "CAPTURE",
+      "phase": "ARMED"
+    },
+    {
+      "tick": 1,
+      "code": "PHASE_CHANGE",
+      "phase": "ATTACHING",
+      "surfaceId": "arrival-deck"
+    },
+    {
+      "tick": 59,
+      "code": "PHASE_CHANGE",
+      "phase": "GLIDING",
+      "surfaceId": "arrival-deck"
+    },
+    {
+      "tick": 121,
+      "code": "RELEASE",
+      "phase": "DETACHING"
+    },
+    {
+      "tick": 151,
+      "code": "PHASE_CHANGE",
+      "phase": "FLIGHT"
+    }
+  ],
+  "finalPhase": "FLIGHT",
+  "minSampledHullClearanceM": 2.9584307712798674,
+  "disposed": 1,
+  "replaySha256": "c6f57c9b426bfbb673463935c2d6606b02f7e68380922bd247e750e9b184cf13"
+}

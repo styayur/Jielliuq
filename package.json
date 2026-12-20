@@ -1,6 +1,6 @@
 {
   "name": "jielliuq",
-  "version": "0.7.0-dev.2",
+  "version": "0.7.0",
   "description": "Fixed-step spatial motion on static, streamed and rigid surfaces",
   "license": "AGPL-3.0-only",
   "type": "module",

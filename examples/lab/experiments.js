@@ -48,11 +48,13 @@ export async function experiment(id,profile,bytes){
   const bodies=[];
   const add=(id,geometry,origin,props={})=>bodies.push({id,revision:1,geometry,origin,...props});
   const deck=(id,z,l,props={},width=28)=>add(id,new T.BoxGeometry(width,2,l),v(0,-1,z),props);
-  let world;
+  let world,limit=18000;
   if(id===12){
     const r=await fetch('./migration.json');
     if(!r.ok)throw Error('Migration');
     const exchange=await readRigidExchange(new Uint8Array(await r.arrayBuffer()));
+    limit=exchange.identity.validUntil-120;
+    if(limit<=0)throw Error('Migration lifetime');
     world=exchange.world;spawn=exchange.spawn;bodies.push(...exchange.visuals);
   }else if(id===9){
     const geometries=await localGLB(bytes);
@@ -105,8 +107,11 @@ export async function experiment(id,profile,bytes){
     }
     return input;
   };
-  return {world,bodies,spawn,command,
-    step(input){last=pilot.step(input);return last},
+  return {world,bodies,spawn,command,limit,
+    step(input){
+      if(input.tick>=limit)throw Error('EPISODE_LIMIT');
+      last=pilot.step(input);return last
+    },
     snapshot(){return pilot.observe().state},
     receipt(){return last},
     dispose(){for(const b of bodies)b.geometry.dispose()}

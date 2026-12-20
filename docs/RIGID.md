@@ -1,6 +1,6 @@
 # Kinematogenesis · 运动创生
 
-Import from `jielliuq` after installing the candidate tarball. Use Node 24 or a secure browser context with WebCrypto.
+Import from `jielliuq` after installing `jielliuq-0.7.0.tgz`. Use Node 24 or a secure browser context with WebCrypto.
 The TypeScript definitions in dist describe all commands and responses.
 
 ```js
@@ -73,3 +73,17 @@ The pilot is a deterministic local planner with a scripted goal. No model is inv
 使用生成器导出 migration.json，传入 readRigidExchange。显示和碰撞共享位姿。
 生产准入由宿主使用独立验收记录核对，清单不能自授资格。旧世界和存档保持原路径。
 pilot 示例使用脚本目标和确定性规划，不调用模型。
+
+### Migration Deck
+
+In an integrated Skimmer build, open `/?motion=kinematogenesis&region=migration`.
+Use K to save and L to replay from spawn. Clear the query to return to normal routing.
+The 8131 exchange ends at tick 7200, with 120 ticks reserved for prediction.
+Keep the 3.26 m shield envelope for a 3.2 m hull. A narrow miss can still trigger the shield.
+An ambiguous junction can lose support. Safe exit does not guarantee continuous glide.
+Load 0.6.0 and 0.7.0-alpha.1 archives separately for historical records.
+
+集成版 Skimmer 的迁移平台使用种子 8131，有效期 60 秒，预留末秒供预测。
+K 存档，L 从出生点重算，去掉查询参数恢复原路径。3.2 米机体使用 3.26 米护盾包络。
+局部规划可能失败，复杂交界可能丢失支撑，安全退出不代表连续贴面。
+历史回放分别使用对应的 0.6.0 和 0.7.0-alpha.1 归档。

@@ -63,7 +63,8 @@ export function createRealtimeRuntime(world:RigidWorld,spawn:RigidSpawn,options:
     });
     const t=tick/HZ;
     if(t>=3600) throw Error('TIME_LIMIT');
-    if(s.blocked||!covered)validate({...state,tick},request);
+    // A gap can refuse before propose() gets a chance to validate the envelope.
+    if(s.blocked||!covered||tick!==state.tick)validate({...state,tick},request);
     if(s.blocked)return failed('RESET_REQUIRED');
     if(!covered)return failed('WAITING');
     if(tick-state.tick>HZ)return failed('RESET_REQUIRED');
@@ -109,7 +110,7 @@ export function createRealtimeRuntime(world:RigidWorld,spawn:RigidSpawn,options:
         if(residual>1e-4)continue;
         const trial={...request,capture:hit.id};
         const proposal=propose(frame,trial);
-        if(!proposal.ok||!proposal.state.contact||!steer(proposal.state))continue;
+        if(!proposal.ok||!proposal.state.contact||!planeOK(proposal.state.contact.normal)||!steer(proposal.state))continue;
         const cost=Math.abs(next.distance-clearance)+angle+residual;
         candidates.push({trial,proposal,cost});
       }
@@ -211,9 +212,11 @@ export function createRealtimeRuntime(world:RigidWorld,spawn:RigidSpawn,options:
     let s=start;
     const history:Entry[]=[];
     for(const entry of entries){
-      const outcome=decide(s,entry.input,entry.covered);
+      // Applied commands may share their acceleration with the input.
+      const input=clone(entry.input);
+      const outcome=decide(s,input,entry.covered);
       if(canonical(outcome)!==canonical(entry.outcome))throw Error('REPLAY_DIVERGED');
-      s=outcome;history.push({...clone(entry),outcome});
+      s=outcome;history.push({input,covered:entry.covered,outcome});
     }
     current=s;log=history;return observe();
   }

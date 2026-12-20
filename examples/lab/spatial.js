@@ -87,7 +87,7 @@ async function load(i,settings=profile,record,bytes=local){
     const history=record?.log??[];
     if(record){
       if(record.source!==SOURCE||record.version!==VERSION||record.world!==(next.world?.fingerprint??'stream/1')||
-         !Array.isArray(history)||history.length>18000)throw Error('Identity');
+         !Array.isArray(history)||history.length>(next.limit??18000))throw Error('Identity');
       for(const cmd of history)if(!next.step(cmd).ok)throw Error('Replay');
       if(JSON.stringify(next.snapshot())!==JSON.stringify(record.state))throw Error('Replay');
     }
@@ -105,7 +105,9 @@ async function load(i,settings=profile,record,bytes=local){
 function historyReplace(){history.replaceState(null,'',link())}
 function advance(){
   if(!session)return;
-  if(log.length>=18000){play(false);status(t('已到回放上限','Recording full'));return}
+  if(log.length>=(session.limit??18000)){
+    play(false);status(id===12?t('平台即将到期，请重置','Deck expiring · restart'):t('已到回放上限','Recording full'));return
+  }
   const axis=(p,n)=>Number(keys.has(p))-Number(keys.has(n));
   const accel=new Vector3(axis('d','a')+axis('e','q'),axis('s','w'),axis('arrowdown','arrowup'))
     .clampLength(0,1).multiplyScalar(Math.min(80,profile.maxAcceleration));
@@ -157,7 +159,7 @@ function info(){
   $('#inside').innerHTML=`<p>Jielliuq ${VERSION} · 120 Hz · AGPL-3.0-only</p>
     <p>${t('拖动旋转，滚轮缩放。手动模式下 W/S 降升，A/D 或 Q/E 横移，方向键前后加减速。C 捕获，R 脱离，空格暂停，句号单步。','Drag to orbit and scroll to zoom. In manual mode use W/S vertically, A/D or Q/E laterally, up/down for thrust. C captures, R releases, Space pauses and . steps.')}</p>
     <p>${t('橙线为已飞轨迹。◎ 显示蓝色预测、接触法线和碰撞球。山体为远景。自定义 GLB 留在本机，导入回放前需先载入相同文件。','Orange shows flight history. ◎ shows the blue forecast, normal and collision sphere. Mountains are scenery. Load the same local static GLB before replay import.')}</p>
-    <p>${t('实验版本 · 局部规划器可能找不到安全路线。','Development build · local avoidance can fail.')}</p>
+    <p>${t('局部规划器可能找不到安全路线。','Local avoidance can fail.')}</p>
     <button id="language">${en?'中文':'English'}</button>
     <a href="?view=builder">${t('静态构建器','Static builder')}</a> <a href="./guide.md">SDK</a>
     <a href="https://github.com/styayur/Jielliuq">GitHub</a>

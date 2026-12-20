@@ -1,6 +1,8 @@
-## Unreleased · Kinematogenesis
+## 0.7.0 · Kinematogenesis / 运动创生
 
-One SDK for rigid and static motion, predictive local steering, host receipts, V2Wpro exchange and Spatial Motion Laboratory. Production approval pending.
+One SDK for rigid and static motion, predictive local steering, host receipts, V2Wpro exchange and Spatial Motion Laboratory. The opt-in Migration Deck uses a 60-second exchange with a one-second planning reserve. Replay validation, one-second recovery and slope checks include boundary regressions.
+
+静态与刚性运动共用 SDK，新增局部预测避障、动态曲面转接、宿主时钟、V2Wpro 交换协议和 13 项 Lab 实验。迁移平台按需进入。世界资格仍由宿主逐项核验。
 
 # v0.6.0-alpha.1 · Colorful Worlds
 

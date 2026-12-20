@@ -1,11 +1,10 @@
-# Kinematogenesis · development
+# Kinematogenesis · 0.7.0
 
 The root package now includes the [rigid API](docs/RIGID.md).
 Build with `npm ci`, `npm run build`, `npm test`, `npm run agent`, and `npm run build:lab`.
 Use `node verification/rigid-consumer.mjs` for the installed package,
 `node verification/scenarios.mjs` for full trajectories and
-`node verification/spatial.mjs` for Chromium. The public stable version remains 0.6.0.
-No new host admission, human review, device approval or stable tag is claimed.
+`node verification/spatial.mjs` for Chromium. See [scope and limits](docs/RIGID.md). Historical entries below describe their respective releases.
 The alpha packaging and acceptance instructions below apply to commit 5b3446b598d82a531770d4fb7c663eac19794fd3.
 
 # Kinematogenesis preview

@@ -206,8 +206,11 @@ export async function createRigidWorld(surfaces: readonly RigidSurface[], epoch 
       return !part || part.obstacle ? null : part.contact(vector(center),t,range);
     },
     sweep(from: Vec3,to: Vec3,radius: number,t: number,u: number) {
+      // Subtracting two tick times can round a one-second span above 1.
+      // Accept only the exact tick endpoints in that case. Sweep the full interval.
       if (!(Number.isFinite(radius) && radius > 0 && radius <= 100) || seconds(t) >= seconds(u) ||
-          u-t > 1 || u-t < 1e-9) throw Error('INVALID_SWEEP');
+          u-t < 1e-9 || (u-t > 1 && (t !== Math.round(t*HZ)/HZ || u !== (Math.round(t*HZ)+HZ)/HZ)))
+        throw Error('INVALID_SWEEP');
       const a = vector(from), b = vector(to);
       let earliest: Encounter | null = null;
       for (const part of parts) {

@@ -19,3 +19,18 @@ for(let i=0;i<12;i++){
  if([7,11].includes(i))assert.ok(avoided&&s.snapshot().position.z < -65);
  s.dispose();
 }
+
+const fetchResource=globalThis.fetch;
+try {
+  globalThis.fetch=async url=>{
+    assert.equal(url,'./migration.json');
+    return new Response(readFileSync('examples/lab/public/migration.json'));
+  };
+  const deck=await experiment(12,profile);
+  assert.equal(deck.limit,7080);
+  for(let tick=0;tick<deck.limit;tick++) assert.ok(deck.step(deck.command(false,{})).ok);
+  assert.throws(()=>deck.step(deck.command(false,{})),/EPISODE_LIMIT/);
+  assert.equal(deck.snapshot().tick,7080);
+  deck.dispose();
+  console.log('Migration Deck stopped with 120 ticks in reserve');
+} finally { globalThis.fetch=fetchResource; }
