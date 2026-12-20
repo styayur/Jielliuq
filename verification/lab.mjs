@@ -27,6 +27,9 @@ try {
   const select = name => elem('course').selectOption(name);
   const step = n => page.evaluate(count => { for (let i = 0; i < count; i++) document.querySelector('#step').click(); }, n);
   async function download(id) {
+    // Pace real browser downloads independently of the paused simulation clock.
+    // A rapid burst can suppress the download event even after a successful click.
+    await new Promise(resolve => setTimeout(resolve, 125));
     const pending = page.waitForEvent('download');
     await click(id);
     return JSON.parse(await readFile(await (await pending).path(), 'utf8'));

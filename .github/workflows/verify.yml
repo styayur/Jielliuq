@@ -68,6 +68,11 @@ jobs:
         run: node verification/compare-replays.mjs release/frozen-rc2/release release
       - name: Install the candidate starters outside the checkout
         run: npm run build:lab && python verification/starters.py
+      - name: Exercise the packaged Lab and rebuild a downloaded project
+        run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          if [ -z "$CHROME_BIN" ]; then npx --no-install playwright install chromium --only-shell; fi
+          node verification/packaged-lab.mjs
       - name: Retain evidence outside Git
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -75,4 +80,5 @@ jobs:
           name: motion-records-${{ github.sha }}
           path: |
             release/worlds-*/
+            release/lab-checks/
             release/*.tgz
