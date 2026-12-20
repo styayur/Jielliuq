@@ -30,6 +30,6 @@ for (const count of [1,8,32]) for (const segments of [1,8]) for (const speed of 
     if(tick>=120)samples.push(Math.round(time*10000)/10);
   }
   const delta=process.memoryUsage().heapUsed-heapBefore;
-  data.cases.push({count,speed,trianglesPerMesh:geometry.index.count/3,buildMs,delta,us:stats(samples),samples});
+  data.cases.push({count,speed,trianglesPerMesh:geometry.index.count/3,buildMs,delta,us:{...stats(samples),max:Math.max(...samples)},samples});
 }
 writeFileSync('matrix.json',JSON.stringify(data)+'\n');

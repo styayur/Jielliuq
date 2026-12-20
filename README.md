@@ -1,5 +1,13 @@
 # Jielliuq 界流
 
+## Kinematogenesis 0.7.0
+
+Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes
+[rigid motion, host clocks, local planning and V2Wpro](docs/RIGID.md).
+Open the experiment library with B and the inspector with X. I opens help.
+Existing static entry points and the previous builder remain available.
+Install `npm install ./jielliuq-0.7.0.tgz` from [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0). Skimmer keeps its default solvers. Use `?motion=kinematogenesis&region=migration` in a build with Migration Deck. Replay older recordings on their original SDK.
+
 A 120 Hz surface flight kernel for static triangle meshes. Simulate capture,
 gliding, transfers and release in Node.js or fly the same model in a browser.
 

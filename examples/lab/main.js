@@ -4,6 +4,10 @@ import markup from './starter/flight.html?raw';
 import {VERSION} from 'jielliuq';
 
 const view = new URLSearchParams(location.search).get('view');
+if(!view) {
+  document.querySelector('header').remove();
+  await import('./spatial.js');
+} else {
 const route = ['guide', 'builder', 'agent'].includes(view) ? view : 'flight';
 document.body.dataset.view = route;
 document.querySelector(`nav a[href="?view=${route}"]`).setAttribute('aria-current', 'page');
@@ -26,4 +30,6 @@ if (route === 'guide') {
     const {showBuilder} = await import('./builder.js');
     await showBuilder(flight);
   } else await flight.applyProject({course: 'wall'});
+}
+
 }

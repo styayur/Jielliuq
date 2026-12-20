@@ -8,7 +8,7 @@ import { digest } from './verdant-world.mjs';
 
 const checkout = process.argv[2];
 assert(checkout, 'Usage: npm run verify:worlds -- PATH_TO_V2WPRO');
-const pin = JSON.parse(await readFile('verification/stable-source.json'));
+const pin = JSON.parse(await readFile('verification/kinematogenesis-source.json'));
 assert.match(pin.commit, /^[0-9a-f]{40}$/);
 assert.equal(execFileSync('git', ['-C',checkout,'rev-parse','HEAD'], {encoding:'utf8'}).trim(), pin.commit);
 assert.equal(JSON.parse(await readFile(join(checkout,'package.json'))).version, pin.version);
@@ -16,7 +16,7 @@ await mkdir('release', {recursive:true});
 const output = await mkdtemp(resolve('release/worlds-'));
 for (const [name,script] of [['vertical-core','district'], ['verdant-abyss','verdant']]) {
   const manifest = join(checkout,'examples',name,'manifest.json');
-  const expected = join('acceptance/stable',name);
+  const expected = join('acceptance/kinematogenesis',name);
   assert.equal(digest(await readFile(manifest)), pin[name].manifestSha256);
   const folder = join(output,name);
   execFileSync(process.execPath, ['verification/'+script+'-replay.mjs',manifest,folder], {stdio:'inherit'});

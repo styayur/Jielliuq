@@ -9,7 +9,7 @@ from zipfile import ZipFile
 root = Path(__file__).resolve().parents[1]
 version = json.loads((root / 'package.json').read_text())['version']
 npm = shutil.which('npm.cmd') or shutil.which('npm')
-for name in ['minimal', 'three', 'agent']:
+for name in ['minimal', 'three', 'agent', 'dynamic','pilot','adapter','v2w']:
     with TemporaryDirectory(prefix='jielliuq-dx-') as work:
         with ZipFile(root / f'release/jielliuq-{name}-{version}.zip') as bundle:
             bundle.extractall(work)
@@ -17,7 +17,10 @@ for name in ['minimal', 'three', 'agent']:
             subprocess.run(list(args), cwd=work, check=True)
         run(npm, 'ci' if (Path(work)/'package-lock.json').exists() else 'install',
             '--prefer-offline', '--no-audit', '--no-fund')
-        if name == 'minimal':
+        if name in {'dynamic','pilot','adapter','v2w'}:
+            run(npm, 'run', 'build')
+            run(npm, 'start')
+        elif name == 'minimal':
             run(npm, 'run', 'typecheck')
             run(npm, 'start')
         elif name == 'three':

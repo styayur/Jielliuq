@@ -1,0 +1,21 @@
+{
+  "schema": "jielliuq-qualification/1",
+  "identity": {
+    "worldId": "kinetic-metropolis",
+    "worldVersion": "1.0.0",
+    "seed": 11,
+    "collisionSha256": "1c60c0d1ce740ff3fad4836c3dfff8e76abd94ffbd6e4a2359a99d635342d3b5",
+    "motionSha256": "e6de370b3432bafeab3f15c8b22fdc09002211f10c4122e3b23eadfd166398c7",
+    "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
+    "spawnSha256": "b2e1558da45d8db70af25fb0ef8d35f97d21c816c1a1e46a83411f3d1180444c"
+  },
+  "version": "0.7.0-dev.2",
+  "source": "0036ec4be8277ef30a056a2832aea13af0c44670beab44bf4229931d7ca9532e",
+  "profile": "stock",
+  "fixedHz": 120,
+  "bodyRadius": 3.2,
+  "capabilities": [
+    "static-surface"
+  ],
+  "replaySha256": "04ca1d0616ea722de1668f71fcfb4e91ddbb587fc2df65d207e234e9dd9b77b6"
+}

@@ -14,7 +14,7 @@ try {
   const url = 'http://127.0.0.1:' + server.httpServer.address().port;
   for (const suite of ['lab', 'builder']) {
     const { stdout, stderr } = await run(process.execPath, [
-      'verification/' + suite + '.mjs', url, join(out, suite),
+      'verification/' + suite + '.mjs', suite==='lab'?url+'/?view=flight':url, join(out, suite),
     ]);
     process.stdout.write(stdout);
     process.stderr.write(stderr);

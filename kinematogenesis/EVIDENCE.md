@@ -1,3 +1,5 @@
+Historical 0.7.0-alpha.1 instructions for Git revision 5b3446b only. Current SDK and Lab use the repository root. 旧版记录仅适用于 5b3446b，当前版本请参阅根目录。
+
 # Preview scope and reproduction
 
 The root build and historical gates continue to qualify 0.6.0. The staged package adds two TypeScript modules before generating a fresh SOURCE. It installs outside the checkout. See [the rigid API](README.md) and [the scripted starter](starter/demo.mjs). Use Node 24.24.0 and npm 11.21.3.

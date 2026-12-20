@@ -1,3 +1,5 @@
+Historical 0.7.0-alpha.1 instructions for Git revision 5b3446b only. Current SDK and Lab use the repository root. 旧版记录仅适用于 5b3446b，当前版本请参阅根目录。
+
 # Jielliuq 0.7.0-alpha.1 · Kinematogenesis
 
 A geometry-aware spatial motion engine for continuous, high-speed movement across complex static and dynamic environments.

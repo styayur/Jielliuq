@@ -1,0 +1,13 @@
+import {BoxGeometry} from 'three';
+import {ChunkedWorldAdapter} from 'jielliuq/three';
+import assert from 'node:assert/strict';
+const world=new ChunkedWorldAdapter();
+const geometry=new BoxGeometry(40,1,40);
+geometry.computeBoundingBox();
+world.addChunk({id:'floor',geometry,bounds:geometry.boundingBox,chunkX:0,chunkZ:0,origin:{x:0,y:0,z:0}});
+const from={x:0,y:6,z:0},to={x:0,y:-6,z:0};
+assert.ok(world.sweepSphere(from,to,3.2));
+world.removeChunk('floor');
+assert.equal(world.sweepSphere(from,to,3.2),null);
+console.log(world.getStats());
+world.dispose();

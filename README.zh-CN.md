@@ -1,5 +1,11 @@
 # Jielliuq 界流
 
+## 运动创生 0.7.0
+
+在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
+B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](docs/RIGID.md)。
+保留静态入口和旧构建器。从 [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0) 下载后运行 `npm install ./jielliuq-0.7.0.tgz`。在集成版 Skimmer 中使用 `?motion=kinematogenesis&region=migration` 进入迁移平台。默认世界保持原求解器，历史记录按对应版本重放。
+
 用于静态三角网格的 120 Hz 贴面飞行内核。在 Node.js 中推进模拟，或在浏览器中导入 GLB、调整参数并试飞。
 
 [直接飞行](https://styayur.github.io/Jielliuq/) · [在线构建器](https://styayur.github.io/Jielliuq/?view=builder) · [开发指南](docs/START.md) · [Agent 实验](https://styayur.github.io/Jielliuq/?view=agent) · [English](README.md)

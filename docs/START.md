@@ -1,4 +1,18 @@
-# 从零开始 · Jielliuq 0.6.0
+## Kinematogenesis 0.7.0
+
+Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes
+[rigid motion, host clocks, local planning and V2Wpro](https://github.com/styayur/Jielliuq/blob/v0.7.0/docs/RIGID.md).
+Open the experiment library with B and the inspector with X. I opens help.
+Existing static entry points and the previous builder remain available.
+Install `npm install ./jielliuq-0.7.0.tgz` from [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0). Skimmer keeps its default solvers. Use `?motion=kinematogenesis&region=migration` in a build with Migration Deck. Replay older recordings on their original SDK.
+
+## 运动创生 0.7.0
+
+在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
+B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](https://github.com/styayur/Jielliuq/blob/v0.7.0/docs/RIGID.md)。
+保留静态入口和旧构建器。从 [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0) 下载后运行 `npm install ./jielliuq-0.7.0.tgz`。在集成版 Skimmer 中使用 `?motion=kinematogenesis&region=migration` 进入迁移平台。默认世界保持原求解器，历史记录按对应版本重放。
+
+# 从零开始 · Jielliuq 0.7.0
 
 在 [飞行实验场](https://styayur.github.io/Jielliuq/) 试飞。打开构建器后可选择碰撞场景、调节兼容配置、导入本地 GLB、试飞并导出工程。资产和试飞在浏览器本地处理。下载源工程后使用 Node.js 24 或 26 和 npm，在解压目录执行工程 README 的命令。
 
@@ -8,7 +22,7 @@
 | [Three.js Starter](https://styayur.github.io/Jielliuq/starters/three.zip) | 见包内 README，安装依赖后 `npm run dev` 或 `npm run build` | 可编辑浏览器示例，连接同一个真实内核 |
 | [Agent Starter](https://styayur.github.io/Jielliuq/starters/agent.zip) | `npm ci`、`npm start`、`npm run replay` | 脚本演示、离线核验脚本回放；配置推理端点后可运行新实验 |
 
-每个模板均随附发行内核和许可。自己的项目可用 `npm install ./jielliuq-0.6.0.tgz`。应用直接使用 Three 时声明 three@0.187.0；仅读取数值观测和命令的代码可使用主入口。构建器导出的配置包含初态及用于试飞的几何选择，请连同 GLB 和源码一起保存。
+每个模板均随附发行内核和许可。自己的项目可用 `npm install ./jielliuq-0.7.0.tgz`。应用直接使用 Three 时声明 three@0.187.0；仅读取数值观测和命令的代码可使用主入口。构建器导出的配置包含初态及用于试飞的几何选择，请连同 GLB 和源码一起保存。
 
 ## 流送静态世界
 
@@ -24,4 +38,4 @@
 
 导出 replay 记录每批输入与预期结果，runReplay 按源指纹、世界、配置和全部轨迹核验。版本变更后用原标签核验旧记录。模型密钥只配置在 Node 或推理服务。纯静态站可试飞、导出和查看保存的模型结果；部署包的 Web 入口另提供同源实时实验。
 
-[API 与配置参考](https://github.com/styayur/Jielliuq/blob/v0.6.0/docs/API.md) · [命令 Schema](https://github.com/styayur/Jielliuq/blob/v0.6.0/schema/command.json) · [DGX Spark 部署](https://github.com/styayur/Jielliuq/tree/v0.6.0/deployment/dgx-spark) · [源码与许可证](https://github.com/styayur/Jielliuq/tree/v0.6.0)
+[API 与配置参考](https://github.com/styayur/Jielliuq/blob/v0.7.0/docs/API.md) · [命令 Schema](https://github.com/styayur/Jielliuq/blob/v0.7.0/schema/command.json) · [DGX Spark 部署](https://github.com/styayur/Jielliuq/tree/v0.7.0/deployment/dgx-spark) · [源码与许可证](https://github.com/styayur/Jielliuq/tree/v0.7.0)

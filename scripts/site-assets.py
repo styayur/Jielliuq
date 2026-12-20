@@ -26,7 +26,7 @@ subprocess.run(["node", "scripts/replay-model-inputs.mjs"], cwd=root, check=True
 copy(out / "model.json", site / "evidence/model.json")
 copy(root / "acceptance/v030/model.json", site / "evidence/model-v030.json")
 
-for name in ("minimal", "three", "agent"):
+for name in ("minimal", "three", "agent", "dynamic", "pilot", "adapter", "v2w"):
     archive = out / f"jielliuq-{name}-{version}.zip"
     if name == "three":
         subprocess.run(["node", "examples/lab/pack-three.mjs", str(tgz), str(archive)], cwd=root, check=True)
@@ -36,7 +36,14 @@ for name in ("minimal", "three", "agent"):
             copy(tgz, stage / "vendor" / tgz.name)
             for notice in ["LICENSE", "CREDITS.md"]:
                 copy(root / notice, stage / notice)
-            if name == "minimal":
+            if name in {"dynamic", "pilot", "adapter", "v2w"}:
+                copy(root / "examples/rigid" / (name+".mjs"), stage / "demo.mjs")
+                copy(root / "docs/RIGID.md", stage / "RIGID.md")
+                if name == "v2w":
+                    copy(root / "examples/lab/public/migration.json", stage / "migration.json")
+                pkg = {"private": True, "type": "module", "scripts": {"start":"node demo.mjs", "build":"node --check demo.mjs"}}
+                instructions = "Run npm ci, npm run build and npm start using Node 24. See RIGID.md. 本地安装后运行，详见 RIGID.md。"
+            elif name == "minimal":
                 for f in (root / "examples/consumer").iterdir():
                     if f.is_file():
                         copy(f, stage / f.name)
