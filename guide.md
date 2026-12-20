@@ -1,4 +1,4 @@
-# 从零开始 · Jielliuq 0.3.0
+# 从零开始 · Jielliuq 0.6.0
 
 在 [飞行实验场](https://styayur.github.io/Jielliuq/) 试飞。打开构建器后可选择碰撞场景、调节兼容配置、导入本地 GLB、试飞并导出工程。资产和试飞在浏览器本地处理。下载源工程后使用 Node.js 24 或 26 和 npm，在解压目录执行工程 README 的命令。
 
@@ -6,9 +6,13 @@
 |---|---|---|
 | [Minimal](https://styayur.github.io/Jielliuq/starters/minimal.zip) | `npm ci`、`npm run typecheck`、`npm start` | 斜面世界无界面运行，严格 TS 消费和精确回放 |
 | [Three.js Starter](https://styayur.github.io/Jielliuq/starters/three.zip) | 见包内 README，安装依赖后 `npm run dev` 或 `npm run build` | 可编辑浏览器示例，连接同一个真实内核 |
-| [Agent Starter](https://styayur.github.io/Jielliuq/starters/agent.zip) | `npm ci`、`npm start`、`npm run replay` | 脚本演示、离线核验真实模型记录；配置推理端点后可运行新实验 |
+| [Agent Starter](https://styayur.github.io/Jielliuq/starters/agent.zip) | `npm ci`、`npm start`、`npm run replay` | 脚本演示、离线核验脚本回放；配置推理端点后可运行新实验 |
 
-每个模板均随附发行内核和许可。自己的项目可用 `npm install ./jielliuq-0.3.0.tgz`。应用直接使用 Three 时声明 three@0.187.0；仅读取数值观测和命令的代码可使用主入口。构建器导出的配置包含初态及用于试飞的几何选择，请连同 GLB 和源码一起保存。
+每个模板均随附发行内核和许可。自己的项目可用 `npm install ./jielliuq-0.6.0.tgz`。应用直接使用 Three 时声明 three@0.187.0；仅读取数值观测和命令的代码可使用主入口。构建器导出的配置包含初态及用于试飞的几何选择，请连同 GLB 和源码一起保存。
+
+## 流送静态世界
+
+宿主在 120 Hz 固定步中调用 `advanceStreamMotion`。结果为 `uncovered` 时，等待已验证的碰撞数据就绪，用原状态和输入重试。跨块延续逻辑面 ID，更换几何时更新几何 ID。覆盖查询、最终碰撞和护盾由宿主负责。流送档使用 3.2 米球体和右手 Y 向上米制坐标。移动曲面未取得资格。
 
 ## 单一推进时钟
 
@@ -20,4 +24,4 @@
 
 导出 replay 记录每批输入与预期结果，runReplay 按源指纹、世界、配置和全部轨迹核验。版本变更后用原标签核验旧记录。模型密钥只配置在 Node 或推理服务。纯静态站可试飞、导出和查看保存的模型结果；部署包的 Web 入口另提供同源实时实验。
 
-[API 与配置参考](https://github.com/styayur/Jielliuq/blob/v0.3.0/docs/API.md) · [命令 Schema](https://github.com/styayur/Jielliuq/blob/v0.3.0/schema/command.json) · [DGX Spark 部署](https://github.com/styayur/Jielliuq/tree/v0.3.0/deployment/dgx-spark) · [源码与许可证](https://github.com/styayur/Jielliuq/tree/v0.3.0)
+[API 与配置参考](https://github.com/styayur/Jielliuq/blob/v0.6.0/docs/API.md) · [命令 Schema](https://github.com/styayur/Jielliuq/blob/v0.6.0/schema/command.json) · [DGX Spark 部署](https://github.com/styayur/Jielliuq/tree/v0.6.0/deployment/dgx-spark) · [源码与许可证](https://github.com/styayur/Jielliuq/tree/v0.6.0)
