@@ -27,6 +27,33 @@ try{
  assert.equal(replay.state.tick,1);
  await $('#record').setInputFiles({name:'flight.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(replay))});
  await page.getByText('Replay verified').waitFor();
+ await $('#record').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({
+   ...replay,profile:{...replay.profile,speed:'"><img src=x onerror="window.injected=true">'}
+ }))});
+ await page.getByText(/Load or verification failed/).waitFor();
+ await press('x');
+ assert.equal(await $('input[name=speed]').inputValue(),'54');
+ assert.equal(await $('dialog img').count(),0);
+ await $('#defaults').click();
+ await page.waitForFunction(()=>new URL(location.href).searchParams.get('speed')==='48');
+ await $('#rate').click();assert.equal(await $('#rate').innerText(),'2×');
+ await $('#mode').click();await press('x');await $('#share').click();
+ const shared=new URL(page.url());
+ assert.equal(shared.searchParams.get('manual'),'1');
+ assert.equal(shared.searchParams.get('rate'),'2');
+ await page.reload();await $('#clock').getByText('0.00 s').waitFor();
+ assert.equal(await $('#mode').innerText(),'Manual');
+ await $('#mode').click();await $('#run').click();
+ await page.waitForFunction(()=>document.querySelector('#clock').textContent!=='0.00 s');
+ await $('#run').click();
+ const paused=await $('#clock').innerText();
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+ assert.equal(await $('#clock').innerText(),paused);
+ await $('#reset').click();await $('#clock').getByText('0.00 s').waitFor();
+ await page.route('**/migration.json',r=>r.abort());
+ await press('b');await $('[data-i="12"]').click();
+ await page.getByText(/Load or verification failed/).waitFor();
+ await page.unroute('**/migration.json');
  await page.setViewportSize({width:1280,height:720});
  for(const i of [0,1,2,3,4,5,6,7,8,10,11,12]){
    await press('b');await $('[data-i="'+i+'"]').click();

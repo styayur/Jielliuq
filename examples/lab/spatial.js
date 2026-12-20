@@ -19,7 +19,7 @@ document.documentElement.lang=en?'en':'zh-CN';
 document.body.id='spatial';
 document.title=t('界流 · 空间运动实验室','Jielliuq · Spatial Motion Laboratory');
 $('#app').innerHTML=`
-<canvas tabindex="0" aria-label="${document.title}"></canvas>
+<canvas tabindex="0"></canvas>
 <div class="brand"><svg width="33" height="29" viewBox="0 0 33 29" aria-hidden="true"><path fill="#104b4a" d="M1 24 13 4h6L7 24zm10 0L23 4h8L19 24z"/></svg><b>Jielliuq</b></div>
 <div class="tools"><button id="library" aria-keyshortcuts="B">B</button><button id="edit" aria-keyshortcuts="X">X</button><button id="info" aria-keyshortcuts="I"><i>i</i></button></div>
 <div id="readout" hidden></div><div id="message" role="status"></div>
@@ -29,6 +29,7 @@ $('#app').innerHTML=`
 <dialog aria-labelledby="heading"><div class="head"><h2 id="heading"></h2><button id="close">✕</button></div><div id="inside"></div></dialog>
 <input hidden id="glb" type="file" accept=".glb"><input hidden id="record" type="file" accept=".json">`;
 const dialog=$('dialog'),canvas=$('canvas');
+canvas.setAttribute('aria-label',document.title);
 const keys=new Set();
 function button(selector,zh,eng,action){
   const b=$(selector);
@@ -92,8 +93,10 @@ async function load(i,settings=profile,record,bytes=local){
     }
     session?.dispose();session=next;id=i;profile={...settings};log=history;local=bytes;
     view.reset();render();status(record?t('回放已核对','Replay verified'):'');
+    if(record){mode(record.manual===true);speed(rates.includes(record.rate)?record.rate:1)}
     historyReplace();
   }catch(e){
+    if(next&&next!==session)next.dispose();
     if(request!==serial)return;
     console.warn(e.message);
     status(t('加载或验证失败。请检查文件、参数或重置。','Load or verification failed. Check file, settings or reset.'));
@@ -119,21 +122,25 @@ function choose(i){
   if(i===9){$('#glb').click();return}
   void load(i);
 }
-function panel(title,body){
+function panel(title){
   play(false);keys.clear();
-  $('#heading').textContent=title;$('#inside').innerHTML=body;
+  $('#heading').textContent=title;$('#inside').replaceChildren();
   if(!dialog.open)dialog.showModal();
 }
 function library(){
-  panel(t('实验库','Experiments'),'<div class="choices">'+labels.map((_,i)=>`<button data-i="${i}" aria-pressed="${i===id}"><small>${String(i+1).padStart(2,'0')}</small>${name(i)}</button>`).join('')+'</div>');
+  panel(t('实验库','Experiments'));
+  $('#inside').innerHTML='<div class="choices">'+labels.map((_,i)=>`<button data-i="${i}" aria-pressed="${i===id}"><small>${String(i+1).padStart(2,'0')}</small>${name(i)}</button>`).join('')+'</div>';
   for(const b of document.querySelectorAll('[data-i]'))b.onclick=()=>choose(+b.dataset.i);
 }
 function editor(){
-  panel(t('调整实验','Experiment settings'),`<form>${Object.keys(defaults).map((k,i)=>`<label>${fields[i][en?1:0]}<input name="${k}" type="number" required step="any" min="${fields[i][2]}" max="${fields[i][3]}" value="${profile[k]}"></label>`).join('')}
+  panel(t('调整实验','Experiment settings'));
+  $('#inside').innerHTML=`<form>${Object.keys(defaults).map((k,i)=>`<label>${fields[i][en?1:0]}<input name="${k}" type="number" required step="any" min="${fields[i][2]}" max="${fields[i][3]}"></label>`).join('')}
     <p>${t('基准场景使用预设初速度。流式场景使用原厂参数。','Benchmarks use preset entry speeds. Streaming uses the stock profile.')}</p>
     <button id="apply">${t('应用并重置','Apply & reset')}</button> <button type="button" id="defaults">${t('默认参数','Defaults')}</button></form>
     <div class="actions"><button id="snap">${t('状态快照','Snapshot')}</button><button id="export">${t('导出回放','Export replay')}</button>
-    <button id="import">${t('导入回放','Import replay')}</button><button id="share">${t('复制配置链接','Copy settings link')}</button></div>`);
+    <button id="import">${t('导入回放','Import replay')}</button><button id="share">${t('复制配置链接','Copy settings link')}</button></div>`;
+  for(const k of Object.keys(defaults))$('form').elements.namedItem(k).value=String(profile[k]);
+  for(const sel of ['#snap','#export','#share'])$(sel).disabled=!session;
   $('form').onsubmit=e=>{e.preventDefault();const values=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,+v]));dialog.close();load(id,values)};
   $('#defaults').onclick=()=>{dialog.close();load(id,defaults)};
   $('#snap').onclick=()=>save({...config(),version:VERSION,source:SOURCE,state:session.snapshot(),decision:session.receipt()},'snapshot');
@@ -146,14 +153,15 @@ function editor(){
   };
 }
 function info(){
-  panel(t('空间运动实验室','Spatial Motion Laboratory'),`<p>Jielliuq ${VERSION} · 120 Hz · AGPL-3.0-only</p>
+  panel(t('空间运动实验室','Spatial Motion Laboratory'));
+  $('#inside').innerHTML=`<p>Jielliuq ${VERSION} · 120 Hz · AGPL-3.0-only</p>
     <p>${t('拖动旋转，滚轮缩放。手动模式下 W/S 降升，A/D 或 Q/E 横移，方向键前后加减速。C 捕获，R 脱离，空格暂停，句号单步。','Drag to orbit and scroll to zoom. In manual mode use W/S vertically, A/D or Q/E laterally, up/down for thrust. C captures, R releases, Space pauses and . steps.')}</p>
     <p>${t('橙线为已飞轨迹。◎ 显示蓝色预测、接触法线和碰撞球。山体为远景。自定义 GLB 留在本机，导入回放前需先载入相同文件。','Orange shows flight history. ◎ shows the blue forecast, normal and collision sphere. Mountains are scenery. Load the same local static GLB before replay import.')}</p>
     <p>${t('实验版本 · 局部规划器可能找不到安全路线。','Development build · local avoidance can fail.')}</p>
     <button id="language">${en?'中文':'English'}</button>
     <a href="?view=builder">${t('静态构建器','Static builder')}</a> <a href="./guide.md">SDK</a>
     <a href="https://github.com/styayur/Jielliuq">GitHub</a>
-    <p>${['minimal','three','agent','dynamic','pilot','adapter','v2w'].map(n=>`<a href="./starters/${n}.zip">${n}</a>`).join(' ')}</p>`);
+    <p>${['minimal','three','agent','dynamic','pilot','adapter','v2w'].map(n=>`<a href="./starters/${n}.zip">${n}</a>`).join(' ')}</p>`;
   $('#language').onclick=()=>{en=!en;location.href=link()};
 }
 button('#library','实验库','Library',library);
@@ -188,11 +196,13 @@ window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 window.addEventListener('blur',()=>{keys.clear();play(false)});
 let prev=0,debt=0;
 function frame(now){
+  const redraw=playing;
   if(playing){
     debt+=Math.min(.1,(now-prev)/1000)*rate;
     while(debt>=1/120&&playing){advance();debt-=1/120}
   }else debt=0;
-  render();prev=now;requestAnimationFrame(frame);
+  if(redraw)render();
+  prev=now;requestAnimationFrame(frame);
 }
 mode(params.get('manual')==='1');if(rates.includes(+params.get('rate')))speed(+params.get('rate'));
 play(false);await load(id);requestAnimationFrame(frame);

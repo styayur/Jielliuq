@@ -25,10 +25,15 @@ export function space(canvas){
   sun.position.set(-70,120,60);scene.add(sun);
   const orbit=new OrbitControls(camera,canvas);
   orbit.enablePan=false;orbit.maxDistance=145;orbit.minDistance=9;
+  // A paused simulation needs a new image only after camera or viewport changes.
+  let following=false;
+  const redraw=()=>{if(!following)renderer.render(scene,camera)};
+  orbit.addEventListener('change',redraw);
+  canvas.addEventListener('webglcontextrestored',redraw);
   const resize=()=>{
     const {clientWidth:w,clientHeight:h}=canvas;
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();redraw();
   };
   new ResizeObserver(resize).observe(canvas);resize();
 
@@ -122,7 +127,7 @@ export function space(canvas){
         camera.position.copy(p).add(new T.Vector3(camera.aspect<.85?5:15,12,vel.z>0?-25:25));
         fresh=false;
       }else camera.position.add(target.clone().sub(orbit.target));
-      orbit.target.copy(target);orbit.update();sky.position.set(p.x,0,p.z);
+      following=true;orbit.target.copy(target);orbit.update();following=false;sky.position.set(p.x,0,p.z);
       renderer.render(scene,camera);
     }
   };
