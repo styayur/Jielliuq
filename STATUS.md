@@ -1,3 +1,9 @@
+# Kinematogenesis preview
+
+[Independent 0.7.0-alpha.1 build](kinematogenesis/README.md) · [中文](kinematogenesis/README.zh-CN.md) · [Tests and limitations](kinematogenesis/EVIDENCE.md)
+
+The root package remains the reproducible 0.6.0 release. Build the experimental package with `node kinematogenesis/package.mjs` after `npm ci`. The preview adds finite rigid motion and is excluded from production admission.
+
 # Morphogenesis 0.6.0
 
 [Release scope and exceptions](acceptance/stable/RELEASE.md) · [Reproduction](acceptance/stable/README.md) · [Downloads](https://github.com/styayur/Jielliuq/releases/tag/v0.6.0)

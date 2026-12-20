@@ -1,0 +1,11 @@
+{
+  "name": "jielliuq-rigid-starter",
+  "private": true,
+  "version": "0.7.0-alpha.1",
+  "type": "module",
+  "scripts": { "start": "node demo.mjs" },
+  "dependencies": {
+    "jielliuq": "file:jielliuq-0.7.0-alpha.1.tgz",
+    "three": "0.187.0"
+  }
+}
