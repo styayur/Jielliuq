@@ -1,6 +1,6 @@
 # Jielliuq 界流
 
-The [0.10 development guide](docs/START.md) covers the new surface queries,
+The [0.10 SDK guide](docs/START.md) covers the new surface queries,
 bounded prediction and a standalone moving-obstacle example. Experimental.
 Use the original engines for archived recordings.
 

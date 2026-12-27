@@ -1,12 +1,12 @@
-## Geometric Intelligence · 0.10.0-dev.2
+## Geometric Intelligence · 0.10.0
 
 Run `npm ci`, `npm run build`, then `node examples/geometric/node.mjs` or
 `npx vite examples/geometric`. The example uses a finite moving obstacle,
 a known exterior spawn and a 120 Hz clock. See [coordinates, bounds and
-replay](GEOMETRY.md). This branch is experimental. Keep 0.7.0 recordings
+replay](GEOMETRY.md). Release status and distribution hashes are published on [GitHub](https://github.com/styayur/Jielliuq/releases). Keep 0.7.0 recordings
 with their original runtime.
 
-在开发分支依次执行 `npm ci`、`npm run build`，用 `node examples/geometric/node.mjs`
+在源码目录依次执行 `npm ci`、`npm run build`，用 `node examples/geometric/node.mjs`
 或 `npx vite examples/geometric` 查看移动障碍物绕行与逐步回放。[几何约定与边界](GEOMETRY.md)
 说明距离估计、覆盖条件与时间步。旧录像保留原始运行时。
 
