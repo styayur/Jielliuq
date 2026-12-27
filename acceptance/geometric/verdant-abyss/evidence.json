@@ -9,8 +9,8 @@
     "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
     "spawnSha256": "4b58606ef783fde0e2fb21812feb2fc04d9ddee01ef370812715361ebc48569c"
   },
-  "version": "0.10.0-dev.1",
-  "source": "e19b358e8aa02257cc1cc1f5a9afc4ddaca612539d450ca80427b06537a6e7bc",
+  "version": "0.10.0-dev.2",
+  "source": "ce21e0a98abc4c20c6c9dbffb4fab484e179f5e41cbb7e5bb4041c9441bfc73c",
   "fixedHz": 120,
   "bodyRadius": 3.2,
   "profile": "stock",
@@ -191,6 +191,6 @@
     "surfaceCount": 15,
     "triangles": 38084
   },
-  "replaySha256": "ab66029cc8e25bb7311533fb28791c405fccf307d43a4fb246b230b8d042cda3",
-  "recoverySha256": "2e14088d39efd6d9bec94f94e7e3f662a2984ec92c9644d40c1509d81997d30d"
+  "replaySha256": "a9228543992e35e814acd851b1450e72f05247d918a28e49d6d1dc225f22adbd",
+  "recoverySha256": "8eb06a586aacf900da82df0f1ba529d8474fe6ea2c76f9c34c0962cb2d40008b"
 }

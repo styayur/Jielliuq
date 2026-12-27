@@ -32,3 +32,13 @@ Time is a multiple of squared mean edge length. In the 1,026 vertex, 16× case, 
 Accurate normals, a regular domain and a single source are strong assumptions. This result does not qualify estimated normals, cut loci, moving surfaces or variable topology. For fixed-step traversal the SDK rotates locally over hinges. For the algorithmic background see the [Vector Heat Method](https://www.cs.cmu.edu/~kmcrane/Projects/VectorHeatMethod/).
 
 球面实验采用精确法线，以解析大圆移动为真值。对跖点与过弱信号保持未知。二次求解随机旋转各个切平面基底，检查空间方向不随局部坐标选择改变。该实验与标量热方法均为离线参考，未替代实时逐边移动。
+
+## Curvature and attitude on an extruded bend
+
+Copy `experiments/bends.mjs` into an independent Node 24 consumer with the pinned Jielliuq dev.2 archive and Three 0.187.0. Run `node bends.mjs`. A 120 Hz pilot traverses a flat approach, a 1.35 radian circular arc and a flat departure. Twelve strips cover three radii, two tessellations and both bend signs. The scalar heading filter only applies to this planar cross-section. Arc length along the mesh and its transported direction still control position.
+
+The experiment exposed a rounding defect on dev.1. A 0.1201 m trace from (−0.022, 0, −0.3941) on a flat strip reached x = 0.569088 instead of 0.0981. Adding the last segment to the previous one rounded below the target. The trace projected onto another hinge. The regression test also reproduced a spurious crossing limit. The fixed implementation tests remaining length against the next edge before accumulating a step. Prior package pins and qualification records are retained under acceptance/geometric-dev1.
+
+[Measured results](../acceptance/geometric/bends.json) compare the analytic design load v²/R against 18 m/s², with 9 m/s² braking and 5 m/s² acceleration. Fixed speed exceeded this budget on 1,484 ticks. Reacting to the current face alone gave 1,200. A backward braking envelope with 0.60 m margin left six exceedances on the coarsest 35 m bend. Reserving one maximum longitudinal mesh interval plus a 0.2 m sample gave zero in these trials. Average traversal increased from 6.55 to 7.73 s. A nine-sample window reduced peak displayed angular speed from 5.06 to 1.49 rad/s, with up to 1.19° heading error. The tests measure an analytic reference on known strips. They do not bound impulse loads at a polyhedral hinge or certify arbitrary surfaces. The global speed pass stays outside the game loop.
+
+在同一组弯道上提前规划刹车时，固定 60 厘米间距不足以覆盖粗网格的过渡段。按最大纵向间距预留空间后，十二组对照在解析曲线上都符合设定值。代价是飞行时间增加。此实验没有更改游戏的默认飞行求解器。

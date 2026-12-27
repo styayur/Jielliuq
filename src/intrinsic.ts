@@ -86,10 +86,17 @@ export function createIntrinsicMesh(vertices:readonly Vec3[], indices:ArrayLike<
         const d=Math.max(0,position.clone().sub(p[e.a]).dot(e.inward))/rate
         if (d<t) { exit=e; t=d }
       }
-      const step=Math.min(length-distance,t)
-      position.addScaledVector(forward,step)
-      distance+=step
-      if (!exit || distance>=length) break
+      // Decide whether the next edge is reachable before adding distances.
+      // d + (length - d) can round one ulp below length. That residual must
+      // never project a finished segment onto a more distant hinge.
+      const remaining=length-distance
+      if (!exit || t>=remaining) {
+        position.addScaledVector(forward,remaining)
+        distance=length
+        break
+      }
+      position.addScaledVector(forward,t)
+      distance+=t
       const along=position.clone().sub(p[exit.a]).dot(exit.axis)
       if (Math.min(along,exit.length-along)<=current.epsilon) return result('VERTEX')
       if (exit.other<0) return result('BOUNDARY')

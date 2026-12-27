@@ -1,4 +1,4 @@
-## Geometric Intelligence · 0.10.0-dev.1
+## Geometric Intelligence · 0.10.0-dev.2
 
 Run `npm ci`, `npm run build`, then `node examples/geometric/node.mjs` or
 `npx vite examples/geometric`. The example uses a finite moving obstacle,

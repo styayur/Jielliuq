@@ -9,6 +9,28 @@ const turn = [...flat,pt(1,0,1),pt(1,1,1)]
 const fold = [...plane,1,4,3,3,4,5]
 
 describe('intrinsic motion',()=>{
+  it('never snaps to an untravelled edge when the sum rounds below the requested length',()=>{
+    const mesh=createIntrinsicMesh([-1,0,1].flatMap(u=>[pt(u,0,-2),pt(u,0,2)]),
+      [0,1,2,2,1,3,2,3,4,4,3,5])
+    const start=pt(-.022,0,-.3941),length=.1201
+    expect(.022+(length-.022)).toBeLessThan(length)
+    const end=mesh.trace(1,start,x,length,{maxCrossings:1})
+    expect(end.reason).toBe('DONE')
+    expect(end.face).toBe(2)
+    expect(end.crossings).toBe(1)
+    expect(end.distance).toBe(length)
+    expect(end.position.x).toBeCloseTo(.0981,13)
+    expect(end.position.z).toBeCloseTo(start.z,13)
+    // Test many step lengths on the same plane, including an exact landing.
+    for(let i=1;i<=2048;i++){
+      const d=i/2048,step=mesh.trace(1,start,x,d)
+      expect(step.reason).toBe('DONE')
+      expect(step.position.x).toBeCloseTo(d+start.x,12)
+      expect(step.position.z).toBeCloseTo(start.z,12)
+      expect(step.distance).toBe(d)
+    }
+    expect(mesh.trace(1,start,x,.022).crossings).toBe(0)
+  })
   it('unfolds a straightest path, returns along it, and stops at the boundary',()=>{
     const mesh = createIntrinsicMesh(turn,fold)
     const end = mesh.trace(0,pt(.1,.4),x,1.6)
