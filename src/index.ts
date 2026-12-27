@@ -16,3 +16,6 @@ export * from './rigid.js';
 export {createRigidRuntime,sphereDefaults,type SphereProfile,type RigidCommand,type RigidSpawn,type Frame as RigidFrame} from './rigidRuntime.js';
 export * from './realtime.js';
 export * from './exchange.js';
+export * from './intrinsic.js';
+export * from './horizon.js';
+export * from './driver.js';

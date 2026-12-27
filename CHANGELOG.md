@@ -1,3 +1,11 @@
+## 0.10.0 · Geometric Intelligence / 几何智能
+
+- Trace a tangent across oriented triangles. Stop at vertices and open edges. Query curvature and edge distances offline.
+- Compare finite acceleration proposals using unsigned distance bounds and check each executed segment with a swept sphere. Missing coverage returns UNKNOWN.
+- Plug a solver and a controller into the 120 Hz driver. Restore recorded states by recomputing accepted commands. Keep older recordings with their matching SDK.
+
+三角网格支持切向追踪、铰链平行移动与曲率查询。预测控制先对有限候选排序，再用几何扫掠复查。缺块时拒绝推进。支持替换控制器和求解器，按 120 Hz 重算已接受的命令。旧版本录像继续搭配原包。
+
 ## 0.7.0 · Kinematogenesis / 运动创生
 
 One SDK for rigid and static motion, predictive local steering, host receipts, V2Wpro exchange and Spatial Motion Laboratory. The opt-in Migration Deck uses a 60-second exchange with a one-second planning reserve. Replay validation, one-second recovery and slope checks include boundary regressions.
