@@ -1,5 +1,8 @@
 # Jielliuq 界流
 
+[0.10 开发指南](docs/START.md)提供实验性曲面查询、有限时域预测和独立的移动障碍物示例。
+历史录像请使用录制时对应的引擎。
+
 ## 运动创生 0.7.0
 
 在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。

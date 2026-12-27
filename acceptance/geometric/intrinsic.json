@@ -1,0 +1,53 @@
+{
+  "node": "v24.24.0",
+  "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+  "radius": 20,
+  "angle": 1.2,
+  "samples": 1000,
+  "rows": [
+    {
+      "faces": 16,
+      "buildMs": 1.0386999999999915,
+      "propagateMs": 0.18470000000000653,
+      "traceP95ms": 0.01290000000000191,
+      "crossings": 15,
+      "chordErrorM": 1.414301064198586,
+      "arcErrorM": 0.022493672722454505,
+      "polylineErrorM": 3.552713678800501e-15,
+      "curvatureError": 0.00004690577997430723
+    },
+    {
+      "faces": 64,
+      "buildMs": 0.28190000000000737,
+      "propagateMs": 0.09789999999998145,
+      "traceP95ms": 0.04919999999998481,
+      "crossings": 63,
+      "chordErrorM": 1.414301064198586,
+      "arcErrorM": 0.001406225280973672,
+      "polylineErrorM": 7.105427357601002e-15,
+      "curvatureError": 0.0000029298076685002616
+    },
+    {
+      "faces": 256,
+      "buildMs": 1.4181000000000097,
+      "propagateMs": 0.4171000000000049,
+      "traceP95ms": 0.02790000000001669,
+      "crossings": 255,
+      "chordErrorM": 1.414301064198586,
+      "arcErrorM": 0.00008789052844448975,
+      "polylineErrorM": 3.552713678800501e-15,
+      "curvatureError": 1.8310591511083718e-7
+    },
+    {
+      "faces": 1024,
+      "buildMs": 3.185699999999997,
+      "propagateMs": 1.4649,
+      "traceP95ms": 0.11930000000000973,
+      "crossings": 1023,
+      "chordErrorM": 1.414301064198586,
+      "arcErrorM": 0.000005493163669711976,
+      "polylineErrorM": 1.4210854715202004e-14,
+      "curvatureError": 1.1444743035216032e-8
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Jielliuq 界流
 
+The [0.10 development guide](docs/START.md) covers the new surface queries,
+bounded prediction and a standalone moving-obstacle example. Experimental.
+Use the original engines for archived recordings.
+
 ## Kinematogenesis 0.7.0
 
 Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes

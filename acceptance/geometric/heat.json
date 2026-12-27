@@ -1,0 +1,132 @@
+{
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "n": 8,
+      "diffusion": 1,
+      "vertices": 81,
+      "faces": 128,
+      "tolerance": 1e-12,
+      "buildMs": 2.120200000000011,
+      "solveMs": 5.499099999999984,
+      "sparseBytes": 6292,
+      "iterations": [
+        27,
+        32
+      ],
+      "residual": [
+        5.931536316248832e-13,
+        6.124511025782723e-14
+      ],
+      "edgeMAE": 0.8787396837842643,
+      "heatMAE": 0.26961578883317705
+    },
+    {
+      "n": 16,
+      "diffusion": 1,
+      "vertices": 289,
+      "faces": 512,
+      "tolerance": 1e-12,
+      "buildMs": 4.191800000000001,
+      "solveMs": 2.5098999999999876,
+      "sparseBytes": 23828,
+      "iterations": [
+        40,
+        71
+      ],
+      "residual": [
+        4.800664000788742e-13,
+        2.4627451263405627e-13
+      ],
+      "edgeMAE": 0.8614182239881973,
+      "heatMAE": 0.15407970744393468
+    },
+    {
+      "n": 24,
+      "diffusion": 1,
+      "vertices": 625,
+      "faces": 1152,
+      "tolerance": 1e-12,
+      "buildMs": 15.802600000000012,
+      "solveMs": 12.265599999999978,
+      "sparseBytes": 52628,
+      "iterations": [
+        44,
+        107
+      ],
+      "residual": [
+        5.141472008544512e-13,
+        6.717282315294181e-13
+      ],
+      "edgeMAE": 0.8513196114953926,
+      "heatMAE": 0.11412426579626854
+    },
+    {
+      "n": 48,
+      "diffusion": 1,
+      "vertices": 2401,
+      "faces": 4608,
+      "rejected": "UNRESOLVED_HEAT_GRADIENT"
+    },
+    {
+      "n": 48,
+      "diffusion": 2,
+      "vertices": 2401,
+      "faces": 4608,
+      "tolerance": 1e-12,
+      "buildMs": 33.25490000000002,
+      "solveMs": 11.7543,
+      "sparseBytes": 206612,
+      "iterations": [
+        63,
+        213
+      ],
+      "residual": [
+        7.652338386091702e-13,
+        9.277255340870384e-13
+      ],
+      "edgeMAE": 0.8386277688564593,
+      "heatMAE": 0.07130221071458959
+    },
+    {
+      "n": 48,
+      "diffusion": 4,
+      "vertices": 2401,
+      "faces": 4608,
+      "tolerance": 1e-12,
+      "buildMs": 24.051099999999963,
+      "solveMs": 19.045900000000017,
+      "sparseBytes": 206612,
+      "iterations": [
+        84,
+        214
+      ],
+      "residual": [
+        7.763487191107741e-13,
+        8.638365243968398e-13
+      ],
+      "edgeMAE": 0.8386277688564593,
+      "heatMAE": 0.08370656919740967
+    },
+    {
+      "n": 64,
+      "diffusion": 4,
+      "vertices": 4225,
+      "faces": 8192,
+      "tolerance": 1e-12,
+      "buildMs": 62.061199999999985,
+      "solveMs": 28.69040000000001,
+      "sparseBytes": 365588,
+      "iterations": [
+        88,
+        284
+      ],
+      "residual": [
+        7.676181132638625e-13,
+        8.142132109955861e-13
+      ],
+      "edgeMAE": 0.8350148048994972,
+      "heatMAE": 0.06529268499473602
+    }
+  ]
+}

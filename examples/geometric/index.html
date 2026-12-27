@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jielliuq · Crossing</title>
+<style>
+body{margin:0;background:#f5f5ed;color:#143532;font-family:system-ui}
+main{margin:5vh auto;width:min(88vw,820px)}
+h1{font-weight:450;font-size:clamp(24px,4vw,42px);margin:8px 0}
+small{font-size:12px;letter-spacing:.13em}
+canvas{width:100%;margin:22px 0;background:#102f32;border-radius:6px}
+input{width:100%;accent-color:#13766e}
+output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>JIELLIUQ   /   120 HZ</small>
+<h1>Passing a moving fin</h1>
+<p>Scrub the verified route. The amber line marks the moving obstacle. Each dot is one fixed step.</p>
+<canvas width="1120" height="460" aria-label="Overhead trajectory"></canvas>
+<label for="step">Flight tick  </label><output id="progress"></output>
+<input id="step" type="range" min="0" max="60" value="30">
+</main>
+<script type="module">
+import {fly} from './plan.mjs';
+const {route,replay}=await fly();
+const ctx=document.querySelector('canvas').getContext('2d');
+const slider=document.getElementById('step');
+const draw=()=>{
+  const i=Number(slider.value);
+  ctx.clearRect(0,0,1120,460);
+  ctx.save();
+  ctx.translate(80,230);
+  ctx.scale(40,40);
+  ctx.strokeStyle='#47706c';
+  ctx.lineWidth=.02;
+  for(let x=0;x<25;x+=2){ctx.beginPath();ctx.moveTo(x,-5);ctx.lineTo(x,5);ctx.stroke()}
+  ctx.fillStyle='#ffac69';ctx.fillRect(12.2,-.5+i/120,.045,1);
+  route.forEach((p,k)=>{
+    ctx.fillStyle=k===i?'#fffde5':k<i?'#a3ebca':'#5c8a80';
+    ctx.beginPath();ctx.arc(-p.z,p.x,k===i?.5:.065,0,Math.PI*2);ctx.fill();
+  });
+  ctx.restore();
+  document.getElementById('progress').value=i+' / '+replay.tick+'   ·   '+(i/120).toFixed(3)+' s';
+};
+slider.oninput=draw;draw();
+</script>
+</html>
