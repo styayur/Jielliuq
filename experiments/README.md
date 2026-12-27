@@ -1,4 +1,25 @@
-# Offline surface methods
+# Geometric experiments
+
+## Prediction on moving surfaces
+
+Run `node experiments/check-field.mjs` and `node experiments/moving-gate.mjs` after building, or copy the experiment files together to an external consumer of the pinned development tarball. These experiments do not change the released package or the host collision rules.
+
+The [moving field](moving-field.mjs) belongs to one immutable rigid owner. Its sample grid moves with the owner's pose. A single cell value can therefore support later ticks. Every request still needs an active pose and host coverage. The optional sign requires a small indexed, closed, outward convex shell. The check includes oriented edge incidence, an Euler count, vertex uniqueness, positive depth to the centroid and all vertex-to-plane inequalities. This is a restricted experiment on authored convex geometry. It does not establish the interior of a general mesh. Unavailable evidence returns null. If an interval spans zero the sign remains UNKNOWN. A truncated sample has only a one-sided bound. The cell-to-query radius plus a numerical margin expands each distance bound. A signed interval for one owner cannot certify free space in the world.
+
+[Windows Node 24 results](../acceptance/geometric/moving-field.json) use a rotating and translating 10 × 4 × 6 metre box, 0.5 m cells, 8 m range and a 4,096 entry cap. On 12,000 probes at known signed distances there were 2,057 interior, 8,630 exterior and 1,313 unresolved signs. All intervals contained the analytic value. Nine additional controls cover topology, missing coverage, lifetime, truncation, obstacles and boundary ambiguity.
+
+|Median µs per query across eight fresh passes|Exact nearest|World grid|Owner grid|
+|---|---:|---:|---:|
+|Near moving owner|1.674|1.457|0.726|
+|Scattered|1.755|3.802|3.162|
+
+The nearby sequence used 125 local cells and 11,875 hits. The scattered sequence incurred 8,003 misses. Prefer direct queries for isolated probes. Timings exclude construction. Convexity checks are quadratic in the worst case. The cache holds JavaScript keys and numbers. Process memory and physical GPU performance were not measured here.
+
+[Moving gate study](../acceptance/geometric/moving-gate.json) evaluates the packaged deterministic acceleration lattice. A 0.45 m sphere travelling at 20 m/s has 96 fixed ticks to pass a translating, rotating box. Out of 72 cases, 18 straight trajectories were clear. The solver returned 50 independently checked trajectories and declined 22 cases. No independently certified candidate was missed within this lattice. Each executed proposal is swept in the SDK. A separate oriented-box check subdivides every chord into 16 intervals and bounds the change in distance from the relative linear speed and the box corner speed. Missing coverage always refused. Single-plan p95 was 1.314 ms in this sample. An isolated plan does not measure closed-loop flight quality.
+
+中文摘要。局部距离场只属于单个有明确边界的凸刚体。开放曲面与未加载区域不提供符号。连续贴近同一运动物体时，随动网格可以跨时刻复用，离散散点查询仍由精确几何占优。预测控制在 72 次移动障碍试验中找到 50 条经独立复核的路径，直线为 18 条，另有 22 次拒绝。有限控制集不证明不存在其他可行路径。
+
+## Offline surface methods
 
 Run `npm run build` before `node verification/heat.mjs`. Run `python experiments/vector_heat.py` in a separate environment with NumPy and SciPy. Neither experiment ships in the core. Both use analytic references to distinguish approximation error from motion or controller error.
 
