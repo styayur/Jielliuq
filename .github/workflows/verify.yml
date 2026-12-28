@@ -89,6 +89,24 @@ jobs:
           node verification/scenarios.mjs
           node verification/spatial.mjs
           node verification/rigid-consumer.mjs
+      - name: Select the tested SDK version
+        id: sdk
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Inventory the tested SDK and seven starter packages
+        uses: styayur/portfolio-governance/actions/distribution-inventory@c9e9f69d5788d28ff6d07eeb538ad55d70adb04f
+        with:
+          packages: |
+            release/jielliuq-${{ steps.sdk.outputs.version }}.tgz
+            release/jielliuq-minimal-${{ steps.sdk.outputs.version }}.zip
+            release/jielliuq-three-${{ steps.sdk.outputs.version }}.zip
+            release/jielliuq-agent-${{ steps.sdk.outputs.version }}.zip
+            release/jielliuq-dynamic-${{ steps.sdk.outputs.version }}.zip
+            release/jielliuq-pilot-${{ steps.sdk.outputs.version }}.zip
+            release/jielliuq-adapter-${{ steps.sdk.outputs.version }}.zip
+            release/jielliuq-v2w-${{ steps.sdk.outputs.version }}.zip
       - name: Retain evidence outside Git
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -100,6 +118,8 @@ jobs:
             release/screens/
             release/rigid-results/
             release/*.tgz
+            release/jielliuq-*-${{ steps.sdk.outputs.version }}.zip
+            distribution-inventory/
 
   rigid-preview:
     name: Rigid preview archive and independent consumer
