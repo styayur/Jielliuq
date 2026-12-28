@@ -96,7 +96,7 @@ jobs:
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Inventory the tested SDK and seven starter packages
-        uses: styayur/portfolio-governance/actions/distribution-inventory@78607e42d125af76dce2f88b5925d9794cb28e0a
+        uses: styayur/pfgav/actions/distribution-inventory@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           packages: |
             release/jielliuq-${{ steps.sdk.outputs.version }}.tgz
@@ -124,13 +124,13 @@ jobs:
           cd candidate
           sha256sum * > ../SHA256SUMS.txt
           mv ../SHA256SUMS.txt .
-      - uses: styayur/portfolio-governance/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
+      - uses: styayur/pfgav/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           directory: candidate
           inputs: |
             package-lock.json
             LICENSE
-      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+      - uses: styayur/pfgav/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           phase: candidate
           directory: candidate
@@ -196,7 +196,7 @@ jobs:
         with:
           name: sdk-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: candidate
-      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+      - uses: styayur/pfgav/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           phase: candidate
           directory: candidate
@@ -206,7 +206,7 @@ jobs:
         with:
           subject-path: candidate/*
           create-storage-record: false
-      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+      - uses: styayur/pfgav/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           phase: preflight
           directory: candidate
