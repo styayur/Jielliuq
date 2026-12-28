@@ -1,2 +1,4 @@
-Jielliuq Spatial Motion Laboratory · 0.7.0 · AGPL-3.0-only
+Jielliuq SDK 0.10.0
+Jielliuq Spatial Motion Laboratory · AGPL-3.0-only
+See guide.md for the SDK version and GEOMETRY.md for motion bounds.
 https://github.com/styayur/Jielliuq

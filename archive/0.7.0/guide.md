@@ -1,0 +1,41 @@
+## Kinematogenesis 0.7.0
+
+Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes
+[rigid motion, host clocks, local planning and V2Wpro](https://github.com/styayur/Jielliuq/blob/v0.7.0/docs/RIGID.md).
+Open the experiment library with B and the inspector with X. I opens help.
+Existing static entry points and the previous builder remain available.
+Install `npm install ./jielliuq-0.7.0.tgz` from [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0). Skimmer keeps its default solvers. Use `?motion=kinematogenesis&region=migration` in a build with Migration Deck. Replay older recordings on their original SDK.
+
+## 运动创生 0.7.0
+
+在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
+B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](https://github.com/styayur/Jielliuq/blob/v0.7.0/docs/RIGID.md)。
+保留静态入口和旧构建器。从 [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0) 下载后运行 `npm install ./jielliuq-0.7.0.tgz`。在集成版 Skimmer 中使用 `?motion=kinematogenesis&region=migration` 进入迁移平台。默认世界保持原求解器，历史记录按对应版本重放。
+
+# 从零开始 · Jielliuq 0.7.0
+
+在 [飞行实验场](https://styayur.github.io/Jielliuq/) 试飞。打开构建器后可选择碰撞场景、调节兼容配置、导入本地 GLB、试飞并导出工程。资产和试飞在浏览器本地处理。下载源工程后使用 Node.js 24 或 26 和 npm，在解压目录执行工程 README 的命令。
+
+| 起点 | 安装与运行 | 结果 |
+|---|---|---|
+| [Minimal](https://styayur.github.io/Jielliuq/starters/minimal.zip) | `npm ci`、`npm run typecheck`、`npm start` | 斜面世界无界面运行，严格 TS 消费和精确回放 |
+| [Three.js Starter](https://styayur.github.io/Jielliuq/starters/three.zip) | 见包内 README，安装依赖后 `npm run dev` 或 `npm run build` | 可编辑浏览器示例，连接同一个真实内核 |
+| [Agent Starter](https://styayur.github.io/Jielliuq/starters/agent.zip) | `npm ci`、`npm start`、`npm run replay` | 脚本演示、离线核验脚本回放；配置推理端点后可运行新实验 |
+
+每个模板均随附发行内核和许可。自己的项目可用 `npm install ./jielliuq-0.7.0.tgz`。应用直接使用 Three 时声明 three@0.187.0；仅读取数值观测和命令的代码可使用主入口。构建器导出的配置包含初态及用于试飞的几何选择，请连同 GLB 和源码一起保存。
+
+## 流送静态世界
+
+宿主在 120 Hz 固定步中调用 `advanceStreamMotion`。结果为 `uncovered` 时，等待已验证的碰撞数据就绪，用原状态和输入重试。跨块延续逻辑面 ID，更换几何时更新几何 ID。覆盖查询、最终碰撞和护盾由宿主负责。流送档使用 3.2 米球体和右手 Y 向上米制坐标。移动曲面未取得资格。
+
+## 单一推进时钟
+
+建好静态世界后调用 `createRuntime({world,initial,config})`。使用当前观测的 episodeId、worldEpoch 和 tick 创建命令，传入唯一 commandId、1–120 ticks 和输入。capture/release 在批次首步生效。读 observe 或 observeAgent 不消耗 tick。撞击或覆盖中断后按实际执行步数继续。变更几何时显式建立新运行。世界查询抛错会回滚该批次。
+
+## 运动配置与回放
+
+配置版本为 0.2。默认机体半径 3.2 m、中心贴面距离 6 m、巡航/加速 66/102 m/s，捕获/紧急加速度 260/560 m/s²。贴面距离至少为半径加 1.6 m，上限 9 m；速度与预算的完整约束由 resolveMotionConfig 统一校验。世界采用 Y 向上、机头 −Z、米与秒。静态碰撞使用完整三角网格，支持平移、旋转、正均匀缩放。导入时选择确实参与碰撞的静态网格，平面捕获可从平墙或模板的已验初态开始。
+
+导出 replay 记录每批输入与预期结果，runReplay 按源指纹、世界、配置和全部轨迹核验。版本变更后用原标签核验旧记录。模型密钥只配置在 Node 或推理服务。纯静态站可试飞、导出和查看保存的模型结果；部署包的 Web 入口另提供同源实时实验。
+
+[API 与配置参考](https://github.com/styayur/Jielliuq/blob/v0.7.0/docs/API.md) · [命令 Schema](https://github.com/styayur/Jielliuq/blob/v0.7.0/schema/command.json) · [DGX Spark 部署](https://github.com/styayur/Jielliuq/tree/v0.7.0/deployment/dgx-spark) · [源码与许可证](https://github.com/styayur/Jielliuq/tree/v0.7.0)
