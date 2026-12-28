@@ -12,11 +12,16 @@
   <link rel="modulepreload" crossorigin href="./assets/dist-HLWMWaCU.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
   <link rel="stylesheet" crossorigin href="./assets/index-12_UKF71.css">
+  <style>
+    .site-notice{position:fixed;z-index:4;right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#182331;color:white;text-decoration:none;font:20px sans-serif}
+    @media(max-width:640px){#spatial .site-notice{top:62px;bottom:auto}}
+  </style>
 </head>
 <body>
   <header><h1>界流 <span>飞行实验场</span></h1><nav aria-label="主导航">
     <a href="?view=flight">飞行</a><a href="?view=builder">在线构建器</a><a href="?view=guide">指南</a><a href="?view=agent">Agent</a>
-  <a href="./source.html" aria-label="版本与许可" title="版本与许可">ⓘ</a></nav><span id="version"></span></header>
+  </nav><span id="version"></span></header>
   <div id="app"></div>
+  <a class="site-notice" href="./source.html" aria-label="版本与许可" title="版本与许可">ⓘ</a>
 </body>
 </html>
