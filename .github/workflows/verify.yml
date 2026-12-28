@@ -96,7 +96,7 @@ jobs:
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Inventory the tested SDK and seven starter packages
-        uses: styayur/portfolio-governance/actions/distribution-inventory@c9e9f69d5788d28ff6d07eeb538ad55d70adb04f
+        uses: styayur/portfolio-governance/actions/distribution-inventory@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           packages: |
             release/jielliuq-${{ steps.sdk.outputs.version }}.tgz
@@ -107,6 +107,40 @@ jobs:
             release/jielliuq-pilot-${{ steps.sdk.outputs.version }}.zip
             release/jielliuq-adapter-${{ steps.sdk.outputs.version }}.zip
             release/jielliuq-v2w-${{ steps.sdk.outputs.version }}.zip
+      - name: Stage the SDK and starter archives exercised above
+        env:
+          VERSION: ${{ steps.sdk.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            test "v$VERSION" = "$GITHUB_REF_NAME"
+            gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...main" --jq .status | grep -Ex 'ahead|identical'
+          fi
+          mkdir candidate
+          cp "release/jielliuq-$VERSION.tgz" release/jielliuq-*-"$VERSION".zip candidate/
+          test "$(find candidate -type f | wc -l)" -eq 8
+          cp LICENSE candidate/
+          cp distribution-inventory/*.cdx.json distribution-inventory/manifest.json candidate/
+          cd candidate
+          sha256sum * > ../SHA256SUMS.txt
+          mv ../SHA256SUMS.txt .
+      - uses: styayur/portfolio-governance/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          directory: candidate
+          inputs: |
+            package-lock.json
+            LICENSE
+      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          phase: candidate
+          directory: candidate
+          checksums: SHA256SUMS.txt
+          workflow: verify.yml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sdk-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/
+          if-no-files-found: error
       - name: Retain evidence outside Git
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -147,3 +181,36 @@ jobs:
           name: rigid-preview-${{ github.sha }}
           path: release/alpha/
           if-no-files-found: error
+
+  provenance:
+    needs: [verify, rigid-preview]
+    if: github.repository_id == '1477891960' && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: sdk-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate
+      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          phase: candidate
+          directory: candidate
+          checksums: SHA256SUMS.txt
+          workflow: verify.yml
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: candidate/*
+          create-storage-record: false
+      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+        with:
+          phase: preflight
+          directory: candidate
+          checksums: SHA256SUMS.txt
+          workflow: verify.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
