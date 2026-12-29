@@ -1,8 +1,8 @@
-# Jielliuq SDK
+# Jielliuq SDK 0.10.0
 
-[Fly in the browser](https://styayur.github.io/Jielliuq/) or [download 0.10.0](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0). Run `npm install ./jielliuq-0.10.0.tgz` beside the downloaded package. The source examples below use a checkout.
+[Fly in the browser](https://styayur.github.io/Jielliuq/) or [download 0.10.0](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0). Run `npm install ./jielliuq-0.10.0.tgz` beside the downloaded package. The source examples below use a checkout. See [geometry and replay limits](GEOMETRY.md).
 
-[在线试飞](https://styayur.github.io/Jielliuq/)或[下载 0.10.0](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0)。在下载目录执行 `npm install ./jielliuq-0.10.0.tgz`。下方示例在源码目录运行。
+[在线试飞](https://styayur.github.io/Jielliuq/)或[下载 0.10.0](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0)。在下载目录执行 `npm install ./jielliuq-0.10.0.tgz`。下方示例在源码目录运行。请先了解[几何与回放限制](GEOMETRY.md)。
 
 ## Geometric Intelligence · 0.10.0
 
