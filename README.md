@@ -1,21 +1,9 @@
 # Jielliuq 界流
 
-The [0.10 SDK guide](docs/START.md) covers the new surface queries,
-bounded prediction and a standalone moving-obstacle example. Experimental.
-Use the original engines for archived recordings.
-
-## Kinematogenesis 0.7.0
-
-Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes
-[rigid motion, host clocks, local planning and V2Wpro](docs/RIGID.md).
-Open the experiment library with B and the inspector with X. I opens help.
-Existing static entry points and the previous builder remain available.
-Install `npm install ./jielliuq-0.7.0.tgz` from [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0). Skimmer keeps its default solvers. Use `?motion=kinematogenesis&region=migration` in a build with Migration Deck. Replay older recordings on their original SDK.
-
-A 120 Hz surface flight kernel for static triangle meshes. Simulate capture,
+Jielliuq simulates surface flight at 120 Hz on static meshes, streamed terrain and moving rigid bodies. Try capture,
 gliding, transfers and release in Node.js or fly the same model in a browser.
 
-[Fly](https://styayur.github.io/Jielliuq/) · [Import a GLB](https://styayur.github.io/Jielliuq/?view=builder) · [Integration guide](docs/START.md) · [简体中文](https://github.com/styayur/Jielliuq/blob/main/README.zh-CN.md)
+[Fly](https://styayur.github.io/Jielliuq/) · [Import a GLB](https://styayur.github.io/Jielliuq/?view=builder) · [Integration guide](docs/START.md) · [Agent lab](https://styayur.github.io/Jielliuq/?view=agent) · [简体中文](README.zh-CN.md)
 
 The builder exports settings or a Vite project with your model. Press **I**
 in flight for diagnostics. For the original Skimmer camera and controls, try
@@ -33,6 +21,20 @@ npm test
 npm run agent
 npm run lab
 ```
+
+## SDK 0.10.0
+
+Download the [release package](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0) and run `npm install ./jielliuq-0.10.0.tgz` in the download directory. After building from source, run `node examples/geometric/node.mjs` for a moving obstacle example. Surface queries and bounded prediction are experimental. [Examples and limits](docs/START.md)
+
+Replay recordings with their original engine, world and settings. The following sections describe earlier integrations.
+
+## Kinematogenesis 0.7.0
+
+Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes
+[rigid motion, host clocks, local planning and V2Wpro](docs/RIGID.md).
+Open the experiment library with B and the inspector with X. I opens help.
+Existing static entry points and the previous builder remain available.
+Install `npm install ./jielliuq-0.7.0.tgz` from [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0). Skimmer keeps its default solvers. Use `?motion=kinematogenesis&region=migration` in a build with Migration Deck. Replay older recordings on their original SDK.
 
 ## Streamed static worlds · 0.6.0 Morphogenesis
 

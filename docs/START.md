@@ -1,3 +1,9 @@
+# Jielliuq SDK
+
+[Fly in the browser](https://styayur.github.io/Jielliuq/) or [download 0.10.0](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0). Run `npm install ./jielliuq-0.10.0.tgz` beside the downloaded package. The source examples below use a checkout.
+
+[在线试飞](https://styayur.github.io/Jielliuq/)或[下载 0.10.0](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0)。在下载目录执行 `npm install ./jielliuq-0.10.0.tgz`。下方示例在源码目录运行。
+
 ## Geometric Intelligence · 0.10.0
 
 Run `npm ci`, `npm run build`, then `node examples/geometric/node.mjs` or
@@ -9,6 +15,10 @@ with their original runtime.
 在源码目录依次执行 `npm ci`、`npm run build`，用 `node examples/geometric/node.mjs`
 或 `npx vite examples/geometric` 查看移动障碍物绕行与逐步回放。[几何约定与边界](GEOMETRY.md)
 说明距离估计、覆盖条件与时间步。旧录像保留原始运行时。
+
+The rest of this guide covers older runtimes. Use the matching version for each recording.
+
+下文保留旧版接入方式。录像须用录制时的版本回放。
 
 ## Kinematogenesis 0.7.0
 

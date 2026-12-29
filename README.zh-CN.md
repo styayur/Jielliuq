@@ -1,15 +1,6 @@
 # Jielliuq 界流
 
-[0.10 SDK 指南](docs/START.md)提供实验性曲面查询、有限时域预测和独立的移动障碍物示例。
-历史录像请使用录制时对应的引擎。
-
-## 运动创生 0.7.0
-
-在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
-B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](docs/RIGID.md)。
-保留静态入口和旧构建器。从 [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0) 下载后运行 `npm install ./jielliuq-0.7.0.tgz`。在集成版 Skimmer 中使用 `?motion=kinematogenesis&region=migration` 进入迁移平台。默认世界保持原求解器，历史记录按对应版本重放。
-
-用于静态三角网格的 120 Hz 贴面飞行内核。在 Node.js 中推进模拟，或在浏览器中导入 GLB、调整参数并试飞。
+界流以 120 Hz 模拟贴面飞行，支持静态网格、分块地形和运动刚体。在 Node.js 中推进模拟，或在浏览器中导入 GLB、调整参数并试飞。
 
 [直接飞行](https://styayur.github.io/Jielliuq/) · [在线构建器](https://styayur.github.io/Jielliuq/?view=builder) · [开发指南](docs/START.md) · [Agent 实验](https://styayur.github.io/Jielliuq/?view=agent) · [English](README.md)
 
@@ -27,9 +18,23 @@ npm run agent
 npm run lab
 ```
 
-执行 `npm run build:lab` 在 modelscope-upload 生成静态 Lab。独立项目可下载[归档](https://github.com/styayur/Jielliuq/releases/tag/v0.6.0)后运行 `npm install ./jielliuq-0.6.0.tgz`。Skimmer 常规版保留原准入。独立试验版在原始 S 曲线失去支撑后、第二次 LB 前已恢复自由飞行。
+执行 `npm run build:lab` 在 modelscope-upload 生成静态 Lab。
+
+## SDK 0.10.0
+
+从[发行页](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0)下载包，在下载目录运行 `npm install ./jielliuq-0.10.0.tgz`。在源码目录完成构建后，运行 `node examples/geometric/node.mjs` 观察移动障碍物绕行。曲面查询和有限时域预测仍属实验功能。[示例与适用范围](docs/START.md)
+
+回放旧录像时请保留原引擎、世界和配置。下面是早期版本的接入说明。
+
+## 运动创生 0.7.0
+
+在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
+B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](docs/RIGID.md)。
+保留静态入口和旧构建器。从 [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0) 下载后运行 `npm install ./jielliuq-0.7.0.tgz`。在集成版 Skimmer 中使用 `?motion=kinematogenesis&region=migration` 进入迁移平台。默认世界保持原求解器，历史记录按对应版本重放。
 
 ## 流式静态世界 · 0.6.0 Morphogenesis
+
+独立项目可下载[归档](https://github.com/styayur/Jielliuq/releases/tag/v0.6.0)后运行 `npm install ./jielliuq-0.6.0.tgz`。Skimmer 常规版保留原准入。独立试验版在原始 S 曲线失去支撑后、第二次 LB 前已恢复自由飞行。
 
 发行包、导出 VERSION 和回放版本统一为 0.6.0。使用[独立生成的记录](acceptance/stable)。RC.1 与 [RC.2 文档重打包](acceptance/morphogenesis-rc2) 的旧回放应由原归档验证，不能直接改写版本。
 
