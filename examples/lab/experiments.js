@@ -10,7 +10,9 @@ export const labels=[
  ['Rising deck','移动捕获'],['Turntable','旋转平台'],['Threshold','动静转接'],
  ['Tidal relay','多面接力'],['Cross traffic','预测避障'],['Endless viaduct','流式长桥'],
  ['Local GLB','本地 GLB'],['Flight envelope','参数实验'],['Pilot replay','规划与回放'],['Migration Deck','迁移平台'],
- ['Geodesia · Ridge run','Geodesia · 越岭飞行']
+ ['Geodesia · Ridge run','Geodesia · 越岭飞行'],
+ ['Dynamis · Tidal bridge','Dynamis · 潮汐桥'],['Dynamis · Split gates','Dynamis · 回正双门'],
+ ['Dynamis · Visibility limit','Dynamis · 视野边界']
 ];
 function helix(){
   const p=[],index=[];
@@ -44,6 +46,10 @@ async function localGLB(bytes){
   return meshes;
 }
 export async function experiment(id,profile,bytes){
+  if(id>=14&&id<=16){
+    const {bridge,gates}=await import('./dynamis.js');
+    return id===14?bridge(profile):gates(id===16);
+  }
   if(id===13){
     const {geodesia}=await import('./geodesia.js');
     return geodesia(profile);

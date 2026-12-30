@@ -102,3 +102,39 @@ it('does not certify a missed rapidly rotating and translating surface between t
   expect(deck.sweep(centre,centre,.2,0,120)).toBe('HIT')
   expect(deck.sweep(p(-11),p(-11),.2,0,120)).toBe('CLEAR')
 })
+
+it('keeps the offset centre continuous at a crease, including its spatial normal derivative',()=>{
+  const a=patch('a',0)
+  const b={...patch('b',-8,1),vertices:[p(-4,0,-8),p(4,0,-8),p(-4,4,-16),p(4,4,-16)]}
+  const atlas=createMotionAtlas([a,b],{revision:'fold'})
+  const first=atlas.sample({...start,face:1,local:p(0,0,-8)})
+  const second=atlas.sample({...start,face:2,local:p(0,0,-8)})
+  expect(vec(first.normal).distanceTo(second.normal)).toBeGreaterThan(.4)
+  expect(vec(first.liftNormal).distanceTo(second.liftNormal)).toBeLessThan(1e-10)
+  expect(vec(first.position).distanceTo(second.position)).toBeLessThan(1e-10)
+  const speed=8
+  const at=(s:number)=>vec(atlas.sample({...start,face:1,local:p(0,0,-6-s*speed),speed}).position)
+  const middle=atlas.sample({...start,face:1,local:p(0,0,-6),speed})
+  const dt=1e-4
+  expect(at(dt).sub(at(-dt)).divideScalar(2*dt).distanceTo(middle.velocity)).toBeLessThan(2e-6)
+  expect(at(dt).add(at(-dt)).addScaledVector(at(0),-2).divideScalar(dt*dt)
+    .distanceTo(middle.inertial)).toBeLessThan(2e-6)
+  const crossed=atlas.advance({...start,face:1,local:p(0,0,-7.99)})
+  expect(crossed.reason).toBe('PROPOSED')
+  expect(crossed.state?.face).toBe(2)
+  expect(atlas.advance({...start,face:1,local:p(0,0,-7.99)},{maxBend:.3}).reason).toBe('CREASE')
+})
+
+it('inverts a moving contact to its rest chart and abstains on two equidistant layers',()=>{
+  const atlas=createMotionAtlas([patch('deck',0)], motion)
+  const frame=atlas.sample({...start,tick:74})
+  const located=atlas.locate(frame.position,3,74)!
+  expect(vec(located.local).distanceTo(start.local)).toBeLessThan(1e-9)
+  expect(located.owner).toBe('deck')
+  expect(atlas.locate(frame.position,.1,74)).toBeNull()
+  const floor=patch('floor',0)
+  const roof={...floor,id:'roof',seams:undefined,vertices:floor.vertices.map(v=>({...v,y:4}))}
+  const layers=createMotionAtlas([floor,roof],{revision:'gap'})
+  expect(layers.distance(p(0,2,-2),5,0)).toBeCloseTo(2)
+  expect(layers.locate(p(0,2,-2),5,0)).toBeNull()
+})

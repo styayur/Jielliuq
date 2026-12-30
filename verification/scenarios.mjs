@@ -60,3 +60,41 @@ for(const fixed of [false,true]){
     console.log('Geodesia',JSON.stringify({fixed,ticks:last.state.tick,peak,excess}));
   }finally{session.dispose()}
 }
+
+const bridge=await experiment(14,profile);
+try {
+  const owners=new Set();
+  let last;
+  for(let i=0;i<1200;i++){
+    last=bridge.step(bridge.command(false,{}));
+    assert(last.ok);
+    owners.add(last.state.owner);
+    if(last.done)break;
+  }
+  assert(last.done);
+  assert.deepEqual([...owners],['Span 1','Span 2','Span 3']);
+  assert.equal(last.state.crossings,141);
+  console.log('Dynamis bridge',last.state.tick,last.state.crossings);
+} finally {bridge.dispose()}
+
+for(const id of [15,16]) {
+  const session=await experiment(id,profile);
+  try{
+    const refused=session.step(session.command(true,{}));
+    assert.equal(refused.ok,false);
+    assert.equal(refused.reason,id===15?'HIT':'UNKNOWN');
+    assert.equal(session.snapshot().tick,0);
+    let last;
+    for(let i=0;i<120;i++){
+      last=session.step(session.command(false,{}));
+      assert(last.ok);
+      if(id===16)assert(last.state.position.z-session.radius>=-45);
+    }
+    assert(last.done);
+    const {position,velocity,phase}=last.state;
+    assert.equal(phase,id===15?'TRACK':'BRAKE');
+    if(id===15)assert(Math.abs(position.x)<1e-8&&Math.abs(position.z+100)<1e-8);
+    else assert(Math.hypot(velocity.x,velocity.y,velocity.z)<1e-8);
+    console.log('Dynamis',labels[id][0],refused.reason,phase,position.z);
+  }finally{session.dispose()}
+}

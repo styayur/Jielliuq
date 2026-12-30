@@ -72,3 +72,28 @@ includes a separate row-checked heat solver and route planner.
 旧自适应裕量和新算法都未超过参考负载，后者减少了速度差分尖峰，平均多用
 约 0.22 秒。实验 13 在同一条有限航线上执行逐段扫掠。前瞻与恒速的超限步数
 分别为 0 和 458，负载依据设计曲率估算，不代表任意网格上的真实冲击。
+
+## Dynamis 0.12.0
+
+After `npm run build`, run the two scripts in the
+[results](../acceptance/dynamis/results.json). At 20 m/s, both the nine-command
+baseline and adaptive search crossed 50 of 72 moving doors. The analytic box
+audit also verified 19 complete stops for the new search. Three cases still
+refused. The 32-sweep prefix found a checked proposal in 68 cases. Median
+and p95 work to finish were 260 and 324 sphere sweeps. Timings on the shared
+Linux host include contention and exceed one 120 Hz step. Keep planning
+interruptible. See the [derivation and limits](../docs/ADAPTIVE.md).
+
+At 100 m/s a 32-command lattice hit the first wall or missed the narrow return
+slit. A pulse trajectory returned to the centreline after 120 ticks. In the
+coverage test it instead stopped 14.17 m before the end of known space. The
+moving bridge crossed 141 hinges and both explicitly matched seams. Sphere
+clearance is checked on each chord. The three authored spans have no external
+obstacles. The finite-difference, moving-shell and ambiguous-contact cases
+in `tests/unit/atlas.test.ts` isolate limitations that this route does not test.
+
+在 72 组动态门测试中，两种搜索各通过 50 组。新方案另有 19 组经解析包围盒
+独立复核后可完整制停，仍拒绝 3 组。完整搜索在共享主机上超过单步时间，
+建议分批扫掠。实验室的三段动态桥跨越 141 条边，外部场景为空，
+每步验证球体与运动壳的间距。双门场景初速度为 100 米每秒，恒加速度格点
+均失败，脉冲轨迹在一秒后回正。缺少后续覆盖时，球心在边界前约 14.17 米停住。

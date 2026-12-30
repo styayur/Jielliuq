@@ -134,7 +134,37 @@ function compilePatches(patches:readonly MotionPatch[]) {
       } else links.set(id,[i,j])
     }
   }
-  return { points, offsets, indices, faces, rest }
+  // Accumulate oriented area *before* normalization. The normal field then
+  // has the same trace on either side of every sewn edge. An isolated vertex
+  // touching another fan is ambiguous and must not share its lift field.
+  const lift = points.map(()=>({base:new Vector3(),first:new Vector3(),second:new Vector3(),
+    start:-1, count:0}))
+  for (const [id,f] of faces.entries()) for (const vertex of f.ids) {
+    const m=lift[vertex]
+    m.base.addScaledVector(f.frame.normal,f.frame.area)
+    m.first.add(f.first)
+    m.second.add(f.second)
+    m.start=id
+    m.count++
+  }
+  for (const [vertex,m] of lift.entries()) {
+    if (m.count<2) continue
+    const fan=new Set([m.start])
+    for (const id of fan) {
+      const f=faces[id]
+      for (let i=0;i<3;i++) if (f.ids[i]!==vertex && f.adjacent[i]>=0) fan.add(f.adjacent[i])
+    }
+    if (fan.size!==m.count) throw Error('NON_MANIFOLD_VERTEX')
+  }
+  return { points, offsets, indices, faces, rest, lift }
+}
+
+function normalizedJet(m:Vector3, v:Vector3, a:Vector3) {
+  const length=m.length(), n=unit(m.clone())
+  const dn=v.clone().projectOnPlane(n).divideScalar(length)
+  const ddn=a.clone().projectOnPlane(n).addScaledVector(dn,-2*v.dot(n))
+    .divideScalar(length).addScaledVector(n,-dn.lengthSq())
+  return { n,dn,ddn }
 }
 
 /** One material atlas, one rigid pivot and a shared harmonic deformation mode. */
@@ -142,7 +172,7 @@ export function createMotionAtlas(patches: readonly MotionPatch[], motion: Atlas
   const { revision, frequency=0, phase=0 } = motion
   if (!named(revision) || !Number.isFinite(frequency) || Math.abs(frequency)>100 ||
       !Number.isFinite(phase) || Math.abs(phase)>1e6) throw Error('INVALID_ATLAS_MOTION')
-  const { points, offsets, indices, faces, rest } = compilePatches(patches)
+  const { points, offsets, indices, faces, rest, lift } = compilePatches(patches)
   const x0 = vector(motion.origin??zero), v0 = vector(motion.linear??zero,2000)
   const a = vector(motion.acceleration??zero,500), omega = vector(motion.angular??zero,100)
   const spin = omega.length(), axis = omega.clone().normalize()
@@ -172,6 +202,19 @@ export function createMotionAtlas(patches: readonly MotionPatch[], motion: Atlas
     return points.map((p,i)=>point(p.clone().addScaledVector(offsets[i],w).applyQuaternion(q).add(shift)))
   }
 
+  /** Recover a material contact for the host. This does not authorize capture. */
+  function locate(position:Vec3, range:number, tick:number) {
+    const hit=geometry.nearest(position,range,tick)
+    if (hit.face<0 || hit.ambiguous) return null
+    const t=seconds(tick), frame=deformed(hit.face,wave(t)), face=faces[hit.face], q=rotation(t)
+    const bary=frame.coordinates(hit.contact)
+    return {
+      face:hit.face, owner:face.owner, distance:hit.distance,
+      local:point(face.frame.location(bary)), normal:point(frame.normal.clone().applyQuaternion(q)),
+      contact:point(hit.contact.applyQuaternion(q).add(origin(t))),
+    }
+  }
+
   function read(state:AtlasCursor) {
     const {face:id, speed, clearance} = state, t=seconds(state.tick)
     if (!Number.isSafeInteger(id) || !faces[id] || !Number.isSafeInteger(state.tick) ||
@@ -191,32 +234,45 @@ export function createMotionAtlas(patches: readonly MotionPatch[], motion: Atlas
     const w=wave(t), rate=frequency*Math.cos(frequency*t+phase), second=-(frequency**2)*w
     const q=rotation(t), n=frame.normal, base=frame.location(bary)
     const offset=offsets[face.ids[0]].clone().addScaledVector(face.d1,bary[1]).addScaledVector(face.d2,bary[2])
-    // Differentiate the oriented unit normal, including the derivative of its length.
-    const slope=face.first.clone().addScaledVector(face.second,2*w)
-    const m1=slope.clone().multiplyScalar(rate)
-    const m2=slope.multiplyScalar(second).addScaledVector(face.second,2*rate*rate)
-    const dn=m1.clone().projectOnPlane(n).divideScalar(frame.area)
-    const ddn=m2.projectOnPlane(n).addScaledVector(dn,-2*m1.dot(n))
-      .divideScalar(frame.area).addScaledVector(n,-dn.lengthSq())
+    const [u,v]=frame.tangent(dir.clone().multiplyScalar(speed))
+    const weights=[-u-v,u,v]
+    const m=new Vector3(), mt=new Vector3(), mtt=new Vector3()
+    const ms=new Vector3(), mst=new Vector3()
+    for (let i=0;i<3;i++) {
+      const poly=lift[face.ids[i]]
+      const value=poly.base.clone().addScaledVector(poly.first,w).addScaledVector(poly.second,w*w)
+      const slope=poly.first.clone().addScaledVector(poly.second,2*w)
+      m.addScaledVector(value,bary[i])
+      mt.addScaledVector(slope,bary[i]*rate)
+      mtt.addScaledVector(slope,bary[i]*second).addScaledVector(poly.second,2*bary[i]*rate*rate)
+      ms.addScaledVector(value,weights[i])
+      mst.addScaledVector(slope,weights[i]*rate)
+    }
+    if (m.dot(n)<=0) throw Error('AMBIGUOUS_ATLAS_LIFT')
+    // Differentiate the normalized lift at fixed barycentrics, along a
+    // material line, and along the full time-varying trajectory.
+    const fixed=normalizedJet(m,mt,mtt)
+    const spatial=normalizedJet(m,ms,new Vector3())
+    const total=normalizedJet(m,mt.add(ms),mtt.addScaledVector(mst,2))
     const contact=base.clone().applyQuaternion(q), normal=n.clone().applyQuaternion(q)
-    const lever=contact.clone().addScaledVector(normal,clearance), forward=dir.clone().applyQuaternion(q)
-    const relative=forward.clone().multiplyScalar(speed)
-    const drift=offset.clone().multiplyScalar(rate).addScaledVector(dn,clearance).applyQuaternion(q)
+    const liftNormal=fixed.n.applyQuaternion(q)
+    const lever=contact.clone().addScaledVector(liftNormal,clearance), forward=dir.clone().applyQuaternion(q)
+    const relative=dir.clone().multiplyScalar(speed).addScaledVector(spatial.dn,clearance).applyQuaternion(q)
+    const drift=offset.clone().multiplyScalar(rate).addScaledVector(fixed.dn,clearance).applyQuaternion(q)
     const surfaceVelocity=velocity(t).add(omega.clone().cross(contact))
       .addScaledVector(offset.clone().applyQuaternion(q),rate)
     const carrier=velocity(t).add(omega.clone().cross(lever)).add(drift)
-    // At constant material-coordinate rates, the two mixed derivatives
-    // include the deformation gradient as well as rigid Coriolis acceleration.
-    const [u,v]=frame.tangent(dir.clone().multiplyScalar(speed))
     const stretch=face.d1.clone().multiplyScalar(u).addScaledVector(face.d2,v)
       .multiplyScalar(rate).applyQuaternion(q)
-    const coriolis=omega.clone().cross(relative).add(stretch).multiplyScalar(2)
+    const mixed=total.ddn.clone().sub(fixed.ddn).sub(spatial.ddn).applyQuaternion(q)
+    const coriolis=omega.clone().cross(relative).add(stretch).multiplyScalar(2).addScaledVector(mixed,clearance)
     const inertial=a.clone().add(omega.clone().cross(omega.clone().cross(lever)))
       .addScaledVector(omega.clone().cross(drift),2)
-      .add(offset.multiplyScalar(second).addScaledVector(ddn,clearance).applyQuaternion(q)).add(coriolis)
+      .add(offset.multiplyScalar(second).addScaledVector(fixed.ddn,clearance)
+        .addScaledVector(spatial.ddn,clearance).applyQuaternion(q)).add(coriolis)
     return {
       tick:state.tick, face:state.face, owner:face.owner, position:point(origin(t).add(lever)),
-      contact:point(origin(t).add(contact)), normal:point(normal), forward:point(forward),
+      contact:point(origin(t).add(contact)), normal:point(normal), liftNormal:point(liftNormal), forward:point(forward),
       velocity:point(carrier.clone().add(relative)), relativeVelocity:point(relative),
       surfaceVelocity:point(surfaceVelocity), carrierVelocity:point(carrier),
       inertial:point(inertial), coriolis:point(coriolis),
@@ -293,7 +349,7 @@ export function createMotionAtlas(patches: readonly MotionPatch[], motion: Atlas
     return {reason:'CLEAR' as const,crossings,state:proposed.state}
   }
 
-  return Object.freeze({ revision, indices:Object.freeze(indices), vertices, sample, advance, step,
+  return Object.freeze({ revision, indices:Object.freeze(indices), vertices, locate, sample, advance, step,
     rest, distance:geometry.distance, sweep:geometry.sweep })
 }
 export type MotionAtlas = ReturnType<typeof createMotionAtlas>

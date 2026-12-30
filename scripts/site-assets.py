@@ -22,6 +22,7 @@ def copy(source, dest):
 copy(tgz, site / "vendor" / tgz.name)
 copy(root / "docs/START.md", site / "guide.md")
 copy(root / "docs/GEOMETRY.md", site / "GEOMETRY.md")
+copy(root / "docs/ADAPTIVE.md", site / "ADAPTIVE.md")
 readme = (root / "examples/lab/public/README.txt").read_text(encoding="utf8")
 (site / "README.txt").write_text(f"Jielliuq SDK {version}\n{readme}", encoding="utf8")
 guide = (site / "guide.md").read_text(encoding="utf8")

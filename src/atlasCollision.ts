@@ -50,24 +50,37 @@ export function atlasCollision(points: Vector3[], offsets: Vector3[], indices: n
     const p = (i:number) => points[ids[i]].clone().addScaledVector(offsets[ids[i]],wave)
     return new Triangle(p(0),p(1),p(2))
   }
-  function distance(p:Vec3, range:number, tick:number) {
+  function nearest(p:Vec3, range:number, tick:number) {
     if (!(Number.isFinite(range) && range>0) || !Number.isSafeInteger(tick) || tick<0 || tick>HZ*3600) {
       throw Error('INVALID_ATLAS_QUERY')
     }
     const center = k.local(vector(p),tick/HZ), wave = k.wave(tick/HZ), nearest = new Vector3()
-    let result = range
+    const contact = new Vector3()
+    let result = range, face = -1, ambiguous = false
     function query(cell:Cell) {
-      if (cell.box.distanceToPoint(center) > result) return
+      if (cell.box.distanceToPoint(center) > result + 1e-8) return
       if (cell.faces) {
         for (const i of cell.faces) {
           triangle(faces[i].ids,wave).closestPointToPoint(center,nearest)
-          result = Math.min(result,center.distanceTo(nearest))
+          const d = center.distanceTo(nearest)
+          if (d>range || d>result+1e-8) continue
+          if (face<0 || d<result-1e-8) {
+            contact.copy(nearest)
+            result=d
+            face=i
+            ambiguous=false
+          } else {
+            if (contact.distanceTo(nearest)>1e-7) ambiguous=true
+            result=Math.min(result,d)
+            if (i<face) { face=i; contact.copy(nearest) }
+          }
         }
       } else { query(cell.left!); query(cell.right!) }
     }
     query(root)
-    return result
+    return { distance:result, face, contact, ambiguous }
   }
+  const distance = (p:Vec3,range:number,tick:number) => nearest(p,range,tick).distance
 
   function sweep(a:Vec3,b:Vec3,radius:number,first:number,last:number): Witness {
     if (![first,last].every(Number.isSafeInteger) || first<0 || last>HZ*3600 || first>=last ||
@@ -128,5 +141,5 @@ export function atlasCollision(points: Vector3[], offsets: Vector3[], indices: n
     }
     return query(root)
   }
-  return { distance, sweep }
+  return { distance, nearest, sweep }
 }

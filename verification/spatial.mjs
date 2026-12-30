@@ -71,6 +71,25 @@ try{
  await page.getByText(/Heat 0.0730 m/).waitFor();
  assert.match(await $('#heat-result').innerText(),/Edges 0.8386 m/);
  await $('#close').click();
+ await $('#dynamis').click();
+ await page.waitForFunction(()=>new URLSearchParams(location.search).get('experiment')==='14');
+ await $('#single').click();
+ assert.match(await $('#motion-name').innerText(),/Span 1/);
+ await shot('dynamis');
+ for(const i of [15,16]){
+   await press('b');await $('[data-i="'+i+'"]').click();
+   await page.waitForFunction(n=>new URLSearchParams(location.search).get('experiment')===String(n),i);
+   assert.match(await $('#motion-values').innerText(),i===15?/Track/:/Stop/);
+   await $('#mode').click();
+   await page.waitForFunction(()=>new URLSearchParams(location.search).get('manual')==='1');
+   await $('#single').click();
+   assert.equal(await $('#message').innerText(),i===15?'HIT':'UNKNOWN');
+   assert.equal(await $('#clock').innerText(),'0.00 s');
+   await $('#mode').click();
+   await page.waitForFunction(()=>new URLSearchParams(location.search).get('manual')==='0');
+   await $('#single').click();
+   assert.equal(await $('#clock').innerText(),'0.01 s');
+ }
  await page.route('**/migration.json',r=>r.abort());
  await press('b');await $('[data-i="12"]').click();
  await page.getByText(/Load or verification failed/).waitFor();

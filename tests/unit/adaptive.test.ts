@@ -8,8 +8,7 @@ const base={tick:0,ticks:120,position:p(),velocity:p(0,0,-20),target:p(0,0,-20),
   radius:.2,maxAcceleration:32,allowBrake:false}
 const free:MotionGeometry={revision:'A',distance:()=>null,sweep:()=> 'CLEAR'}
 
-it('escapes a centred obstacle and rejoins a narrow slit that no constant lateral command can reach',async()=>{
-  for(const width of [1,3]){
+it.each([1,3])('escapes a centred %d m obstacle and rejoins a narrow slit that no constant lateral command can reach',async(width)=>{
     const world=await createRigidWorld([[0,-10,width],[-10.5,-19,20],[10.5,-19,20]].map(([x,z,w],i)=>({
       id:'wall'+i,revision:0,geometry:new BoxGeometry(w,20,.04),origin:p(x,0,z),obstacle:true})))
     const g=rigidGeometry(world,()=>true)
@@ -30,7 +29,6 @@ it('escapes a centred obstacle and rejoins a narrow slit that no constant latera
       expect(g.sweep(a,b,base.radius,i,i+1)).toBe('CLEAR')
     }
     expect(v.x).toBeCloseTo(0,9)
-  }
 })
 
 it('never exposes a partial suffix, and interruption does not alter the search',()=>{

@@ -6,6 +6,7 @@ const workspaceFile = path => new URL('../../' + path, import.meta.url);
 const previewFiles = new Map([
   ['/evidence/model.json', 'release/model.json'],
   ['/guide.md', 'docs/START.md'], ['/GEOMETRY.md', 'docs/GEOMETRY.md'],
+  ['/ADAPTIVE.md', 'docs/ADAPTIVE.md'],
   ['/' + vendor, 'release/jielliuq-' + version + '.tgz'],
   ...['three', 'minimal', 'agent'].map(name => ['/starters/' + name + '.zip', 'release/jielliuq-' + name + '-' + version + '.zip'])
 ]);

@@ -1,5 +1,11 @@
 # Jielliuq 界流
 
+## Dynamis 0.12.0
+
+[穿越潮汐桥](https://styayur.github.io/Jielliuq/?experiment=14&lang=zh)。
+按 **B** 体验回正双门或视野边界。参见[动态曲面](docs/GEOMETRY.md)和
+[自适应规划](docs/ADAPTIVE.md)了解适用范围与拒绝条件。
+
 ## Geodesia 0.11.0
 
 [越岭飞行](https://styayur.github.io/Jielliuq/?experiment=13&lang=zh)可切换前瞻与恒速模式，对照弯道负载。按 **I** 查看测地线实验。

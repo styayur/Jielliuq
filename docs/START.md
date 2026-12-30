@@ -1,3 +1,21 @@
+## Dynamis · 0.12.0
+
+Run `npm ci`, `npm run build`, `node examples/geometric/bridge.mjs` and
+`npm run lab` with Node 24.24, npm 11 and Python 3. Select **Dynamis** to
+ride a rotating, flexing bridge. Use **B** for **Split gates** and
+**Visibility limit**. Switch between Adaptive and Lattice to see the
+verified plan or the reason for refusal. Read the [atlas and collision
+limits](GEOMETRY.md) and [adaptive search guide](ADAPTIVE.md).
+
+使用 Node 24.24、npm 11 和 Python 3，依次执行上述命令。选择 **Dynamis**
+穿越旋转、形变的三段桥面。按 **B** 进入回正双门或视野边界，
+切换自适应与恒加速度模式。参见[曲面与碰撞](GEOMETRY.md)及
+[自适应规划](ADAPTIVE.md)。
+
+Install `npm install ./jielliuq-0.12.0.tgz` from the
+[release archives](https://github.com/styayur/Jielliuq/releases).
+历史录像和世界身份继续搭配录制时的 SDK。
+
 ## Geodesia · 0.11.0
 
 Use Node 24.24, npm 11 and Python 3. Run `npm ci`, `npm run build` and
