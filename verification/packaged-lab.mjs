@@ -15,12 +15,12 @@ const server = await preview({
 try {
   const url = 'http://127.0.0.1:' + server.httpServer.address().port;
   const { version } = JSON.parse(await readFile('package.json', 'utf8'));
-  for (const path of ['README.txt', 'guide.md', 'llms.txt', 'GEOMETRY.md']) {
+  for (const path of ['README.txt', 'guide.md', 'llms.txt', 'GEOMETRY.md', 'ADAPTIVE.md']) {
     const response = await fetch(url + '/' + path);
     assert.equal(response.status, 200, path);
     const body = (await response.text()).replaceAll('\r\n', '\n');
-    if (path === 'GEOMETRY.md') {
-      assert.equal(body, (await readFile('docs/GEOMETRY.md', 'utf8')).replaceAll('\r\n', '\n'));
+    if (path === 'GEOMETRY.md' || path === 'ADAPTIVE.md') {
+      assert.equal(body, (await readFile('docs/' + path, 'utf8')).replaceAll('\r\n', '\n'));
     } else {
       assert.ok(body.split('\n')[0].includes(version), path + ' has a stale SDK version');
       assert.ok(body.includes('GEOMETRY.md'), path + ' must link the geometry guide');

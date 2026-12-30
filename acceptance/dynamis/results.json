@@ -1,0 +1,75 @@
+{
+  "scripts": [
+    "node experiments/adaptive-gate.mjs",
+    "node verification/scenarios.mjs"
+  ],
+  "originalSources": "verification/dynamis-source.json",
+  "gate": {
+    "node": "v24.24.0",
+    "hz": 120,
+    "cases": 72,
+    "priorTracks": 50,
+    "certifiedTracks": 50,
+    "certifiedBrakes": 19,
+    "unresolved": 0,
+    "refused": 3,
+    "clearAt32Sweeps": 68,
+    "sweepsMedianP95": [
+      260,
+      324
+    ],
+    "msMedianP95": [
+      32.654779999999846,
+      160.6540890000001
+    ],
+    "counterexamples": [
+      {
+        "width": 12,
+        "spin": 0.9,
+        "speed": 5,
+        "offset": -0.4,
+        "prior": "HIT",
+        "action": "refuse",
+        "sweeps": 332
+      },
+      {
+        "width": 12,
+        "spin": 0.9,
+        "speed": 5,
+        "offset": 0,
+        "prior": "HIT",
+        "action": "refuse",
+        "sweeps": 324
+      },
+      {
+        "width": 12,
+        "spin": 0.9,
+        "speed": 5,
+        "offset": 1.2,
+        "prior": "HIT",
+        "action": "refuse",
+        "sweeps": 333
+      }
+    ]
+  },
+  "lab": {
+    "bridge": {
+      "exitTick": 711,
+      "hingesCrossed": 141,
+      "patches": 3
+    },
+    "splitGates": {
+      "lattice": "HIT",
+      "adaptive": "TRACK",
+      "zFinal": -99.99999999999987,
+      "durationTicks": 120
+    },
+    "visibilityLimit": {
+      "lattice": "UNKNOWN",
+      "adaptive": "BRAKE",
+      "zFinal": -30.833333333333385,
+      "durationTicks": 120,
+      "coverageEnds": -45
+    }
+  }
+}

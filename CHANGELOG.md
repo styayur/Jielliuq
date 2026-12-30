@@ -1,3 +1,13 @@
+## 0.12.0 · Dynamis
+
+Cross moving chart seams with a material cursor. Account for rotating,
+accelerating and harmonically flexing geometry. Search interrupted control
+sequences and check uncertainty-inflated chords. The Lab adds Tidal bridge,
+Split gates and Visibility limit. Replay older flights on their original SDK.
+
+材料游标跨越运动网格接缝，求解旋转、加速和正弦形变。自适应搜索支持分步执行、
+误差裕量和可验证制停。实验室新增潮汐桥、回正双门和视野边界。历史回放沿用原引擎。
+
 ## 0.11.0 · Geodesia
 
 Plan a surface route with curvature, attitude and smoothed speed limits. Fit

@@ -1,5 +1,11 @@
 # Jielliuq 界流
 
+## Dynamis 0.12.0
+
+[Cross the tidal bridge](https://styayur.github.io/Jielliuq/?experiment=14&lang=en).
+Press **B** to try Split gates or Visibility limit. [Moving surfaces](docs/GEOMETRY.md)
+and [adaptive control](docs/ADAPTIVE.md) describe the supported motions and refusal cases.
+
 ## Geodesia 0.11.0
 
 [Fly the ridge](https://styayur.github.io/Jielliuq/?experiment=13&lang=en).

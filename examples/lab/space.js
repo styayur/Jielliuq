@@ -86,7 +86,27 @@ export function space(canvas){
         const ring=b.id.startsWith('arch');
         o=mesh(scene,b.geometry,ring?0xff9c49:b.obstacle?0xd45437:(i%3===0?0x63bbae:0x9cddd2));
         if(b.trim)mesh(o,b.trim,0xfff5bd);
-        if(b.geometry.type==='BoxGeometry'&&!b.obstacle){
+        if(b.marker){
+          o.position.copy(b.origin);
+          o.material.color.set(0xff8b3d);
+          o.material.transparent=true;
+          o.material.opacity=.48;
+          o.material.depthWrite=false;
+        }
+        if(b.update){
+          const segments=new T.BufferGeometry();
+          segments.setAttribute('position',b.geometry.getAttribute('position'));
+          const lines=[];
+          for(let k=0;k<segments.attributes.position.count;k+=2){
+            if(k%4===0)lines.push(k,k+1);
+            if(k>0)lines.push(k-2,k,k-1,k+1);
+          }
+          segments.setIndex(lines);
+          const stripe=new T.LineSegments(segments,new T.LineBasicMaterial({color:0xfff8d6,transparent:true,opacity:.85}));
+          stripe.frustumCulled=false;
+          o.add(stripe);
+        }
+        if(b.geometry.type==='BoxGeometry'&&!b.obstacle&&!b.marker){
           const {width,depth}=b.geometry.parameters;
           for(const sign of [-1,1]){
             const stripe=mesh(o,new T.BoxGeometry(.33,.03,depth),0xfff2c1,sign*(width/2-.7),1,0);
@@ -99,6 +119,8 @@ export function space(canvas){
         }
         map.set(b,o);
       }
+      if(b.marker)continue;
+      b.update?.(Math.round(t*120));
       const pose=session.world?.pose(b.id,t);
       if(pose){o.position.copy(pose.origin);o.quaternion.copy(pose.quaternion)}
       o.visible=!session.world||!!pose&&pose.revision===b.revision;
@@ -126,10 +148,13 @@ export function space(canvas){
         floorShadow.scale.set(1.55,1.05,1);
       }
       normal(details&&c?[c.point,vec(c.point).addScaledVector(c.normal,9)]:[]);
-      forecast(details?[p,...(s.receipt()?.trajectory??[])]:[]);
-      const target=p.clone().addScaledVector(vel.clone().normalize(),camera.aspect<.85?7:10);
+      forecast(s.plans ? s.plans.adaptive.trajectory.slice(state.tick) :
+        details?[p,...(s.receipt()?.trajectory??[])]:[]);
+      const target=s.plans?p.clone().add(new T.Vector3(0,0,-14)):
+        p.clone().addScaledVector(vel.clone().normalize(),camera.aspect<.85?7:10);
       if(fresh){
-        camera.position.copy(p).add(new T.Vector3(camera.aspect<.85?5:s.plan?8:15,12,vel.z>0?-25:25));
+        camera.position.copy(p).add(s.plans?new T.Vector3(0,21,26):
+          new T.Vector3(camera.aspect<.85?5:s.plan?8:15,12,vel.z>0?-25:25));
         fresh=false;
       }else camera.position.add(target.clone().sub(orbit.target));
       following=true;orbit.target.copy(target);orbit.update();following=false;sky.position.set(p.x,0,p.z);
