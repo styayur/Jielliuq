@@ -1,14 +1,20 @@
-## Geometric Intelligence · 0.10.0
+## Geodesia · 0.11.0
 
-Run `npm ci`, `npm run build`, then `node examples/geometric/node.mjs` or
-`npx vite examples/geometric`. The example uses a finite moving obstacle,
-a known exterior spawn and a 120 Hz clock. See [coordinates, bounds and
-replay](GEOMETRY.md). Release status and distribution hashes are published on [GitHub](https://github.com/styayur/Jielliuq/releases). Keep 0.7.0 recordings
-with their original runtime.
+Use Node 24.24, npm 11 and Python 3. Run `npm ci`, `npm run build` and
+`node examples/geometric/ridge.mjs`. Start the Lab with `npm run lab` and choose
+**Geodesia**. Play once in Preview, then press **Preview** to restart at fixed
+speed. The line plots the speed plan against distance. Use **◎** for the actual
+speed and prediction. Open **I → Geodesic experiment** to solve the cylinder
+example in a worker. See [Geometry](GEOMETRY.md) for equations and limits.
 
-在源码目录依次执行 `npm ci`、`npm run build`，用 `node examples/geometric/node.mjs`
-或 `npx vite examples/geometric` 查看移动障碍物绕行与逐步回放。[几何约定与边界](GEOMETRY.md)
-说明距离估计、覆盖条件与时间步。旧录像保留原始运行时。
+在 Node 24.24、npm 11 和 Python 3 环境中运行上述命令。打开实验室，点选
+**Geodesia** 后播放。曲线展示沿程建议速度。点击 **前瞻** 以恒速重置并对照，
+用 **◎** 查看实际速度与预测线，**I → 测地线实验** 可在本机求解圆柱片。
+[几何说明](GEOMETRY.md) 包含运动边界和公式。
+
+Install the versioned SDK with `npm install ./jielliuq-0.11.0.tgz`. Keep the
+matching SDK for archived replays. 历史回放请搭配原始运行时。
+[Releases · 发行记录](https://github.com/styayur/Jielliuq/releases)
 
 ## Kinematogenesis 0.7.0
 
