@@ -8,7 +8,7 @@
     "transformSha256": "ccc7977ae7987f37c2235e57c320a5142d6b58413825b6457a4a1c9fe469ac1c",
     "spawnSha256": "b2e1558da45d8db70af25fb0ef8d35f97d21c816c1a1e46a83411f3d1180444c"
   },
-  "source": "57cb7271e65005b305f0b0062be959b30dffdfb3f3a8d088e20f1495adc5e151",
+  "source": "181e1562bdf255486804d6356372825402822ce34c71e139b7b2e95ab7f145d8",
   "version": "0.12.0",
   "profile": "stock",
   "fixedHz": 120,
@@ -115,5 +115,5 @@
   "finalPhase": "FLIGHT",
   "minSampledHullClearanceM": 2.9584307712798674,
   "disposed": 1,
-  "replaySha256": "265285e155ba0dd17dcccfea746f3cfb45c84559654c6d87dfcd3674a1d94dab"
+  "replaySha256": "cb5ba41c275f60998ccf541c99c0da8011698cc7cc3fef17bb38664159f29cd6"
 }

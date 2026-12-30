@@ -138,3 +138,15 @@ it('inverts a moving contact to its rest chart and abstains on two equidistant l
   expect(layers.distance(p(0,2,-2),5,0)).toBeCloseTo(2)
   expect(layers.locate(p(0,2,-2),5,0)).toBeNull()
 })
+
+it('keeps a grazing shell sweep undecided and rejects coercible nonnumeric radii',()=>{
+  const atlas=createMotionAtlas([patch('deck',0)], {revision:'flat'})
+  const a=p(0,.35,-1), b=p(.2,.35,-1)
+  expect(atlas.sweep(a,b,.5,0,1)).toBe('HIT')
+  expect(atlas.sweep(a,b,.35,0,1)).toBe('UNKNOWN')
+  expect(atlas.sweep(a,b,.3,0,1)).toBe('CLEAR')
+  // A JS form value would concatenate the chord margin and shrink the swept box.
+  for (const r of ['0.5',[.5],true,NaN,Infinity,-.5,0,101]) {
+    expect(()=>atlas.sweep(a,b,r as number,0,1)).toThrow('INVALID_ATLAS_SWEEP')
+  }
+})

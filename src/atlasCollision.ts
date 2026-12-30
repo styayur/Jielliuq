@@ -84,7 +84,7 @@ export function atlasCollision(points: Vector3[], offsets: Vector3[], indices: n
 
   function sweep(a:Vec3,b:Vec3,radius:number,first:number,last:number): Witness {
     if (![first,last].every(Number.isSafeInteger) || first<0 || last>HZ*3600 || first>=last ||
-        !(radius>0 && radius<=100)) throw Error('INVALID_ATLAS_SWEEP')
+        !(Number.isFinite(radius) && radius>0 && radius<=100)) throw Error('INVALID_ATLAS_SWEEP')
     const start = vector(a), finish = vector(b), t = first/HZ, u = last/HZ
     const velocity = finish.clone().sub(start).divideScalar(u-t)
     // Bound q'' of the moving centre in the local chart. The rotation is

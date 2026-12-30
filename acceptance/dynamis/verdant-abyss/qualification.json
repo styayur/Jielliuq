@@ -10,12 +10,12 @@
     "spawnSha256": "4b58606ef783fde0e2fb21812feb2fc04d9ddee01ef370812715361ebc48569c"
   },
   "version": "0.12.0",
-  "source": "57cb7271e65005b305f0b0062be959b30dffdfb3f3a8d088e20f1495adc5e151",
+  "source": "181e1562bdf255486804d6356372825402822ce34c71e139b7b2e95ab7f145d8",
   "profile": "stock",
   "fixedHz": 120,
   "bodyRadius": 3.2,
   "capabilities": [
     "static-surface"
   ],
-  "replaySha256": "2e868dd7fd666c33f776a3147d8e1dad2ed07ddd61f3d911e168a0db4f07be96"
+  "replaySha256": "ccda301bee2408eb5d96ae6bdad9ba8dfe44fea293a360abd16c91bac5b0aef0"
 }
