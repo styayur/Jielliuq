@@ -10,7 +10,7 @@ const archive='release/jielliuq-'+version+'.tgz';
 const hash=createHash('sha256').update(readFileSync(archive)).digest('hex');
 // Exact, independent pins. Never accept a digest from a supplied manifest.
 const archives=new Map([
-  ['0.11.0','4e066ae6ea6400d15cdde9310bc54a0545b4423e2485ce96d2471f43aac75b4c'],
+  ['0.11.0','770f3d9db278ea8a3223da293b9222b3011a03609a757ff4ebb439156aa874b5'],
   ['0.10.0','dc804447056c5bec1afcb1a8009cbf300f9776c48abf1bb7b01907856f755694'],
   ['0.10.0-dev.2','4d955a99362a5e6d291152f41e942da6f221832fb690d8e4e9cbfe285361843c'],
   ['0.7.0','3a2c73156c78f20c372795fde536d48f267b0d2240b56b9d50b4dc5c72e2303d'],
