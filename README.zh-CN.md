@@ -1,19 +1,16 @@
 # Jielliuq 界流
 
-[0.10 SDK 指南](docs/START.md)提供实验性曲面查询、有限时域预测和独立的移动障碍物示例。
-历史录像请使用录制时对应的引擎。
-
-## 运动创生 0.7.0
-
-在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
-B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](docs/RIGID.md)。
-保留静态入口和旧构建器。从 [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0) 下载后运行 `npm install ./jielliuq-0.7.0.tgz`。在集成版 Skimmer 中使用 `?motion=kinematogenesis&region=migration` 进入迁移平台。默认世界保持原求解器，历史记录按对应版本重放。
-
-用于静态三角网格的 120 Hz 贴面飞行内核。在 Node.js 中推进模拟，或在浏览器中导入 GLB、调整参数并试飞。
+界流以 120 Hz 模拟贴面飞行，支持静态网格、分块加载的世界和刚体表面。在 Node.js 中推进模拟，或在浏览器中导入 GLB、调整参数并试飞。
 
 [直接飞行](https://styayur.github.io/Jielliuq/) · [在线构建器](https://styayur.github.io/Jielliuq/?view=builder) · [开发指南](docs/START.md) · [Agent 实验](https://styayur.github.io/Jielliuq/?view=agent) · [English](README.md)
 
 构建器可导入静态 GLB，调整机体参数，试飞后导出配置或带模型的完整 Vite 工程。飞行中按 I 打开诊断。也可试玩采用宿主原有输入与镜头的 [Skimmer 拱廊](https://styayur.github.io/Jielliuq/skimmer/?course=gallery) 或 [螺旋曲面](https://styayur.github.io/Jielliuq/skimmer/?course=helix)。
+
+## SDK 0.10.0
+
+从 [v0.10.0](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0) 下载 `jielliuq-0.10.0.tgz`，把它放在项目根目录，运行 `npm install ./jielliuq-0.10.0.tgz`。
+
+曲面查询和有限时域预测仍属实验功能。[SDK 指南](docs/START.md)介绍了移动障碍物示例。接入前请阅读[几何与回放限制](docs/GEOMETRY.md)。回放历史录像时，使用录制时的引擎。
 
 ## 在本地启动
 
@@ -22,18 +19,27 @@ B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面�
 ```sh
 npm ci
 npm run build
+node examples/geometric/node.mjs
 npm test
 npm run agent
 npm run lab
 ```
 
-执行 `npm run build:lab` 在 modelscope-upload 生成静态 Lab。独立项目可下载[归档](https://github.com/styayur/Jielliuq/releases/tag/v0.6.0)后运行 `npm install ./jielliuq-0.6.0.tgz`。Skimmer 常规版保留原准入。独立试验版在原始 S 曲线失去支撑后、第二次 LB 前已恢复自由飞行。
+运行 `npm run build:lab` 可将静态实验场生成到 `modelscope-upload` 目录。
+
+## 运动创生 0.7.0
+
+以下命令适用于 0.7.0 源码。在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
+B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](docs/RIGID.md)。
+保留静态入口和旧构建器。从 [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0) 下载后运行 `npm install ./jielliuq-0.7.0.tgz`。在集成版 Skimmer 中使用 `?motion=kinematogenesis&region=migration` 进入迁移平台。默认世界保持原求解器，历史记录按对应版本重放。
 
 ## 流式静态世界 · 0.6.0 Morphogenesis
 
 发行包、导出 VERSION 和回放版本统一为 0.6.0。使用[独立生成的记录](acceptance/stable)。RC.1 与 [RC.2 文档重打包](acceptance/morphogenesis-rc2) 的旧回放应由原归档验证，不能直接改写版本。
 
-新 API `advanceStreamMotion` 供能同步提供分块碰撞的宿主使用。它要求 120 Hz、3.2 米机体半径、右手 Y 向上米制坐标。宿主负责时钟、装载、覆盖判断、护盾和碰撞后果。可从包根导入 `STREAM_MOTION` 查询参数。
+下载 [v0.6.0 归档](https://github.com/styayur/Jielliuq/releases/tag/v0.6.0)后运行 `npm install ./jielliuq-0.6.0.tgz`。Skimmer 常规版保留原准入。独立试验版在原始 S 曲线失去支撑后、第二次 LB 前已恢复自由飞行。
+
+这版的 `advanceStreamMotion` 供能同步提供分块碰撞的宿主使用。它要求 120 Hz、3.2 米机体半径、右手 Y 向上米制坐标。宿主负责时钟、装载、覆盖判断、护盾和碰撞后果。可从包根导入 `STREAM_MOTION` 查询参数。
 
 ```js
 import { advanceStreamMotion } from 'jielliuq'
