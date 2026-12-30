@@ -1,0 +1,95 @@
+{
+  "name": "Jielliuq",
+  "version": "0.11.0",
+  "sourceCommit": "a2d9eb0f73b909858edd257b03fe08afc692e17d",
+  "source": "041b33439fbeb6396392875d6851c0e4b364404388b05c19462c5ef24ff03e6f",
+  "archive": "jielliuq-0.11.0.tgz",
+  "archiveSha256": "770f3d9db278ea8a3223da293b9222b3011a03609a757ff4ebb439156aa874b5",
+  "worldSha256": "705b2cf52ab2dfc0c37f551abbe9aaa63c7262496ddbc106fec0682c6c9a22c9",
+  "release": "https://github.com/styayur/Jielliuq/releases/tag/v0.11.0",
+  "legacyGalleryDemo": "Skimmer 0.11.0 / Jielliuq 0.3.0 (historical)",
+  "tag": "v0.11.0",
+  "channel": "stable",
+  "codename": "Geodesia",
+  "license": "AGPL-3.0-only",
+  "previousStable": "v0.10.0",
+  "laboratory": {
+    "url": "https://styayur.github.io/Jielliuq/",
+    "commit": "574385515105a2359d5ec772eb72bf5e4c24f58e",
+    "prior": "a162f19586ec22a91d7bda9ebace5e776e75f49b",
+    "preserved": [
+      "archive/0.10.0/",
+      "skimmer/"
+    ]
+  },
+  "ci": {
+    "pr": 24,
+    "main": "52794241456",
+    "provenance": "52794722336",
+    "workflow": "styayur/Jielliuq/.github/workflows/verify.yml@refs/tags/v0.11.0"
+  },
+  "flightStepP95": -5.465747230386608,
+  "flightStepP95Unit": "percent change of paired medians",
+  "physicalMobile": "NOT_VERIFIED",
+  "physicalGamepad": "NOT_VERIFIED",
+  "physicalGPU": "NOT_VERIFIED",
+  "humanFlightEvaluation": "NOT_VERIFIED",
+  "checksums": "SHA256SUMS.txt",
+  "assets": [
+    {
+      "name": "Jielliuq-v0.11.0-Lab.zip",
+      "bytes": 1910675,
+      "sha256": "b067f9fe1d035fb739db6ba764eb02e2d655895b9d201ab64e60f21406c5046c"
+    },
+    {
+      "name": "Jielliuq-v0.11.0-evidence.zip",
+      "bytes": 1007575,
+      "sha256": "ba3ccb34bc0a7bab7ae7bdfbd60cc0d0fdf4cdad57b8987c70cd60a0618d2371"
+    },
+    {
+      "name": "Jielliuq-v0.11.0-source.zip",
+      "bytes": 2855568,
+      "sha256": "14ae4e03fd31efae430a5ebe2d1bc7ea5cdb0c4b544fbc126a3d90643ababb73"
+    },
+    {
+      "name": "jielliuq-0.11.0.tgz",
+      "bytes": 167172,
+      "sha256": "770f3d9db278ea8a3223da293b9222b3011a03609a757ff4ebb439156aa874b5"
+    },
+    {
+      "name": "jielliuq-adapter-0.11.0.zip",
+      "bytes": 186191,
+      "sha256": "25bf35161995dbb791ec3e8d1a38cf792aca33fa0024e57cb9dd0cb28a3fb46f"
+    },
+    {
+      "name": "jielliuq-agent-0.11.0.zip",
+      "bytes": 200778,
+      "sha256": "19f8442e1147c78054140ec208a9c6dc25be80bb4ce1ff28a182548cfafe7543"
+    },
+    {
+      "name": "jielliuq-dynamic-0.11.0.zip",
+      "bytes": 186243,
+      "sha256": "4d8c6bde8ba7fddb2507cbeca3d32a5535d955608fad82616e5ecf57b33ab902"
+    },
+    {
+      "name": "jielliuq-minimal-0.11.0.zip",
+      "bytes": 185513,
+      "sha256": "12a7cec09ce32c4a3f9334b5fc9bf8db61a76706dbe3dfcb6fc46293a5e10dfe"
+    },
+    {
+      "name": "jielliuq-pilot-0.11.0.zip",
+      "bytes": 186489,
+      "sha256": "43029d9638d11ac252011a66ae950eb44db5f3ea8dc776f5fbfe3c079a2ae10a"
+    },
+    {
+      "name": "jielliuq-three-0.11.0.zip",
+      "bytes": 203957,
+      "sha256": "5384c0741eb7a38abdbe5d0d0544d6c74b5d7c5dc6895c63c579e74a17c59de0"
+    },
+    {
+      "name": "jielliuq-v2w-0.11.0.zip",
+      "bytes": 224408,
+      "sha256": "082c12b543c0089c15af7dfca17a77f3675c5b208fc2f9ca8a1932e9157239d6"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+b067f9fe1d035fb739db6ba764eb02e2d655895b9d201ab64e60f21406c5046c  Jielliuq-v0.11.0-Lab.zip
+ba3ccb34bc0a7bab7ae7bdfbd60cc0d0fdf4cdad57b8987c70cd60a0618d2371  Jielliuq-v0.11.0-evidence.zip
+14ae4e03fd31efae430a5ebe2d1bc7ea5cdb0c4b544fbc126a3d90643ababb73  Jielliuq-v0.11.0-source.zip
+770f3d9db278ea8a3223da293b9222b3011a03609a757ff4ebb439156aa874b5  jielliuq-0.11.0.tgz
+25bf35161995dbb791ec3e8d1a38cf792aca33fa0024e57cb9dd0cb28a3fb46f  jielliuq-adapter-0.11.0.zip
+19f8442e1147c78054140ec208a9c6dc25be80bb4ce1ff28a182548cfafe7543  jielliuq-agent-0.11.0.zip
+4d8c6bde8ba7fddb2507cbeca3d32a5535d955608fad82616e5ecf57b33ab902  jielliuq-dynamic-0.11.0.zip
+12a7cec09ce32c4a3f9334b5fc9bf8db61a76706dbe3dfcb6fc46293a5e10dfe  jielliuq-minimal-0.11.0.zip
+43029d9638d11ac252011a66ae950eb44db5f3ea8dc776f5fbfe3c079a2ae10a  jielliuq-pilot-0.11.0.zip
+5384c0741eb7a38abdbe5d0d0544d6c74b5d7c5dc6895c63c579e74a17c59de0  jielliuq-three-0.11.0.zip
+082c12b543c0089c15af7dfca17a77f3675c5b208fc2f9ca8a1932e9157239d6  jielliuq-v2w-0.11.0.zip
+13e1388c976a3a0ae5122913874aff3ecee3ad2d0130e3babead0a0bfc73d03f  release-manifest.json
