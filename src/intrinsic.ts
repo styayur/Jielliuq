@@ -3,7 +3,7 @@ import type { Vec3 } from './core/math.js'
 import type { SurfaceKnot } from './geodesia.js'
 import { vector, point } from './rigid.js'
 
-interface TraceLimits { maxBend?: number; maxCrossings?: number }
+export interface TraceLimits { maxBend?: number; maxCrossings?: number }
 
 type Stop = 'DONE' | 'BOUNDARY' | 'VERTEX' | 'CREASE' | 'LIMIT'
 interface Edge {

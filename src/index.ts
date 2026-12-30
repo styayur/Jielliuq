@@ -22,3 +22,5 @@ export * from './driver.js';
 export * from './geodesia.js';
 export * from './heat.js';
 export * from './transfer.js';
+export * from './adaptive.js';
+export * from './atlas.js';
