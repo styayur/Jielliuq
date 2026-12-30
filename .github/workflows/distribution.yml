@@ -1,0 +1,130 @@
+name: Ship and check a verified Lab
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [check, publish]
+        required: true
+      tag:
+        description: Existing stable tag with a successful Verify provenance run
+        type: string
+        required: true
+      packet:
+        description: Full SHA of the companion archives and checksums, required to publish
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency: lab-distribution
+env:
+  TAG: ${{ inputs.tag }}
+  PACKET: ${{ inputs.packet }}
+jobs:
+  publish:
+    if: github.repository_id == '1477891960' && github.ref == 'refs/heads/main' && inputs.operation == 'publish'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check the target and immutable companion packet
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$PACKET" =~ ^[a-f0-9]{40}$ ]]
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.packet }}
+          persist-credentials: false
+          path: packet
+      - name: Match the tag, checks, attested archives and current stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          repo="$GITHUB_REPOSITORY"
+          version="${TAG#v}"
+          manifest=packet/release-manifest.json
+          sha=$(gh api "repos/$repo/commits/$TAG" --jq .sha)
+          prior=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+          gh api "repos/$repo/compare/$sha...main" --jq .status | grep -Ex 'ahead|identical'
+          [[ "$(printf '%s\n' "$prior" "$TAG" | sort -V | tail -1)" = "$TAG" && "$prior" != "$TAG" ]]
+          jq -e --arg tag "$TAG" --arg sha "$sha" --arg prior "$prior" '
+            .tag==$tag and .previousStable==$prior and .sourceCommit==$sha and .channel=="stable"' "$manifest"
+          for stage in main provenance; do
+            run=$(jq -r ".ci.$stage" "$manifest")
+            [[ "$run" =~ ^[0-9]+$ ]]
+            ref=main
+            if [ "$stage" = provenance ]; then ref="$TAG"; fi
+            gh api "repos/$repo/actions/runs/$run" | jq -e --arg sha "$sha" --arg ref "$ref" '
+              .path==".github/workflows/verify.yml" and .head_branch==$ref and
+              .head_sha==$sha and .conclusion=="success" and (.event=="push" or .event=="workflow_dispatch")'
+          done
+          gh api "repos/$repo/actions/runs/$run/jobs" | jq -e 'any(.jobs[]; .name=="provenance" and .conclusion=="success")'
+          attempt=$(gh api "repos/$repo/actions/runs/$run" --jq .run_attempt)
+          gh run download "$run" -R "$repo" -n "sdk-candidate-$run-$attempt" -D signed
+          (cd signed && sha256sum --strict -c SHA256SUMS.txt)
+          mkdir publish
+          cp "signed/jielliuq-$version.tgz" signed/jielliuq-{agent,adapter,dynamic,minimal,pilot,three,v2w}-"$version.zip" publish/
+          cp packet/Jielliuq-"$TAG"-{Lab,source,evidence}.zip packet/{release-manifest.json,SHA256SUMS.txt} publish/
+          (
+            cd publish
+            sha256sum -- * | grep -v '  SHA256SUMS.txt$' | diff -u SHA256SUMS.txt -
+            unzip -p "Jielliuq-$TAG-Lab.zip" "vendor/jielliuq-$version.tgz" | cmp - "jielliuq-$version.tgz"
+            for kind in agent adapter dynamic minimal pilot three v2w; do
+              unzip -p "Jielliuq-$TAG-Lab.zip" "starters/$kind.zip" | cmp - "jielliuq-$kind-$version.zip"
+            done
+          )
+          gh release create "$TAG" -R "$repo" --verify-tag --latest --target "$sha" \
+            --title "Jielliuq $TAG — $(jq -r .codename "$manifest")" --notes-file packet/notes.md publish/*
+  check:
+    if: github.repository_id == '1477891960' && github.ref == 'refs/heads/main' && inputs.operation == 'check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Select the published version
+        run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Download every file without authentication and compare the public Lab
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          site="https://styayur.github.io/Jielliuq"
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
+          fetch() { curl --fail --silent --show-error --location --retry 3 --proto '=https' "$1"; }
+          mkdir -p release/live
+          cd release/live
+          fetch "$base/SHA256SUMS.txt" > SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" -eq 12
+          while read -r hash file; do
+            [[ "$file" =~ ^[a-zA-Z0-9_-]+[a-zA-Z0-9._-]*$ ]]
+            fetch "$base/$file" > "$file"
+          done < SHA256SUMS.txt
+          sha256sum --strict -c SHA256SUMS.txt
+          sha=$(git rev-parse HEAD)
+          jq -e --arg sha "$sha" '.sourceCommit==$sha' release-manifest.json
+          fetch "$site/release.json?rev=$sha" | jq -e --arg sha "$sha" '.sourceCommit==$sha'
+          fetch "$site/source.html?rev=$sha" | grep -F "$sha"
+          fetch "$site/?rev=$sha" | grep -F './source.html'
+          prior=$(jq -r .previousStable release-manifest.json)
+          fetch "$site/archive/${prior#v}/release.json" | jq -e --arg v "${prior#v}" '.version==$v'
+          unzip -q "Jielliuq-$TAG-Lab.zip" -d standalone
+          cd standalone
+          while read -r file; do
+            fetch "$site/${file#./}?rev=$sha" | cmp - "$file"
+          done < <(find . -type f ! -name index.html | sort)
+      - name: Fly, edit, export, reimport and trace the deployed surface
+        run: |
+          npm ci
+          npm run build
+          export CHROME_BIN="$(command -v google-chrome)"
+          node verification/spatial.mjs https://styayur.github.io/Jielliuq
+          node verification/lab.mjs 'https://styayur.github.io/Jielliuq/?view=flight' release/live-browser
