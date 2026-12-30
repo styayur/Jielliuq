@@ -1,3 +1,21 @@
+## Geodesia · 0.11.0
+
+Use Node 24.24, npm 11 and Python 3. Run `npm ci`, `npm run build` and
+`node examples/geometric/ridge.mjs`. Start the Lab with `npm run lab` and choose
+**Geodesia**. Play once in Preview, then press **Preview** to restart at fixed
+speed. The line plots the speed plan against distance. Use **◎** for the actual
+speed and prediction. Open **I → Geodesic experiment** to solve the cylinder
+example in a worker. See [Geometry](GEOMETRY.md) for equations and limits.
+
+在 Node 24.24、npm 11 和 Python 3 环境中运行上述命令。打开实验室，点选
+**Geodesia** 后播放。曲线展示沿程建议速度。点击 **前瞻** 以恒速重置并对照，
+用 **◎** 查看实际速度与预测线，**I → 测地线实验** 可在本机求解圆柱片。
+[几何说明](GEOMETRY.md) 包含运动边界和公式。
+
+Install the versioned SDK with `npm install ./jielliuq-0.11.0.tgz`. Keep the
+matching SDK for archived replays. 历史回放请搭配原始运行时。
+[Releases · 发行记录](https://github.com/styayur/Jielliuq/releases)
+
 ## Geometric Intelligence · 0.10.0
 
 Run `npm ci`, `npm run build`, then `node examples/geometric/node.mjs` or

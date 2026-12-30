@@ -21,7 +21,15 @@ document.title=t('界流 · 空间运动实验室','Jielliuq · Spatial Motion L
 $('#app').innerHTML=`
 <canvas tabindex="0"></canvas>
 <div class="brand"><svg width="33" height="29" viewBox="0 0 33 29" aria-hidden="true"><path fill="#104b4a" d="M1 24 13 4h6L7 24zm10 0L23 4h8L19 24z"/></svg><b>Jielliuq</b></div>
-<div class="tools"><button id="library" aria-keyshortcuts="B">B</button><button id="edit" aria-keyshortcuts="X">X</button><button id="info" aria-keyshortcuts="I"><i>i</i></button></div>
+<div class="tools"><button id="geodesia">Geodesia</button><button id="library" aria-keyshortcuts="B">B</button><button id="edit" aria-keyshortcuts="X">X</button><button id="info" aria-keyshortcuts="I"><i>i</i></button></div>
+<aside id="pace" hidden>
+  <div class="scale"><b id="pace-label"></b><span id="pace-value"></span></div>
+  <svg viewBox="0 0 288 48" aria-hidden="true">
+    <path id="pace-curve" stroke="#146762" stroke-width="2" fill="none"/>
+    <path id="pace-now" d="M0 0V48" stroke="#d34c23" stroke-width="2"/>
+  </svg>
+  <div class="scale"><span id="load-label"></span><b id="load-value"></b></div>
+</aside>
 <div id="readout" hidden></div><div id="message" role="status"></div>
 <div class="dock"><div class="caption"><span id="scene"></span><span id="clock"></span></div>
 <div class="bar"><button id="run"></button><button id="single">▸│</button><button id="reset">↺</button><button id="rate">1×</button><button id="mode"></button><button id="diag">◎</button></div>
@@ -53,6 +61,19 @@ const render=()=>{
   $('#readout').textContent=[line,t('最近物体 · 净空 · 速度','Nearest · gap · speed'),surface,
     t('支撑','Support')+'   '+(c?.id||'—'),out?.reason||'',
     ...(out?.events??[]),out?.risk?'TTC ≈ '+(out.risk.estimate-(state.tick-1)/120).toFixed(3)+' s':''].filter(Boolean).join('\n');
+  $('#pace').hidden=id!==13;
+  if(id===13){
+    const row=state,limit=session.limits.maxNormalAcceleration;
+    const distance=row.distance??(row.phase==='CAPTURE'?0:session.plan.length);
+    $('#pace-label').textContent=t('建议速度','Planned speed');
+    $('#pace-value').textContent=(row.reference??speed).toFixed(1)+' m/s';
+    $('#pace-now').setAttribute('transform','translate('+288*distance/session.plan.length+' 0)');
+    $('#load-label').textContent=(row.phase==='GLIDING'?t('弯道负载','Bend load'):row.phase);
+    $('#load-value').textContent=row.load.toFixed(1)+(row.phase==='GLIDING'?' / '+limit.toFixed(1):'')+' m/s²';
+    $('#load-value').classList.toggle('excess',row.phase==='GLIDING'&&row.load>limit+1e-6);
+    if(details)$('#readout').textContent+='\n'+t('加速度','Acceleration')+'   '+row.acceleration.toFixed(2)+' m/s²'+
+      '\nJerk   '+row.jerk.toFixed(2)+' m/s³';
+  }
   view.render(session,details,id===8?3.2:profile.radius);
 };
 function play(on){
@@ -61,7 +82,10 @@ function play(on){
   button('#run',playing?'暂停':'播放',playing?'Pause':'Play',()=>play(!playing));
 }
 function mode(on){
-  manual=on;$('#mode').textContent=on?t('手动','Manual'):t('自动','Auto');
+  manual=on;
+  $('#mode').textContent=id===13?(on?t('恒速','Fixed'):t('前瞻','Preview')):(on?t('手动','Manual'):t('自动','Auto'));
+  const label=id===13?t('切换速度策略并重置','Switch speed policy and reset'):t('自动或手动','Auto or manual');
+  $('#mode').title=label;$('#mode').setAttribute('aria-label',label);
 }
 const config=()=>({id,profile,manual,rate});
 function link(){
@@ -92,7 +116,11 @@ async function load(i,settings=profile,record,bytes=local){
       if(JSON.stringify(next.snapshot())!==JSON.stringify(record.state))throw Error('Replay');
     }
     session?.dispose();session=next;id=i;profile={...settings};log=history;local=bytes;
-    view.reset();render();status(record?t('回放已核对','Replay verified'):'');
+    if(id===13){
+      const d=session.preview.map((v,i)=>(i?'L':'M')+i*2+' '+(46-42*v/profile.speed)).join(' ');
+      $('#pace-curve').setAttribute('d',d);
+    }
+    mode(manual);view.reset();render();status(record?t('回放已核对','Replay verified'):'');
     if(record){mode(record.manual===true);speed(rates.includes(record.rate)?record.rate:1)}
     historyReplace();
   }catch(e){
@@ -105,6 +133,9 @@ async function load(i,settings=profile,record,bytes=local){
 function historyReplace(){history.replaceState(null,'',link())}
 function advance(){
   if(!session)return;
+  if(session.receipt()?.done){
+    play(false);status(t('已重新捕获 · 可导出回放','Recaptured · export replay'));return
+  }
   if(log.length>=(session.limit??18000)){
     play(false);status(id===12?t('平台即将到期，请重置','Deck expiring · restart'):t('已到回放上限','Recording full'));return
   }
@@ -115,6 +146,7 @@ function advance(){
   const out=session.step(cmd);
   if(!out.ok){play(false);status(out.reason);return}
   log.push(cmd);
+  if(out.done){play(false);status(t('已重新捕获 · 可导出回放','Recaptured · export replay'))}
   if(id===11&&log.length===192){
     play(false);status(t('已飞越交叉口 · 可导出回放','Crossing complete · export replay'));
   }
@@ -122,6 +154,7 @@ function advance(){
 function choose(i){
   dialog.close();
   if(i===9){$('#glb').click();return}
+  if(id===13||i===13)mode(false);
   void load(i);
 }
 function panel(title){
@@ -160,12 +193,30 @@ function info(){
     <p>${t('拖动旋转，滚轮缩放。手动模式下 W/S 降升，A/D 或 Q/E 横移，方向键前后加减速。C 捕获，R 脱离，空格暂停，句号单步。','Drag to orbit and scroll to zoom. In manual mode use W/S vertically, A/D or Q/E laterally, up/down for thrust. C captures, R releases, Space pauses and . steps.')}</p>
     <p>${t('橙线为已飞轨迹。◎ 显示蓝色预测、接触法线和碰撞球。山体为远景。自定义 GLB 留在本机，导入回放前需先载入相同文件。','Orange shows flight history. ◎ shows the blue forecast, normal and collision sphere. Mountains are scenery. Load the same local static GLB before replay import.')}</p>
     <p>${t('局部规划器可能找不到安全路线。','Local avoidance can fail.')}</p>
+    <details id="distance-study"><summary>Geodesia · ${t('测地线实验','Geodesic experiment')}</summary>
+      <p>${t('越岭飞行沿三角面展开路径，前瞻与恒速模式可切换。曲线显示建议速度，红色标记当前位置。负载按曲率估计，碰撞单独扫掠。','Ridge run unfolds the triangle strip. Toggle Preview and Fixed to compare. The red mark tracks distance on the planned speed curve. Load uses estimated curvature. Collision is swept separately.')}</p>
+      <p>${t('复现 48 × 48 圆柱片，以光滑圆柱距离为参照，比较热方法和边图。','Compare heat and edge paths on a 48 × 48 patch against smooth-cylinder distances.')}</p>
+      <button id="heat">${t('求解距离','Solve distances')}</button>
+      <p id="heat-result" role="status"></p>
+    </details>
     <button id="language">${en?'中文':'English'}</button>
     <a href="?view=builder">${t('静态构建器','Static builder')}</a> <a href="./guide.md">SDK</a>
     <a href="https://github.com/styayur/Jielliuq">GitHub</a>
     <p>${['minimal','three','agent','dynamic','pilot','adapter','v2w'].map(n=>`<a href="./starters/${n}.zip">${n}</a>`).join(' ')}</p>`;
+  $('#heat').onclick=()=>{
+    const button=$('#heat'),result=$('#heat-result');
+    button.disabled=true;result.textContent=t('计算中…','Solving…');
+    const worker=new Worker(new URL('./heat-worker.js',import.meta.url),{type:'module'});
+    const finish=msg=>{button.disabled=false;result.textContent=msg;worker.terminate()};
+    worker.onmessage=({data})=>finish(t('平均绝对误差 · 热方法 ','Mean absolute error · Heat ')+data.field.toFixed(4)+
+      t(' m · 边图 ',' m · Edges ')+data.graph.toFixed(4)+t(' m · 最大行残差 ',' m · Max row residual ')+data.residual.toExponential(2));
+    worker.onerror=()=>finish(t('未能解算','Unresolved'));
+    worker.postMessage(null);
+    dialog.addEventListener('close',()=>worker.terminate(),{once:true});
+  };
   $('#language').onclick=()=>{en=!en;location.href=link()};
 }
+button('#geodesia','越岭飞行','Geodesia ridge run',()=>choose(13));
 button('#library','实验库','Library',library);
 button('#edit','调整','Edit',editor);
 button('#info','帮助','Help',info);
@@ -175,7 +226,7 @@ button('#single','单步','Step',()=>{play(false);advance();render()});
 const rates=[.25,.5,1,2];
 function speed(n){rate=n;$('#rate').textContent=rate+'×'}
 button('#rate','倍速','Playback speed',()=>speed(rates[(rates.indexOf(rate)+1)%rates.length]));
-button('#mode','自动或手动','Auto or manual',()=>mode(!manual));
+button('#mode','自动或手动','Auto or manual',()=>{mode(!manual);if(id===13)void load(id)});
 button('#diag','诊断','Diagnostics',()=>{$('#readout').hidden=details;details=!details;$('#diag').setAttribute('aria-pressed',details);render()});
 async function inputFile(el,read){
   const file=el.files[0];el.value='';if(!file)return;

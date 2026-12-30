@@ -1,3 +1,13 @@
+## 0.11.0 · Geodesia
+
+Plan a surface route with curvature, attitude and smoothed speed limits. Fit
+bounded capture and release curves. Inspect transported curvature rings and
+solve heat distances offline. In the Lab, compare Preview with Fixed and run
+a local cylinder solve. Previous recording identities remain version-specific.
+
+新增曲率与姿态联合限速、平滑速度包络、受限捕获与脱离曲线、多圈曲率及离线热法。
+实验室可对照前瞻与恒速越岭，并在本机复验圆柱片。旧版回放保留原始身份。
+
 ## 0.10.0 · Geometric Intelligence / 几何智能
 
 - Trace a tangent across oriented triangles. Stop at vertices and open edges. Query curvature and edge distances offline.

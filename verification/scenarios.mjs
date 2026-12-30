@@ -34,3 +34,29 @@ try {
   deck.dispose();
   console.log('Migration Deck stopped with 120 ticks in reserve');
 } finally { globalThis.fetch=fetchResource; }
+
+// Both policies traverse the same contact strips and use the same 120 Hz world sweep.
+for(const fixed of [false,true]){
+  const session=await experiment(13,profile);
+  try{
+    let peak=0, excess=0, last;
+    const phases=new Set();
+    for(let tick=0;tick<session.limit;tick++){
+      last=session.step(session.command(fixed));
+      assert.equal(last.ok,true);
+      const {phase,load,contact}=last.state;
+      phases.add(phase);
+      if(phase==='GLIDING'){
+        assert.equal(contact.id,'Geodesia');
+        peak=Math.max(peak,load);
+        excess+=Number(load>session.limits.maxNormalAcceleration+1e-8);
+      }
+      if(last.done)break;
+    }
+    assert(last.done);
+    assert.equal(last.state.contact.id,'Geodesia');
+    assert.deepEqual([...phases],['CAPTURE','GLIDING','RELEASE','REACQUIRE']);
+    assert(fixed ? excess>0 : excess===0);
+    console.log('Geodesia',JSON.stringify({fixed,ticks:last.state.tick,peak,excess}));
+  }finally{session.dispose()}
+}

@@ -42,3 +42,33 @@ The experiment exposed a rounding defect on dev.1. A 0.1201 m trace from (−0.0
 [Measured results](../acceptance/geometric/bends.json) compare the analytic design load v²/R against 18 m/s², with 9 m/s² braking and 5 m/s² acceleration. Fixed speed exceeded this budget on 1,484 ticks. Reacting to the current face alone gave 1,200. A backward braking envelope with 0.60 m margin left six exceedances on the coarsest 35 m bend. Reserving one maximum longitudinal mesh interval plus a 0.2 m sample gave zero in these trials. Average traversal increased from 6.55 to 7.73 s. A nine-sample window reduced peak displayed angular speed from 5.06 to 1.49 rad/s, with up to 1.19° heading error. The tests measure an analytic reference on known strips. They do not bound impulse loads at a polyhedral hinge or certify arbitrary surfaces. The global speed pass stays outside the game loop.
 
 在同一组弯道上提前规划刹车时，固定 60 厘米间距不足以覆盖粗网格的过渡段。按最大纵向间距预留空间后，十二组对照在解析曲线上都符合设定值。代价是飞行时间增加。此实验没有更改游戏的默认飞行求解器。
+
+## Geodesia 0.11.0
+
+Run the three commands in the [comparison](../acceptance/geodesia/results.json)
+after `npm run build`. The earlier experiments remain available. The SDK now
+includes a separate row-checked heat solver and route planner.
+
+* On the 48 × 48 open cylinder at unit diffusion, the old criterion stopped
+  with an unresolved gradient. The new solve took 79 heat iterations and 212
+  Poisson iterations. The mean distance error was 0.0730 m. Increasing diffusion
+  to 2 gives 0.0713 m but changes the problem. The row check solves the original
+  case and costs additional iterations. It cannot remove boundary bias.
+* The 12 extruded bends used 31 m/s, 18 m/s² bending load, 9 m/s² braking and
+  5 m/s² acceleration. Both the older adaptive margin and Geodesia had zero
+  excess ticks. Peak absolute second and third differences of speed divided
+  by the corresponding powers of 1/120 s fell from 1080 and 129600 to 47.29
+  and 257.15. Mean duration rose from 7.73 to 7.95 s. The new planner uses
+  explicit 80 m/s³ jerk and 800 m/s⁴ snap limits. The old margin had no such
+  constraints. Each planned distance was also traced on the indexed strip.
+* Lab experiment 13 sweeps a 3.2 m sphere along the played trajectory. At
+  48 m/s entry and 6 m standoff, the scripted comparison exceeded the
+  30 m/s² design load for 458 glide ticks at fixed speed and zero with the
+  preview. Both completed capture, glide, release and reacquisition. The
+  measured load uses the estimated design curvature. This is a finite
+  scripted route and does not qualify manual flight or arbitrary meshes.
+
+圆柱片在原扩散时间下通过逐行残差检查，平均误差 0.0730 米。十二条弯道上，
+旧自适应裕量和新算法都未超过参考负载，后者减少了速度差分尖峰，平均多用
+约 0.22 秒。实验 13 在同一条有限航线上执行逐段扫掠。前瞻与恒速的超限步数
+分别为 0 和 458，负载依据设计曲率估算，不代表任意网格上的真实冲击。

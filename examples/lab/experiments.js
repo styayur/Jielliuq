@@ -9,7 +9,8 @@ export const labels=[
  ['Free flight','静态自由飞行'],['Surface glide','连续贴面'],['Helical ribbon','螺旋曲面'],
  ['Rising deck','移动捕获'],['Turntable','旋转平台'],['Threshold','动静转接'],
  ['Tidal relay','多面接力'],['Cross traffic','预测避障'],['Endless viaduct','流式长桥'],
- ['Local GLB','本地 GLB'],['Flight envelope','参数实验'],['Pilot replay','规划与回放'],['Migration Deck','迁移平台']
+ ['Local GLB','本地 GLB'],['Flight envelope','参数实验'],['Pilot replay','规划与回放'],['Migration Deck','迁移平台'],
+ ['Geodesia · Ridge run','Geodesia · 越岭飞行']
 ];
 function helix(){
   const p=[],index=[];
@@ -43,6 +44,10 @@ async function localGLB(bytes){
   return meshes;
 }
 export async function experiment(id,profile,bytes){
+  if(id===13){
+    const {geodesia}=await import('./geodesia.js');
+    return geodesia(profile);
+  }
   if(id===8)return stream();
   let spawn={position:v(0,profile.clearance,42),velocity:v(0,0,-profile.speed)};
   const bodies=[];
