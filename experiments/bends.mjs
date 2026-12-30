@@ -1,6 +1,6 @@
 // External Jielliuq consumer. Only the evaluator knows the analytic arc.
 // Compare a fixed speed, reacting to local curvature, and a braking envelope.
-import {createIntrinsicMesh,HZ} from 'jielliuq';
+import {createIntrinsicMesh,HZ,planSurfaceRoute} from 'jielliuq';
 import {Vector3} from 'three';
 import assert from 'node:assert/strict';
 const safe=18,brake=9,accelerate=5,cruise=31;
@@ -26,7 +26,9 @@ function ribbon(radius,n,flip){
   for(let j=1;j<=after;j++)add(radius*Math.sin(theta)+j*Math.cos(theta),
     flip*(radius*(1-Math.cos(theta))+j*Math.sin(theta)));
   const mesh=createIntrinsicMesh(p,idx);
-  return {mesh,maxStep,faces:idx.length/3};
+  const knots=p.filter((_,i)=>!(i%2)).map(({x,y})=>({position:{x,y,z:start.position.z}}));
+  knots[0].position.x=start.position.x;
+  return {mesh,maxStep,faces:idx.length/3,knots};
 }
 const start={face:0,position:{x:-before+.01,y:0,z:-.3941},forward:{x:1,y:0,z:0}};
 function profile(mesh,maxStep){
@@ -58,13 +60,18 @@ function profile(mesh,maxStep){
   });
   return {rows,caps,adaptive,aim};
 }
+function observedRates(speeds){
+  const derivative=values=>values.slice(1).map((v,i)=>(v-values[i])/dt);
+  const accel=derivative(speeds),jerk=derivative(accel),snap=derivative(jerk);
+  return {sampledJerk:Math.max(...jerk.map(Math.abs)),sampledSnap:Math.max(...snap.map(Math.abs))};
+}
 function flight(mesh,path,r,flip,mode){
   const {rows,aim}=path;
   const caps=mode==='adaptive'?path.adaptive:path.caps;
   const total=rows.at(-1).s-1;
   let state=start,s=0,speed=cruise,peak=0,excess=0,entry=null;
   let rawAngle=0,smoothed=0,worstAim=0,frameError=0;
-  const rawRates=[],aimRates=[],cost=[];
+  const rawRates=[],aimRates=[],cost=[],speeds=[cruise];
   for(let i=0;i<5000&&s<total;i++){
     const t=performance.now();
     const f=mesh.frame(state.face,state.forward,up,safe);
@@ -95,15 +102,40 @@ function flight(mesh,path,r,flip,mode){
       peak=Math.max(peak,load);
       if(load>safe+1e-8)excess++;
     }
-    s+=ds;state=next;speed=v;
+    s+=ds;state=next;speed=v;speeds.push(v);
   }
   assert(s>=total&&entry!==null&&frameError<1e-9);
-  return {mode,entry,peak,excess,ticks:cost.length,seconds:cost.length/HZ,frameError,worstAimDegrees:worstAim*180/Math.PI,
+  return {mode,...observedRates(speeds),entry,peak,excess,ticks:cost.length,seconds:cost.length/HZ,frameError,worstAimDegrees:worstAim*180/Math.PI,
     peakHingeRate:Math.max(...rawRates),peakAimRate:Math.max(...aimRates),p95StepUs:1000*pct(cost,.95)};
+}
+function geodesia(mesh,knots,r,total){
+  const plan=planSurfaceRoute(knots,{cruiseSpeed:cruise,maxNormalAcceleration:safe,
+    acceleration:accelerate,braking:brake,jerk:80,snap:800});
+  let row=plan.at(0),state=start,peak=0,excess=0,entry=null,jerk=0,snap=0;
+  const cost=[],speeds=[row.speed];
+  for(let step=0;step<5000&&row.distance<total;step++){
+    const t=performance.now();
+    const next=plan.advance(row.distance,row,dt);
+    assert.equal(next.reason,'ADVANCED');
+    state=mesh.trace(state.face,state.position,state.forward,next.distance-row.distance,{maxBend:.25});
+    assert.equal(state.reason,'DONE');
+    assert(new Vector3().copy(state.position).distanceTo(next.position)<1e-7);
+    cost.push(performance.now()-t);
+    if(next.distance+.01>=before&&next.distance+.01<=before+theta*r){
+      entry??=next.speed;
+      peak=Math.max(peak,next.speed**2/r);
+      if(next.speed**2/r>safe+1e-8)excess++;
+    }
+    jerk=Math.max(jerk,Math.abs(next.jerk));
+    snap=Math.max(snap,Math.abs(next.jerk-row.jerk)/dt);
+    speeds.push(next.speed);row=next;
+  }
+  assert(row.distance>=total&&entry!==null&&excess===0&&jerk<=80+1e-7&&snap<=800+1e-7);
+  return {mode:'geodesia',...observedRates(speeds),entry,peak,excess,jerk,snap,ticks:cost.length,seconds:cost.length/HZ,p95StepUs:1000*pct(cost,.95)};
 }
 const runs=[];
 for(const r of [14,22,35])for(const n of [32,96])for(const flip of [-1,1]){
-  const t=performance.now(),{mesh,faces,maxStep}=ribbon(r,n,flip),path=profile(mesh,maxStep);
+  const t=performance.now(),{mesh,faces,maxStep,knots}=ribbon(r,n,flip),path=profile(mesh,maxStep);
   const prep=performance.now()-t;
   const cases=['fixed','reactive','preview','adaptive'].map(mode=>flight(mesh,path,r,flip,mode));
   for(const mode of ['preview','adaptive']){
@@ -111,6 +143,7 @@ for(const r of [14,22,35])for(const n of [32,96])for(const flip of [-1,1]){
     const {p95StepUs:previous,...captured}=cases.find(c=>c.mode===mode);
     assert.deepEqual(sample,captured);
   }
+  cases.push(geodesia(mesh,knots,r,path.rows.at(-1).s-1));
   runs.push({r,n,flip,faces,maxStep,prep,cases});
 }
 console.log(JSON.stringify({scope:'External SDK. 120 Hz point trace on planar bends extruded to strips. No clearance claim.',

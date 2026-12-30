@@ -1,0 +1,155 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "bends": {
+    "command": "node experiments/bends.mjs",
+    "runs": 12,
+    "designLimit": 18,
+    "cruise": 31,
+    "braking": 9,
+    "acceleration": 5,
+    "metrics": {
+      "fixed": {
+        "excessTicks": 1484,
+        "meanSeconds": 6.5472222222222225,
+        "maxSampledJerk": 0,
+        "maxSampledSnap": 0
+      },
+      "reactive": {
+        "excessTicks": 1200,
+        "meanSeconds": 6.918055555555556,
+        "maxSampledJerk": 1680.0000000000068,
+        "maxSampledSnap": 201600.00000000081
+      },
+      "preview": {
+        "excessTicks": 6,
+        "meanSeconds": 7.695833333333333,
+        "maxSampledJerk": 1079.9999999999898,
+        "maxSampledSnap": 129599.99999999878
+      },
+      "adaptive": {
+        "excessTicks": 0,
+        "meanSeconds": 7.726388888888889,
+        "maxSampledJerk": 1079.9999999999898,
+        "maxSampledSnap": 129599.99999999878
+      },
+      "geodesia": {
+        "excessTicks": 0,
+        "meanSeconds": 7.95,
+        "maxSampledJerk": 47.28786179163649,
+        "maxSampledSnap": 257.1428577161896
+      }
+    }
+  },
+  "heat": {
+    "command": "node verification/heat.mjs",
+    "grid": [
+      {
+        "n": 8,
+        "diffusion": 1,
+        "legacy": 0.26961578883317705,
+        "MAE": 0.26961578883317955,
+        "iterations": [
+          27,
+          32
+        ],
+        "maxRowResidual": 3.859600986574265e-12
+      },
+      {
+        "n": 16,
+        "diffusion": 1,
+        "legacy": 0.15407970744393468,
+        "MAE": 0.15407970747690647,
+        "iterations": [
+          43,
+          71
+        ],
+        "maxRowResidual": 1.7212165661749512e-11
+      },
+      {
+        "n": 24,
+        "diffusion": 1,
+        "legacy": 0.11412426579626854,
+        "MAE": 0.11412426561258918,
+        "iterations": [
+          55,
+          107
+        ],
+        "maxRowResidual": 5.6146878286930836e-11
+      },
+      {
+        "n": 48,
+        "diffusion": 1,
+        "legacy": "UNRESOLVED_HEAT_GRADIENT",
+        "MAE": 0.07301231870853604,
+        "iterations": [
+          79,
+          212
+        ],
+        "maxRowResidual": 7.758174719210455e-11
+      },
+      {
+        "n": 48,
+        "diffusion": 2,
+        "legacy": 0.07130221071458959,
+        "MAE": 0.07130225658757615,
+        "iterations": [
+          91,
+          213
+        ],
+        "maxRowResidual": 6.226151094809835e-11
+      },
+      {
+        "n": 48,
+        "diffusion": 4,
+        "legacy": 0.08370656919740967,
+        "MAE": 0.08370656865809686,
+        "iterations": [
+          103,
+          214
+        ],
+        "maxRowResidual": 6.590574822878603e-11
+      },
+      {
+        "n": 64,
+        "diffusion": 4,
+        "legacy": 0.06529268499473602,
+        "MAE": 0.06529271856934576,
+        "iterations": [
+          122,
+          284
+        ],
+        "maxRowResidual": 9.346668364525306e-11
+      },
+      {
+        "n": 64,
+        "diffusion": 1,
+        "legacy": "UNRESOLVED_HEAT_GRADIENT",
+        "MAE": 0.06357978464809506,
+        "iterations": [
+          95,
+          280
+        ],
+        "maxRowResidual": 4.56627830385872e-11
+      }
+    ]
+  },
+  "ridge": {
+    "command": "node verification/scenarios.mjs",
+    "designLimit": 30,
+    "runs": [
+      {
+        "fixed": false,
+        "ticks": 2310,
+        "peak": 29.98229471453216,
+        "excess": 0
+      },
+      {
+        "fixed": true,
+        "ticks": 1665,
+        "peak": 157.12784449779747,
+        "excess": 458
+      }
+    ]
+  }
+}

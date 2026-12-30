@@ -85,6 +85,7 @@ export function space(canvas){
       if(!o){
         const ring=b.id.startsWith('arch');
         o=mesh(scene,b.geometry,ring?0xff9c49:b.obstacle?0xd45437:(i%3===0?0x63bbae:0x9cddd2));
+        if(b.trim)mesh(o,b.trim,0xfff5bd);
         if(b.geometry.type==='BoxGeometry'&&!b.obstacle){
           const {width,depth}=b.geometry.parameters;
           for(const sign of [-1,1]){
@@ -113,7 +114,11 @@ export function space(canvas){
       if(paths.length>600)paths.shift();
       trail(paths);
       craft.position.copy(p);hull.position.copy(p);hull.scale.setScalar(radius);hull.visible=details;
-      if(vel.lengthSq())craft.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),vel.clone().normalize());
+      if(state.normal && vel.lengthSq()){
+        const back=vel.clone().normalize().negate(),right=vec(state.normal).cross(back).normalize();
+        const up=back.clone().cross(right);
+        craft.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(right,up,back));
+      }else if(vel.lengthSq())craft.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),vel.clone().normalize());
       floorShadow.visible=!!c;
       if(c){
         floorShadow.position.copy(c.point).addScaledVector(c.normal,.05);
@@ -124,7 +129,7 @@ export function space(canvas){
       forecast(details?[p,...(s.receipt()?.trajectory??[])]:[]);
       const target=p.clone().addScaledVector(vel.clone().normalize(),camera.aspect<.85?7:10);
       if(fresh){
-        camera.position.copy(p).add(new T.Vector3(camera.aspect<.85?5:15,12,vel.z>0?-25:25));
+        camera.position.copy(p).add(new T.Vector3(camera.aspect<.85?5:s.plan?8:15,12,vel.z>0?-25:25));
         fresh=false;
       }else camera.position.add(target.clone().sub(orbit.target));
       following=true;orbit.target.copy(target);orbit.update();following=false;sky.position.set(p.x,0,p.z);

@@ -19,3 +19,6 @@ export * from './exchange.js';
 export * from './intrinsic.js';
 export * from './horizon.js';
 export * from './driver.js';
+export * from './geodesia.js';
+export * from './heat.js';
+export * from './transfer.js';

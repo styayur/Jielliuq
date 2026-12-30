@@ -1,5 +1,13 @@
 # Jielliuq 界流
 
+## Geodesia 0.11.0
+
+[Fly the ridge](https://styayur.github.io/Jielliuq/?experiment=13&lang=en).
+Toggle Preview and Fixed to compare bending load. Use **I** for the heat
+distance experiment. [SDK setup](docs/START.md) · [Planner and limits](docs/GEOMETRY.md)
+
+## Earlier releases
+
 The [0.10 SDK guide](docs/START.md) covers the new surface queries,
 bounded prediction and a standalone moving-obstacle example. Experimental.
 Use the original engines for archived recordings.

@@ -4,6 +4,12 @@ Simulate flight along a surface at 120 Hz. [Fly in the browser](https://styayur.
 
 界流以 120 Hz 模拟贴面飞行。可以[直接试飞](https://styayur.github.io/Jielliuq/)，也可以[导入静态 GLB](https://styayur.github.io/Jielliuq/?view=builder)，调整机体参数，试飞后导出配置或 Vite 工程。飞行时按 **I** 查看诊断。
 
+## SDK 0.11.0
+
+[Geodesia](https://styayur.github.io/Jielliuq/?experiment=13&lang=en) tracks a 450 m ridge at 120 Hz. Switch Preview and Fixed to compare load, or open **I → Geodesic experiment** for the heat solver. Run `node examples/geometric/ridge.mjs` after building. [SDK guide](../docs/START.md) · [Limits](../docs/GEOMETRY.md)
+
+[越岭飞行](https://styayur.github.io/Jielliuq/?experiment=13&lang=zh)提供前瞻和恒速对照，按 **I → 测地线实验** 复验热法。构建后运行 `node examples/geometric/ridge.mjs`。[SDK 指南](../docs/START.md) · [运动边界](../docs/GEOMETRY.md)
+
 ## SDK 0.10.0
 
 Download `jielliuq-0.10.0.tgz` from [v0.10.0](https://github.com/styayur/Jielliuq/releases/tag/v0.10.0). Put it in your project root and run `npm install ./jielliuq-0.10.0.tgz`. Surface queries and bounded prediction are experimental. Check the [geometry and replay limits](../docs/GEOMETRY.md) before integrating them.
@@ -27,9 +33,9 @@ npm run lab
 
 ## Archived recordings · 历史录像
 
-For a new integration, start with [SDK 0.10.0](#sdk-0100). The older install commands in the packaged guides belong to the versions below. Check the engine version in the recording before choosing a download.
+For a new integration, start with [SDK 0.11.0](#sdk-0110). The older install commands in the packaged guides belong to the versions below. Check the engine version in the recording before choosing a download.
 
-新项目请从 [SDK 0.10.0](#sdk-0100) 开始。包内指南还保留了下列旧版的安装命令。回放前请先核对录像中的引擎版本，再下载对应的包。
+新项目请从 [SDK 0.11.0](#sdk-0110) 开始。包内指南还保留了下列旧版的安装命令。回放前请先核对录像中的引擎版本，再下载对应的包。
 
 ## Kinematogenesis 0.7.0
 

@@ -1,5 +1,12 @@
 # Jielliuq 界流
 
+## Geodesia 0.11.0
+
+[越岭飞行](https://styayur.github.io/Jielliuq/?experiment=13&lang=zh)可切换前瞻与恒速模式，对照弯道负载。按 **I** 查看测地线实验。
+[SDK 接入](docs/START.md) · [规划算法与使用边界](docs/GEOMETRY.md)
+
+## 历史版本
+
 [0.10 SDK 指南](docs/START.md)提供实验性曲面查询、有限时域预测和独立的移动障碍物示例。
 历史录像请使用录制时对应的引擎。
 

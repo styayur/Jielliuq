@@ -1,6 +1,9 @@
 import { Vector3 } from 'three'
 import type { Vec3 } from './core/math.js'
+import type { SurfaceKnot } from './geodesia.js'
 import { vector, point } from './rigid.js'
+
+interface TraceLimits { maxBend?: number; maxCrossings?: number }
 
 type Stop = 'DONE' | 'BOUNDARY' | 'VERTEX' | 'CREASE' | 'LIMIT'
 interface Edge {
@@ -63,8 +66,8 @@ export function createIntrinsicMesh(vertices:readonly Vec3[], indices:ArrayLike<
     if (!valid(id,faces.length)) throw Error('INVALID_FACE')
     return faces[id]
   }
-  function trace(face:number,start:Vec3,velocity:Vec3,length:number,
-    {maxBend=Math.PI,maxCrossings=128}:{maxBend?:number;maxCrossings?:number}={}) {
+  function walk(face:number,start:Vec3,velocity:Vec3,length:number,
+    {maxBend=Math.PI,maxCrossings=128}:TraceLimits, path?:SurfaceKnot[]) {
     const f=get(face), position=vector(start)
     if (!Number.isFinite(length) || length<0 || !(maxBend>=0 && maxBend<=Math.PI) ||
         !Number.isInteger(maxCrossings) || maxCrossings<0 || maxCrossings>65536)
@@ -76,7 +79,18 @@ export function createIntrinsicMesh(vertices:readonly Vec3[], indices:ArrayLike<
     position.addScaledVector(f.normal,-height)
     const forward=unit(vector(velocity).projectOnPlane(f.normal))
     let distance=0,crossings=0
-    const result=(reason:Stop)=>({reason,face,crossings,distance,position:point(position),forward:point(forward)})
+    const append = (normal: Vector3) => {
+      if (!path) return
+      const prev = path.at(-1)
+      if (!prev || position.distanceToSquared(prev.position) > 1e-20) {
+        path.push({ position: point(position), normal: point(normal) })
+      }
+    }
+    append(f.normal)
+    const result = (reason: Stop) => {
+      append(faces[face].normal)
+      return {reason,face,crossings,distance,position:point(position),forward:point(forward)}
+    }
     while (distance<length) {
       const current=faces[face]
       let exit:Edge|undefined, t=Infinity
@@ -104,10 +118,58 @@ export function createIntrinsicMesh(vertices:readonly Vec3[], indices:ArrayLike<
       if (crossings>=maxCrossings) return result('LIMIT')
       face=exit.other
       crossings++
+      if (path) append(current.normal.clone().add(faces[face].normal).normalize())
       position.copy(p[exit.a]).addScaledVector(exit.axis,along)
       unit(forward.applyAxisAngle(exit.axis,exit.angle).projectOnPlane(faces[face].normal))
     }
     return result('DONE')
+  }
+
+  function trace(face:number,start:Vec3,velocity:Vec3,length:number,limits:TraceLimits={}) {
+    return walk(face,start,velocity,length,limits)
+  }
+
+  /** Preserve every hinge. Never replace a missing span by an ambient chord. */
+  function traceRoute(face:number,start:Vec3,velocity:Vec3,length:number,limits:TraceLimits={}) {
+    const samples: SurfaceKnot[] = []
+    return { ...walk(face,start,velocity,length,limits,samples), samples }
+  }
+
+  /**
+   * Transport a basis through the first shortest edge-hop tree and accumulate
+   * the hinge tensor by physical area. Holonomy makes this choice local.
+   */
+  function curvatureRings(face:number, direction:Vec3, rings=3, maxBend=Math.PI/3) {
+    if (!Number.isInteger(rings) || rings < 0 || rings > 8 ||
+        !(maxBend >= 0 && maxBend < Math.PI)) throw Error('INVALID_RINGS')
+    const seen = new Set([face])
+    let frontier = [{ face, forward:unit(vector(direction).projectOnPlane(get(face).normal)) }]
+    let area=0, a=0, b=0, c=0, cut=false, count=0
+    const scales = []
+    for (let ring=0; ring<=rings && frontier.length; ring++) {
+      const next: typeof frontier = []
+      for (const node of frontier) {
+        const f = get(node.face), lateral=f.normal.clone().cross(node.forward)
+        area += f.area
+        count++
+        for (const e of f.sides) {
+          if (e.other<0 || Math.abs(e.angle)>maxBend) { cut=true; continue }
+          const k=-e.angle*e.length/2, u=node.forward.dot(e.inward), v=lateral.dot(e.inward)
+          a+=k*u*u
+          b+=k*u*v
+          c+=k*v*v
+          if (ring === rings || seen.has(e.other)) continue
+          seen.add(e.other)
+          const forward = node.forward.clone().applyAxisAngle(e.axis,e.angle)
+          next.push({ face:e.other, forward:unit(forward.projectOnPlane(faces[e.other].normal)) })
+        }
+      }
+      const mid=(a+c)/2, rad=Math.hypot((a-c)/2,b)
+      scales.push({ ring, faces: count, area, cut, normalCurvature:a/area,
+        principal:[(mid-rad)/area,(mid+rad)/area], twist:b/area })
+      frontier=next
+    }
+    return scales
   }
 
   // Half each integrated hinge curvature belongs to each adjacent triangle.
@@ -166,5 +228,5 @@ export function createIntrinsicMesh(vertices:readonly Vec3[], indices:ArrayLike<
       return {distance:distance[from],direction:next[from]<0?null:point(p[next[from]].clone().sub(p[from]).normalize())}
     }
   }
-  return Object.freeze({trace,frame,distanceTo})
+  return Object.freeze({trace,traceRoute,curvatureRings,frame,distanceTo})
 }

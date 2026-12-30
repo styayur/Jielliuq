@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { MOTION_CAPABILITIES, negotiateMotionCapabilities, type MotionQualification } from '../../src/index';
 import { invalidField } from '../../src/contracts';
 
-const read = (path:string) => readFileSync('acceptance/geometric/'+path);
+const read = (path:string) => readFileSync(
+  (path.endsWith('/schedules.json') ? 'acceptance/geometric/' : 'acceptance/geodesia/') + path);
 const parse = (path:string) => JSON.parse(read(path).toString('utf8'));
 const verdant:MotionQualification = parse('verdant-abyss/qualification.json');
 const metro:MotionQualification = parse('vertical-core/qualification.json');
@@ -35,6 +36,9 @@ describe('Morphogenesis admission', () => {
       const prior = JSON.parse(readFileSync('acceptance/kinematogenesis/'+name+'/qualification.json','utf8'));
       expect(negotiateMotionCapabilities({...request,identity:prior.identity},[prior]).supported).toBe(false);
       expect(parse(name+'/qualification.json').identity).toEqual(prior.identity);
+      const geometric = JSON.parse(readFileSync('acceptance/geometric/'+name+'/qualification.json','utf8'));
+      expect(negotiateMotionCapabilities({...request,identity:geometric.identity},[geometric]).supported).toBe(false);
+      expect(parse(name+'/qualification.json').identity).toEqual(geometric.identity);
       const old = JSON.parse(readFileSync('acceptance/morphogenesis/'+name+'/qualification.json','utf8'));
       const stable = JSON.parse(readFileSync('acceptance/stable/'+name+'/qualification.json','utf8'));
       expect(negotiateMotionCapabilities({...request,identity:stable.identity},[stable]).supported).toBe(false);
@@ -45,7 +49,7 @@ describe('Morphogenesis admission', () => {
   });
 
   it('ties the generated qualification records to both manifests and their evidence', () => {
-    const source = JSON.parse(readFileSync('verification/geometric-source.json','utf8'));
+    const source = JSON.parse(readFileSync('verification/geodesia-source.json','utf8'));
     for (const name of ['vertical-core','verdant-abyss']) {
       const file = name+'/qualification.json', record = parse(file);
       expect(createHash('sha256').update(read(file)).digest('hex')).toBe(source[name].qualificationSha256);
