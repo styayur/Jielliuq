@@ -6,9 +6,9 @@ Use [the course extension](https://styayur.github.io/Jielliuq/course/) or build 
 
 ## Build / 构建
 
-Use Node 24 and the original [Jielliuq packet](https://github.com/styayur/Jielliuq/releases/tag/v0.12.0) and [V2Wpro packet](https://github.com/styayur/V2Wpro/releases/tag/v0.15.0). From a fresh checkout at the repository root, pass both local tarballs to the installer. It verifies their hashes and unpacks into the example's private node_modules. The root dependency lock supplies Three.js and the BVH adapter.
+Use Node 24 and the original [Jielliuq packet](https://github.com/styayur/Jielliuq/releases/tag/v0.12.0) and the stream archive from [V2Wpro 27bc2b0](https://github.com/styayur/V2Wpro/tree/27bc2b05be037c080b7af819d9d7372ed6c5e00e/stream). To reproduce it, run `npm pack ./stream` at that commit. From a fresh checkout at the repository root, pass both local tarballs to the installer. It verifies their hashes and unpacks into the example's private node_modules. The root dependency lock supplies Three.js and the BVH adapter.
 
-在干净源码目录使用 Node 24。将两个原始 SDK 压缩包交给校验脚本，使用系统 tar 解压至示例私有目录。根工作区的 SDK、实验室和发布档案保持原样。
+在干净源码目录使用 Node 24。V2Wpro 生成包可在上方指定的源码提交运行 `npm pack ./stream` 复现。将两个原始 SDK 压缩包交给校验脚本，使用系统 tar 解压至示例私有目录。根工作区的 SDK、实验室和发布档案保持原样。
 
 ```sh
 npm ci

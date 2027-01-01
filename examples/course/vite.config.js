@@ -4,7 +4,7 @@ const root=fileURLToPath(new URL('./',import.meta.url))
 const text=path=>readFileSync(root+path,'utf8')
 const packages=[
   ['Jielliuq 0.12.0','node_modules/jielliuq/LICENSE','https://github.com/styayur/Jielliuq/tree/v0.12.0'],
-  ['V2Wpro stream 0.15.0','node_modules/v2w-stream/LICENSE','https://github.com/styayur/V2Wpro/tree/f22315166f827ac81ab68839618f37fc6b9a2ac3/stream'],
+  ['V2Wpro stream 0.15.0','node_modules/v2w-stream/LICENSE','https://github.com/styayur/V2Wpro/tree/27bc2b05be037c080b7af819d9d7372ed6c5e00e/stream'],
   ['Three.js 0.187.0','../../node_modules/three/LICENSE','https://github.com/mrdoob/three/tree/r187'],
   ['three-mesh-bvh 0.10.0','../../node_modules/three-mesh-bvh/LICENSE','https://github.com/gkjohnson/three-mesh-bvh/tree/v0.10.0'],
 ]
