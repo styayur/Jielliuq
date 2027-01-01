@@ -1,20 +1,20 @@
-## Geodesia · 0.11.0
+## Dynamis · 0.12.0
 
-Use Node 24.24, npm 11 and Python 3. Run `npm ci`, `npm run build` and
-`node examples/geometric/ridge.mjs`. Start the Lab with `npm run lab` and choose
-**Geodesia**. Play once in Preview, then press **Preview** to restart at fixed
-speed. The line plots the speed plan against distance. Use **◎** for the actual
-speed and prediction. Open **I → Geodesic experiment** to solve the cylinder
-example in a worker. See [Geometry](GEOMETRY.md) for equations and limits.
+Run `npm ci`, `npm run build`, `node examples/geometric/bridge.mjs` and
+`npm run lab` with Node 24.24, npm 11 and Python 3. Select **Dynamis** to
+ride a rotating, flexing bridge. Use **B** for **Split gates** and
+**Visibility limit**. Switch between Adaptive and Lattice to see the
+verified plan or the reason for refusal. Read the [atlas and collision
+limits](GEOMETRY.md) and [adaptive search guide](ADAPTIVE.md).
 
-在 Node 24.24、npm 11 和 Python 3 环境中运行上述命令。打开实验室，点选
-**Geodesia** 后播放。曲线展示沿程建议速度。点击 **前瞻** 以恒速重置并对照，
-用 **◎** 查看实际速度与预测线，**I → 测地线实验** 可在本机求解圆柱片。
-[几何说明](GEOMETRY.md) 包含运动边界和公式。
+使用 Node 24.24、npm 11 和 Python 3，依次执行上述命令。选择 **Dynamis**
+穿越旋转、形变的三段桥面。按 **B** 进入回正双门或视野边界，
+切换自适应与恒加速度模式。参见[曲面与碰撞](GEOMETRY.md)及
+[自适应规划](ADAPTIVE.md)。
 
-Install the versioned SDK with `npm install ./jielliuq-0.11.0.tgz`. Keep the
-matching SDK for archived replays. 历史回放请搭配原始运行时。
-[Releases · 发行记录](https://github.com/styayur/Jielliuq/releases)
+Install `npm install ./jielliuq-0.12.0.tgz` from the
+[release archives](https://github.com/styayur/Jielliuq/releases).
+历史录像和世界身份继续搭配录制时的 SDK。
 
 ## Kinematogenesis 0.7.0
 

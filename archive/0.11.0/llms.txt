@@ -1,0 +1,46 @@
+## Geodesia · 0.11.0
+
+Use Node 24.24, npm 11 and Python 3. Run `npm ci`, `npm run build` and
+`node examples/geometric/ridge.mjs`. Start the Lab with `npm run lab` and choose
+**Geodesia**. Play once in Preview, then press **Preview** to restart at fixed
+speed. The line plots the speed plan against distance. Use **◎** for the actual
+speed and prediction. Open **I → Geodesic experiment** to solve the cylinder
+example in a worker. See [Geometry](GEOMETRY.md) for equations and limits.
+
+在 Node 24.24、npm 11 和 Python 3 环境中运行上述命令。打开实验室，点选
+**Geodesia** 后播放。曲线展示沿程建议速度。点击 **前瞻** 以恒速重置并对照，
+用 **◎** 查看实际速度与预测线，**I → 测地线实验** 可在本机求解圆柱片。
+[几何说明](GEOMETRY.md) 包含运动边界和公式。
+
+Install the versioned SDK with `npm install ./jielliuq-0.11.0.tgz`. Keep the
+matching SDK for archived replays. 历史回放请搭配原始运行时。
+[Releases · 发行记录](https://github.com/styayur/Jielliuq/releases)
+
+## Kinematogenesis 0.7.0
+
+Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes
+[rigid motion, host clocks, local planning and V2Wpro](https://github.com/styayur/Jielliuq/blob/v0.7.0/docs/RIGID.md).
+Open the experiment library with B and the inspector with X. I opens help.
+Existing static entry points and the previous builder remain available.
+Install `npm install ./jielliuq-0.7.0.tgz` from [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0). Skimmer keeps its default solvers. Use `?motion=kinematogenesis&region=migration` in a build with Migration Deck. Replay older recordings on their original SDK.
+
+## 运动创生 0.7.0
+
+在 Node 24 下依次运行 `npm ci`、`npm run build`、`npm run lab`。
+B 打开实验库，X 调整实验，I 查看帮助。根包提供[动态曲面、宿主时钟、局部规划和 V2Wpro 接口](https://github.com/styayur/Jielliuq/blob/v0.7.0/docs/RIGID.md)。
+保留静态入口和旧构建器。从 [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0) 下载后运行 `npm install ./jielliuq-0.7.0.tgz`。在集成版 Skimmer 中使用 `?motion=kinematogenesis&region=migration` 进入迁移平台。默认世界保持原求解器，历史记录按对应版本重放。
+
+# Jielliuq 0.7.0
+
+> Fixed-step, headless surface-flight kernel for one body in finite and streamed static triangle worlds. Three.js powers the browser adapter and flight lab. Licensed AGPL-3.0-only.
+
+## Start here
+- [First project and templates](https://styayur.github.io/Jielliuq/guide.md)
+- [Versioned API and configuration](https://github.com/styayur/Jielliuq/blob/v0.7.0/docs/API.md)
+- [Command JSON Schema](https://github.com/styayur/Jielliuq/blob/v0.7.0/schema/command.json)
+- [Agent instructions](https://github.com/styayur/Jielliuq/blob/v0.7.0/AGENTS.md)
+- [Historical model commands replayed on this engine](https://styayur.github.io/Jielliuq/evidence/model.json)
+- [Single-Spark deployment](https://github.com/styayur/Jielliuq/tree/v0.7.0/deployment/dgx-spark)
+- [Release assets and checksums](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0)
+
+Agents read observeAgent(), choose a bounded input batch, and call step() once per decision. The host supplies episode, tick, command ID and world epoch. Record accepted commands, then verify the replay in a fresh runtime. Keep provider credentials outside client and replay files.

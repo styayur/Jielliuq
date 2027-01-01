@@ -1,6 +1,118 @@
-# Geometry and motion · Geodesia 0.11.0
+# Geometry and motion · Dynamis 0.12.0
 
 The host owns a right-handed world in metres, seconds and radians. The example uses +Y up, −Z ahead. Commands start at tick zero, 120 ticks per second. Gravity is a world vector with no assumed up axis. A face normal follows triangle winding. An exterior, collision-free spawn and complete spatial coverage are required.
+
+## Dynamis moving surfaces
+
+`createMotionAtlas(patches,motion)` takes oriented indexed patches. IDs
+are unique. A vertex shares a seam only when its explicit label, rest
+position and displacement agree. Indices in the returned atlas follow
+patch order with duplicate seam vertices removed. Faces keep input order.
+Recompile with a fresh revision after editing or retiring a patch. An
+unmatched edge ends the trace. Supply coverage separately to distinguish
+an unloaded tile from a physical boundary.
+
+For t = tick/120, the world position of rest point r is
+
+    o₀ + v₀ t + a t²/2 + Q(t) (r + d(r) sin(ωt + φ)).
+
+`origin` is the pivot, `linear` and `acceleration` describe its translation,
+`orientation` is an initial unit quaternion (xyzw), and `angular` is a
+constant world rotation vector in radians/s. Vertex `offsets` interpolate
+linearly on each face. The shared `frequency` uses radians/s and `phase`
+uses radians. Translation, spin and displacement default to zero. The
+oriented projected double area is quadratic in sine amplitude. The compiler
+checks the entire interval [−1,1] including interior extrema for foldover.
+This test can reject a valid configuration. Nonlocal self-intersection
+and topological changes need separate handling.
+
+`locate(centre,range,tick)` returns a nearby contact in world and rest
+coordinates or null on a miss or distinct equidistant contacts. Coincident
+edge witnesses use the lesser face index. A contact supplies no evidence
+of an exterior spawn. `vertices(tick)` and `indices` drive the renderer.
+Use the rest-space `face`, `local` point and tangent `forward`, a tick,
+the desired `speed` along the deformed surface and centre `clearance` to
+initialize a cursor.
+
+```js
+const proposal = atlas.step(cursor, { turnRate: 0.12 }, bodyRadius, host)
+if (proposal.reason === 'CLEAR') {
+  cursor = proposal.state
+  const { position, velocity, inertial } = atlas.sample(cursor)
+}
+```
+
+`advance` predicts one step without a clearance witness. It advects the
+material point into the midpoint metric, transports the tangent with the
+normal, applies half the commanded turn and walks the physical arc length
+across hinges. The second half-turn and endpoint metric finish the step.
+At a vertex, open edge, crease or crossing limit, it returns no next state.
+The method approximates continuous motion on a time-dependent metric.
+
+A face-normal offset jumps at a crease. Instead, interpolate oriented vertex
+area vectors, then normalize to obtain a shared `liftNormal`. `normal`
+retains the geometric face normal. A singular or overturned lift is rejected.
+The offset point is continuous at shared edges, though its velocity can
+change there. Actual clearance is checked independently.
+
+`sample` differentiates the normalized lift in time and material coordinates.
+`surfaceVelocity` follows the material contact. `carrierVelocity` follows its
+offset at fixed material coordinates. `relativeVelocity` includes movement
+along the varying offset field. `inertial` is the world acceleration at
+constant local coordinate rates. It includes pivot acceleration, centripetal
+acceleration, deformation, and the two mixed derivatives (`coriolis`).
+It excludes commanded changes of coordinate rates. See the executable
+`examples/geometric/bridge.mjs`.
+
+### Time-dependent sweep
+
+The atlas represents only its own two-sided shell. A persistent material
+BVH spans all phases. In the rotating chart, let q(t) be the centre chord.
+On a time interval of width h, a bound C on |q″| controls its departure
+from the chord. For each triangle split off its mean displacement d and
+let D be the largest residual vertex offset. Shift the common motion into
+the centre trajectory. Freeze the remaining deformation at the midpoint.
+The combined error in metres, before a numerical margin, is bounded by
+
+    (C + |d|ω²) h²/8 + D min(2, |ω|h/2).
+
+The second term follows from barycentric convexity. It vanishes on a
+rigid lift. A miss with the expanded sphere clears the interval. A contact
+with the reduced sphere witnesses a hit. Ambiguous spans subdivide up to
+ten levels and 32,768 triangle intervals per query. Exhaustion returns
+UNKNOWN. Floating-point arithmetic uses a numerical margin. This is not
+a formal interval-arithmetic proof.
+
+`step` checks the actual world chord against the atlas, then a host-supplied
+`MotionGeometry` covering other solids, uncertainty and missing tiles.
+Any missing witness or revision change refuses motion. The host owns the
+clock and commits only a returned state. For wider searches see
+[adaptive control](ADAPTIVE.md). The approach draws on work on
+[nonlinear CCD in IPC Toolkit](https://github.com/ipc-sim/ipc-toolkit/blob/main/src/ipc/ccd/nonlinear_ccd.cpp)
+and [Tight Inclusion](https://github.com/Continuous-Collision-Detection/Tight-Inclusion).
+This implementation derives its own harmonic bound and uses the existing
+sphere-triangle sweep. No upstream CCD code is bundled.
+
+### 动态曲面与扫掠
+
+`createMotionAtlas` 按显式接缝标识、原始顶点坐标和形变位移合并区块。
+同一图集共享旋转中心、平移、恒定角速度和一个正弦形变频率。各顶点振幅可不同。
+时间步为 1/120 秒，长度单位米，角度单位弧度。重建后更换 revision。
+编译器检查整个振幅区间内的局部翻转。跨面自交、拓扑变化及任意骨骼形变
+不在保证范围。
+
+`locate` 在静止材料坐标中返回接触点。游标使用初始几何坐标与切向。
+`advance` 将游标带入中点时刻的曲面度量，按物理弧长跨边运输方向，
+再回到材料坐标，结果仅供预测。插值面积法线并归一化得到连续偏移方向，
+避免面法线跳变直接造成球心位置跳变。折边处速度仍可能变化。
+`sample` 输出表面、随动中心和相对速度，以及固定材料坐标速率下的
+惯性加速度。指令本身造成的加速度另算。
+
+`sweep` 用所有形变相位的包围盒过滤三角形，分离共同升降和剩余形变，
+分别用二阶弦误差与一阶位移界计算半径裕量。扩大半径仍未接触才能判定清空，
+缩小半径仍接触才能确认碰撞，其余情况分段复查。预算耗尽保留 UNKNOWN。
+`step` 还需要宿主复查其他障碍和覆盖范围。图集只含双面壳，
+不能自行证明出生点在实体外。面积法线插值无法消除全部几何冲击。
 
 ## Surface queries
 
