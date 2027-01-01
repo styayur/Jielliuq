@@ -35,14 +35,25 @@ jobs:
           (cd signed && sha256sum --strict -c SHA256SUMS.txt)
           cd host
           test "$(git rev-parse HEAD)" = "$(jq -r .skimmer ../sdk/acceptance/baseline.json)"
-          jq -r '.sha256 | to_entries[] | .value + "  " + .key' ../sdk/acceptance/baseline.json | sha256sum --strict -c -
+          # The recorded worktree used CRLF. Check both the original Git blobs
+          # and the historical checkout hashes, with the binary GLB unmodified.
+          python - <<'PY'
+          import hashlib,json,subprocess,pathlib
+          base=json.load(open('../sdk/acceptance/baseline.json'))
+          for name,digest in base['sha256'].items():
+              assert subprocess.check_output(['git','hash-object',name],text=True).strip()==base['skimmerGitBlobs'][name]
+              data=pathlib.Path(name).read_bytes()
+              if not name.endswith('.glb'):data=data.replace(b'\n',b'\r\n')
+              assert hashlib.sha256(data).hexdigest()==digest,name
+          PY
           npm ci
           npm install --no-save --no-audit --no-fund ../signed/jielliuq-0.12.0.tgz
-          cp ../sdk/verification/{paired-motion,departure,lab-downstream}.test.ts tests/unit/
+          npx --no-install vitest run tests/unit/{fixedStep,flightModel,surfacePatchGraph,surfaceTrajectory}.test.ts --reporter=json --outputFile=../results/host.json
+          cp ../sdk/verification/{paired-motion,departure}.test.ts tests/unit/
           export JIELLIUQ_96="$GITHUB_WORKSPACE/sdk/acceptance/confluence"
-          for f in lab-downstream departure; do
-            JIELLIUQ_96_OUT="$GITHUB_WORKSPACE/results/$f.json" npx --no-install vitest run "tests/unit/$f.test.ts"
-          done
+          # lab-downstream asserts the pre-fix 0.6 failure at tick 307.
+          # departure checks the repaired 2.300s deadline and the four adjacent yaws.
+          JIELLIUQ_96_OUT="$GITHUB_WORKSPACE/results/departure.json" npx --no-install vitest run tests/unit/departure.test.ts
           JIELLIUQ_BENCH_OUT="$GITHUB_WORKSPACE/results/paired.json" npx --no-install vitest run tests/unit/paired-motion.test.ts
           cat ../results/paired.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
