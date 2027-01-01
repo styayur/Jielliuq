@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>港湾试飞 · 界流飞行实验场</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff7449' d='M16 2 30 29 16 23 2 29Z'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header><h1>界流 <span>飞行实验场</span></h1>
+    <nav aria-label="主导航"><a href="../">实验室</a><a href="./" aria-current="page">港湾试飞</a><a href="../?view=guide">指南</a></nav>
+    <span id="version">DYNAMIS / 0.12.0</span>
+  </header>
+  <main>
+    <section class="stage" aria-label="三维试飞">
+      <div id="scene"></div>
+      <div class="floating">
+        <div id="map-title">正在加载地形…</div>
+        <div class="controls">
+          <button id="focus" disabled>定位接触点</button>
+          <button id="fit" disabled>全程</button>
+        </div>
+      </div>
+      <div id="loading" aria-live="polite">正在建立碰撞网格…</div>
+      <div class="timeline">
+        <div class="controls">
+          <button class="primary" id="play" disabled>播放</button>
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="试飞进度" disabled>
+          <output id="clock">0.00 s</output>
+        </div>
+        <div id="telemetry">
+          <span class="a"></span><span class="b"></span>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <div class="title-row"><h2>港湾试飞</h2><button class="text" id="reset">恢复示例</button></div>
+      <p class="intro">导入 V2Wpro 世界记忆，在同一组地形上复核两套操纵。文件仅在本机读取。</p>
+      <label class="file">打开本地 Atlas<input type="file" id="atlas" accept=".json,application/json"></label>
+      <output id="notice" role="alert"></output>
+      <fieldset disabled id="settings">
+        <label>运动模型<select id="model">
+          <option value="continuous">120 Hz 限加速度</option>
+          <option value="held">12 Hz 保持速度</option>
+        </select></label>
+        <div class="pilots">
+          <label class="a">航线 A<select id="first"></select></label>
+          <label class="b">航线 B<select id="second"></select></label>
+        </div>
+        <div id="baseline"></div>
+        <table>
+          <thead><tr><th>复核结果</th><th class="a">A</th><th class="b">B</th></tr></thead>
+          <tbody>
+            <tr><th>截至终点</th><td></td><td></td></tr>
+            <tr><th>终点后 10 m</th><td></td><td></td></tr>
+            <tr><th>通过航门</th><td></td><td></td></tr>
+            <tr><th>横向偏移</th><td></td><td></td></tr>
+            <tr><th>预瞄时间</th><td></td><td></td></tr>
+            <tr><th>目标速度</th><td></td><td></td></tr>
+            <tr><th>下沉量</th><td></td><td></td></tr>
+            <tr><th>避让位置数</th><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p id="impact"></p>
+        <button id="respond">用 A 的接触位置重飞 B</button>
+        <details><summary>调整 B 的操纵</summary>
+          <label>偏移量（米）<input id="wing" type="number" min="-96" max="96" step="1"></label>
+          <label>预瞄（秒）<input id="lead" type="number" min="0.75" max="3" step="0.01"></label>
+          <button id="rerun">重新试飞</button>
+        </details>
+        <button id="report">导出复核记录</button>
+      </fieldset>
+      <details class="help">
+        <summary>如何读图与核对结果</summary>
+        <p>拖动旋转，滚轮或双指缩放。彩色轨迹置于地形前方，白色圆环是航门。定位按钮可查看首次接触。时间轴读数为当前高度和指令对应的倾角。</p>
+        <p>档案保存操纵参数和摘要。这里在当前地形上重算，无法还原玩家原始输入。缺少可复用操纵时提供练习策略。自动避让只调整 B 的目标点，保留最多四个位置。</p>
+        <p>每秒更新十二次目标。限加速度模式按 120 Hz 积分，保持速度模式在相邻两次更新间使用固定速度。两者都逐步扫掠球体。航门按中心点计数。</p>
+        <p>终点在 Z = −1140 m。另核验最后一步越过终点的部分，并沿末速度补足 10 米。只检查已加载的静态表面，未覆盖区域及其他交通的影响未知。</p>
+        <a href="./source.html">源码与许可</a>
+      </details>
+    </aside>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

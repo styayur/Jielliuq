@@ -1,0 +1,53 @@
+:root { --a:#a83917; --b:#145da8; --line:#ccdad2 }
+main { display:grid; grid-template-columns:340px minmax(0,1fr); height:calc(100dvh - 54px) }
+.stage { grid-column:2; grid-row:1; background:#c5e4e7; position:relative; overflow:hidden }
+#scene, #scene canvas { display:block; width:100%; height:100%; touch-action:none }
+aside { grid-column:1; grid-row:1; background:#f8faf6; padding:20px; overflow:auto; border-right:1px solid var(--line) }
+aside h2 { font-size:23px; letter-spacing:.04em }
+aside p, #baseline, #notice { font-size:13px; line-height:1.6; margin:8px 0; color:#44625b }
+#notice:not(:empty), .bad { color:var(--a); font-weight:600 }
+#notice { display:block; overflow-wrap:anywhere }
+#baseline { font-size:12px }
+#impact { color:#61452c }
+fieldset { min-width:0; border:0; margin:0; padding:0 }
+.title-row, .controls, .floating, #telemetry { display:flex; align-items:center; justify-content:space-between; gap:10px }
+button, select, .file { font-size:14px; line-height:1.55; border-radius:6px; min-height:38px }
+button:hover:not(:disabled), .file:hover { background:#e3efe6; color:var(--green) }
+button:disabled { opacity:.55; cursor:default }
+button.text { background:none; border:0; color:var(--green); padding:3px; font-size:13px }
+.file, fieldset button { display:block; text-align:center; width:100%; margin:10px 0 }
+.file { background:#145443; color:#fff }
+label { display:flex; gap:10px; align-items:center; justify-content:space-between; margin:9px 0; font-size:14px }
+label input[type=number] { width:98px; padding:6px; border:1px solid var(--line); background:#fff; border-radius:4px }
+.pilots { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.pilots label { display:grid; gap:4px; margin:0; min-width:0; font-weight:650 }
+select { padding:6px; background:white; min-width:0; max-width:100% }
+.pilots select { width:100%; font-weight:500 }
+.a { color:var(--a) }
+.b { color:var(--b) }
+table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; margin:12px 0 }
+th, td { text-align:right; padding:6px 0; border-bottom:1px solid var(--line) }
+th:first-child { text-align:left; font-weight:500 }
+details { border-top:1px solid var(--line); padding-top:9px; font-size:13px; margin:12px 0 }
+summary { color:var(--green); cursor:pointer; font-weight:600 }
+.help a { color:var(--green) }
+.floating { position:absolute; top:18px; left:18px; right:18px; pointer-events:none }
+.floating .controls { pointer-events:auto; gap:6px }
+#map-title, .floating button, .timeline, #loading { background:#fffff9ed; box-shadow:0 4px 22px #143b3520; border:0 }
+#map-title { font-weight:600; padding:9px 14px; border-radius:6px }
+#loading { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); padding:10px 18px; border-radius:8px }
+#loading:empty { display:none }
+.timeline { position:absolute; bottom:max(18px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); border-radius:12px; padding:13px 18px; width:min(580px,calc(100% - 36px)) }
+#seek { flex:1; min-width:0; accent-color:var(--green); cursor:pointer }
+#clock, #telemetry { font-variant-numeric:tabular-nums; font-size:13px }
+#clock { min-width:58px; text-align:right }
+#telemetry { margin-top:7px; font-weight:600 }
+@media(max-width:840px) {
+ main { display:flex; flex-direction:column; height:auto }
+ aside { overflow:visible; padding:16px; border:0 }
+ .stage { height:53dvh; min-height:350px }
+ .floating { top:10px; left:10px; right:10px }
+ #map-title, .floating button { padding:8px; font-size:12px }
+ .timeline { bottom:10px; width:calc(100% - 20px); padding:9px 12px }
+ #telemetry { gap:2px; font-size:11px }
+}
