@@ -1,0 +1,53 @@
+name: Check Dynamis against the frozen flight host
+on:
+  push:
+    branches: [codex/demiurge-packet-012]
+    paths: [.github/workflows/paired-dynamis.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  downstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 86778255fba6597afb4f4bfb89e437efbc257093
+          persist-credentials: false
+          path: sdk
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: styayur/Skimmer-Scraper
+          ref: 2636dcaa7a807c978d745938744dfcfa00758907
+          persist-credentials: false
+          path: host
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Test signed distribution and original controls on the same runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir results
+          gh run download 53097939429 -R "$GITHUB_REPOSITORY" -n sdk-candidate-53097939429-1 -D signed
+          (cd signed && sha256sum --strict -c SHA256SUMS.txt)
+          cd host
+          test "$(git rev-parse HEAD)" = "$(jq -r .skimmer ../sdk/acceptance/baseline.json)"
+          jq -r '.sha256 | to_entries[] | .value + "  " + .key' ../sdk/acceptance/baseline.json | sha256sum --strict -c -
+          npm ci
+          npm install --no-save --no-audit --no-fund ../signed/jielliuq-0.12.0.tgz
+          cp ../sdk/verification/{paired-motion,departure,lab-downstream}.test.ts tests/unit/
+          export JIELLIUQ_96="$GITHUB_WORKSPACE/sdk/acceptance/confluence"
+          for f in lab-downstream departure; do
+            JIELLIUQ_96_OUT="$GITHUB_WORKSPACE/results/$f.json" npx --no-install vitest run "tests/unit/$f.test.ts"
+          done
+          JIELLIUQ_BENCH_OUT="$GITHUB_WORKSPACE/results/paired.json" npx --no-install vitest run tests/unit/paired-motion.test.ts
+          cat ../results/paired.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: paired-dynamis
+          path: results/
+          if-no-files-found: error
