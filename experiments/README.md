@@ -1,5 +1,9 @@
 # Geometric experiments
 
+For a fresh run, use Node 24 and run `npm ci` and `npm run build` at the repository root. The scripts below use the SDK from that checkout. For a historical comparison, run the scripts and SDK from the same revision. Timing varies by machine.
+
+在仓库根目录用 Node 24 依次执行 `npm ci` 和 `npm run build`。复核历史数据时，脚本与引擎应来自同一版本。耗时取决于测试环境。
+
 ## Prediction on moving surfaces
 
 Run `node experiments/check-field.mjs` and `node experiments/moving-gate.mjs` after building, or copy the experiment files together to an external consumer of the pinned development tarball. These experiments do not change the released package or the host collision rules.
@@ -35,7 +39,7 @@ Accurate normals, a regular domain and a single source are strong assumptions. T
 
 ## Curvature and attitude on an extruded bend
 
-Copy `experiments/bends.mjs` into an independent Node 24 consumer with the pinned Jielliuq dev.2 archive and Three 0.187.0. Run `node bends.mjs`. A 120 Hz pilot traverses a flat approach, a 1.35 radian circular arc and a flat departure. Twelve strips cover three radii, two tessellations and both bend signs. The scalar heading filter only applies to this planar cross-section. Arc length along the mesh and its transported direction still control position.
+Run `node experiments/bends.mjs` for the current comparison. The original dev.2 study used a separate Node 24 project with the matching script, Jielliuq 0.10.0-dev.2 and Three 0.187.0. The current script also imports `planSurfaceRoute`, which requires the later Geodesia API. A 120 Hz pilot traverses a flat approach, a 1.35 radian circular arc and a flat departure. Twelve strips cover three radii, two tessellations and both bend signs. The scalar heading filter only applies to this planar cross-section. Arc length along the mesh and its transported direction still control position.
 
 The experiment exposed a rounding defect on dev.1. A 0.1201 m trace from (−0.022, 0, −0.3941) on a flat strip reached x = 0.569088 instead of 0.0981. Adding the last segment to the previous one rounded below the target. The trace projected onto another hinge. The regression test also reproduced a spurious crossing limit. The fixed implementation tests remaining length against the next edge before accumulating a step. Prior package pins and qualification records are retained under acceptance/geometric-dev1.
 
@@ -45,9 +49,13 @@ The experiment exposed a rounding defect on dev.1. A 0.1201 m trace from (−0.0
 
 ## Geodesia 0.11.0
 
-Run the three commands in the [comparison](../acceptance/geodesia/results.json)
-after `npm run build`. The earlier experiments remain available. The SDK now
-includes a separate row-checked heat solver and route planner.
+To compare the row-checked heat solver and route planner with the earlier methods, run these commands after building. Use [v0.11.0](https://github.com/styayur/Jielliuq/tree/v0.11.0) to reproduce the [recorded comparison](../acceptance/geodesia/results.json).
+
+```sh
+node experiments/bends.mjs
+node verification/heat.mjs
+node verification/scenarios.mjs
+```
 
 * On the 48 × 48 open cylinder at unit diffusion, the old criterion stopped
   with an unresolved gradient. The new solve took 79 heat iterations and 212
@@ -75,8 +83,14 @@ includes a separate row-checked heat solver and route planner.
 
 ## Dynamis 0.12.0
 
-After `npm run build`, run the two scripts in the
-[results](../acceptance/dynamis/results.json). At 20 m/s, both the nine-command
+After building [v0.12.0](https://github.com/styayur/Jielliuq/tree/v0.12.0), run the door study and the Lab scenarios. Compare the output with the [recorded results](../acceptance/dynamis/results.json).
+
+```sh
+node experiments/adaptive-gate.mjs
+node verification/scenarios.mjs
+```
+
+At 20 m/s, both the nine-command
 baseline and adaptive search crossed 50 of 72 moving doors. The analytic box
 audit also verified 19 complete stops for the new search. Three cases still
 refused. The 32-sweep prefix found a checked proposal in 68 cases. Median

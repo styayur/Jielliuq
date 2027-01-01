@@ -1,4 +1,6 @@
-# Jielliuq 界流引擎研发路线图
+# Jielliuq 界流引擎研发路线图（v0.1.0 至 v0.3.0）
+
+这里保留立项方案和早期版本的验收记录。安装与试飞请看[项目首页](.github/README.md)，后续版本见[变更记录](CHANGELOG.md)。下文的任务状态、接口草案和参赛条件仅反映当时的情况。
 
 ## v0.3.0 Developer Experience
 
@@ -11,7 +13,7 @@
 
 ## v0.1.0 Genesis 实施记录 · 2026-11-30
 
-本轮负责人为 Codex。范围为 J01–J09、G0–G4，独立包沿用 AGPL-3.0-only。下方保留立项背景和原始验收门槛。执行证据见 [基线清单](acceptance/baseline.json)、[验收矩阵](acceptance/README.md)、[性能原始数据](acceptance/performance.json) 与 [Skimmer 补丁](integration/README.md)。J01–J09 与 G0–G4 已完成。发行提交为 [a5e8e4d](https://github.com/styayur/Jielliuq/commit/a5e8e4d2f8d95cd4fa83eb7fae6bdde7797cf33b)，源码、内核、Lab、校验清单及接入补丁见 [v0.1.0 Genesis](https://github.com/styayur/Jielliuq/releases/tag/v0.1.0)。
+首版由 Codex 负责，独立包沿用 AGPL-3.0-only。下方保留立项背景和原始验收门槛。执行证据见 [基线清单](acceptance/baseline.json)、[验收矩阵](acceptance/README.md)、[性能原始数据](acceptance/performance.json) 与 [Skimmer 补丁](integration/README.md)。J01–J09 与 G0–G4 已完成。发行提交为 [a5e8e4d](https://github.com/styayur/Jielliuq/commit/a5e8e4d2f8d95cd4fa83eb7fae6bdde7797cf33b)，源码、内核、Lab、校验清单及接入补丁见 [v0.1.0 Genesis](https://github.com/styayur/Jielliuq/releases/tag/v0.1.0)。
 
 | 门槛 | 本轮证据 |
 | - | - |
@@ -21,21 +23,21 @@
 | G3 · J05、J08 | Skimmer 有限拱廊 115 个采样点相同，#96 的 53 个采样点相同。[原始轨迹与性能变化](acceptance/README.md) |
 | G4 · J07、J09 | 干净检出重建、4 项发行附件匿名下载及哈希通过，线上静态文件与 ZIP 全部一致。[发行核验](acceptance/published-v0.1.0.json) · [在线 Lab](https://styayur.github.io/Jielliuq/) · [公开浏览器回放记录](acceptance/public-lab.json) |
 
-J10 的下一步是按原 2.300 s 门槛修复 #96。拱廊提前脱离时的保守碰撞暂停已留存完整输入。J11–J14、P2 扩展及独立参赛事项继续待办。
+v0.1.0 的 #96 未达 2.300 s 门槛。拱廊提前脱离时的保守碰撞暂停已留存完整输入。J11–J14、P2 扩展及独立参赛事项继续待办。
 
 Jielliuq（界流）定位为由 Skimmer-Scraper 的真实需求驱动、面向 AI 协作开发的专用空间运动引擎。首版要交付一份可独立调用的运动内核、一个 Three.js（网页三维渲染库）实验场，以及 Skimmer 对同一内核的真实接入；价值集中在贴面运动、明确的控制接口和可复现的失败诊断。
 
 立项时的维护基准：2026 年 11 月 30 日，时间记录使用 Asia/Shanghai。当时阶段为立项与抽离规划，Jielliuq 独立包的完成状态待登记。下文“已实现”限定于有链接证据的 Skimmer 或 V2Wpro 能力；研发任务、接口和数值门槛均按规划管理。
 
-> [!CALLOUT]
+> [!NOTE]
 >
-> **当前优先事项**：冻结 Skimmer v0.11.0 基线，跑通有限静态场景的独立运动入口，再验证下游接入。完整城市流送、复杂动态物体和通用工具平台随后按真实需要推进。
+> **立项时的优先事项**：冻结 Skimmer v0.11.0 基线，跑通有限静态场景的独立运动入口，再验证下游接入。完整城市流送、复杂动态物体和通用工具平台随后按真实需要推进。
 >
-> **参赛阻塞**：用户已决定不制作演示视频；官网提交说明仍包含视频要求，工具／Agent 方向还要求 DGX Spark 部署方案。研发可继续，参赛完整性单独验收。
+> **参赛阻塞**：项目未计划制作演示视频，官网提交说明仍包含视频要求，工具／Agent 方向还要求 DGX Spark 部署方案。研发可继续，参赛完整性单独验收。
 
 # 产品目标与范围
 
-延续此前「Steam游戏引擎规律」与「游戏开发赛事历史」中的构想：以 Skimmer 的空间运动为起点，尽快形成可复用、Agent 友好的开源工具。这里的 Agent 指能读取状态、调用工具并依据结果继续行动的程序。Three.js 继续负责三维呈现，界流负责位置、速度、朝向、表面约束、碰撞反馈和可重复执行。
+界流从 Skimmer 的空间运动中提取可复用的接口，供开发者和 Agent 调用。这里的 Agent 指能读取状态、调用工具并依据结果继续行动的程序。Three.js 继续负责三维呈现，界流负责位置、速度、朝向、表面约束、碰撞反馈和可重复执行。
 
 首个使用者是 Skimmer，第二个使用场景是独立 Jielliuq Lab。Lab 必须脱离 Skimmer 的界面、美术和剧情运行，但使用同一份运动实现。成熟度按行为稳定、接入成本和失败可复现衡量，功能数量不作为完成标准。
 
@@ -45,13 +47,13 @@ Jielliuq（界流）定位为由 Skimmer-Scraper 的真实需求驱动、面向 
 
 固定步指每次使用相同模拟时长更新运动；ECS 是将游戏对象拆成实体、数据组件和处理系统的架构。刚体指运动中形状保持不变的物体，WASM 是可在浏览器等环境执行的二进制程序格式。首版无需引入新的对象管理框架。
 
-# 当前能力与证据
+# 立项时的能力与证据
 
 | 来源项目 | 冻结基准 | 在界流中的位置 |
 | - | - | - |
 | [Skimmer-Scraper v0.11.0 Kinetic City](https://github.com/styayur/Skimmer-Scraper/releases/tag/v0.11.0) | [2636dca](https://github.com/styayur/Skimmer-Scraper/tree/2636dcaa7a807c978d745938744dfcfa00758907) | 运动行为、参数与回归样例的抽取基线 |
 | [V2Wpro v0.4.0 Topogenesis](https://github.com/styayur/V2Wpro/releases/tag/v0.4.0) | [241bd0e](https://github.com/styayur/V2Wpro/tree/241bd0eec72439d77a43e8d289cc29c714bf0e4e) | 世界与碰撞几何生产者，以及诊断回读方 |
-| Jielliuq | [v0.1.0 Genesis](https://github.com/styayur/Jielliuq) | [独立运行与下游对照证据](acceptance/README.md) |
+| Jielliuq | [v0.1.0 Genesis](https://github.com/styayur/Jielliuq/releases/tag/v0.1.0) | [独立运行与下游对照证据](acceptance/README.md) |
 
 基线来自项目源码与既有发布记录；本路线图中的历史结果不是本次重新运行测试所得。后续回归测试指检查改动是否破坏原有行为。
 
@@ -66,7 +68,7 @@ Jielliuq（界流）定位为由 Skimmer-Scraper 的真实需求驱动、面向 
 | 诊断与受控实验 | 既有实验可固定输入；[玩家观测说明](https://github.com/styayur/Skimmer-Scraper/blob/2636dcaa7a807c978d745938744dfcfa00758907/docs/FLYABLE-ARCHITECTURE.md) 为 15 Hz 采样、最长两分钟 | 完整输入回放协议仍需新增 |
 | Agent 接口与模型闭环 | 源项目伴机能力不能自动成为独立引擎 API | 本文提出接口与演示验收，尚未完成 |
 
-必须保留的已知问题：[Skimmer #96](https://github.com/styayur/Skimmer-Scraper/issues/96) 的斜向 S 曲线样例，seed 为 `661077278`，比原定释放时刻晚 0.067 s 回到自由飞行。v0.11.0 受控测试为 34 条路线中 33 条满足预定结果；零采样侵入不能推导成任意轨迹绝对无穿透。复杂凹角、相交体和非流形接缝继续参考 [#76](https://github.com/styayur/Skimmer-Scraper/issues/76)。非流形指几何连接不符合正常连续表面的条件。
+必须保留的已知问题：[Skimmer #96](https://github.com/styayur/Skimmer-Scraper/issues/96) 的斜向 S 曲线样例，seed 为 `661077278`，原实现到第 279 步（2.325 s）才回到自由飞行，比 2.300 s 的期限晚 0.025 s。浏览器在 2.367 s 首次采到该状态，详见[逐步对照](acceptance/confluence/ISSUE-96.md)。v0.11.0 受控测试为 34 条路线中 33 条满足预定结果；零采样侵入不能推导成任意轨迹绝对无穿透。复杂凹角、相交体和非流形接缝继续参考 [#76](https://github.com/styayur/Skimmer-Scraper/issues/76)。非流形指几何连接不符合正常连续表面的条件。
 
 # 空间运动核心机制
 
@@ -186,13 +188,13 @@ v0.1 的严格支持范围为有限静态场景、一个玩家运动体、既定
 
 | 任务 | 状态 | 启动条件 | 验收 |
 | - | - | - | - |
-| J10 修复 S 曲线释放延迟 | 原 #96 已通过，扩展保留集待验证 | J04 已能复现 #96 | 保留原 2.300 s 门槛和原输入，满足首个安全自由飞行 tick；新增预先冻结的斜向样例验证，无新增撞击，不改断言迁就结果 |
+| J10 修复 S 曲线释放延迟 | v0.2.0 通过原场景的 may-reject 判定，扩展保留集待验证 | J04 已能复现 #96 | 保留原 2.300 s 门槛和原输入，满足首个安全自由飞行 tick；新增预先冻结的斜向样例验证，无新增撞击，不改断言迁就结果 |
 | J11 流送与世界切换 | 待办 | 有限世界接入稳定 | 碰撞体注册撤销有确定时点；覆盖缺失暂停或拒绝，恢复后状态连续；世界版本切换使旧接触和旧命令失效 |
 | J12 简单动态表面 | 待办 | 静态验收通过，Skimmer 有实际场景 | 先支持一类平移或旋转平台；明确相对速度和支持变换范围；同输入可复现 |
 | J13 GLB 输入验证 | 待办 | 一个标准资产已跑通 | 合格场景通过，缺碰撞层、退化几何、非法变换等坏样例稳定拒绝并定位原因 |
 | J14 完整 Skimmer 迁移 | 待办 | J10 至 J13 按所需能力通过 | 对真实长飞、翻转和世界导入做回归；移除受替换路径的重复实现，并验证运行资源有界 |
 
-J10–J14 继续待办。J10 已具备双版本原资产复现记录，仍保留 2.300 s 原门槛。J11–J14 及 P2 扩展未纳入 v0.1.0 验收。C01–C03 独立排期。
+v0.1.0 时 J10–J14 尚待完成。J10 的双版本复测沿用原资产和 2.300 s 门槛。v0.2.0 在失去支撑后提前恢复自由飞行，仍未证明能持续贴面或按请求主动脱离。J11–J14 及 P2 扩展未纳入 v0.1.0 验收。C01–C03 独立排期。
 
 ## P2 扩展进入条件
 
@@ -200,7 +202,7 @@ J10–J14 继续待办。J10 已具备双版本原资产复现记录，仍保留
 
 # Agent 友好的 API 与数据契约
 
-API 是程序调用界流的公开接口。首版先提供本地 TypeScript（带类型检查的 JavaScript）与可序列化 JSON（可保存和交换的结构化文本数据），接口名以下列草案为起点；所有示例均为待实现设计。模型负责较低频率的决策，内核持续使用固定步。浏览器主循环或测试 runner（驱动测试执行的程序）中只允许一个推进时钟的所有者，避免人类输入与 Agent 各推进一次。
+API 是程序调用界流的公开接口。首版先提供本地 TypeScript（带类型检查的 JavaScript）与可序列化 JSON（可保存和交换的结构化文本数据），下例保留立项时的接口草案，实际调用请查阅相应版本的 [SDK 文档](docs/START.md)。模型负责较低频率的决策，内核持续使用固定步。浏览器主循环或测试 runner（驱动测试执行的程序）中只允许一个推进时钟的所有者，避免人类输入与 Agent 各推进一次。
 
 | 操作 | 语义与边界 |
 | - | - |
@@ -306,9 +308,11 @@ const replay = sim.exportReplay();
 | Agent 自动试玩 | 给出一项成功条件，查看状态读取、动作、反馈与重试 | 实际闭环是否成立；脚本与模型模式分别标注 |
 | Skimmer 接入证明 | 在受测有限世界飞行，对照 Lab 的配置与引擎版本 | 同一内核被真实游戏使用 |
 
-网页叠加层只展示当前模式、表面距离、净空、关键事件和实验结果，详细数据放在诊断面板。用户不制作演示视频的决定保持不变，公开网页与报告先形成完整可审阅成果。
+网页叠加层只展示当前模式、表面距离、净空、关键事件和实验结果，详细数据放在诊断面板。当时的演示计划只包括公开网页与报告。
 
-# 魔搭参赛条件与交付清单
+# 魔搭参赛条件与交付清单（2026 年立项记录）
+
+以下勾选状态保留立项时的进度。v0.3.0 后续记录了[模型调用和部署模拟](acceptance/v0.3.0.md)，并提供了[单机部署方案](deployment/dgx-spark/README.md)。当时未在 DGX Spark 实机上验证。
 
 ## 已核实条件与待解决事项
 
@@ -318,7 +322,7 @@ const replay = sim.exportReplay();
 
 | 项目 | 当前状态 | 关闭条件 |
 | - | - | - |
-| B01 视频与用户决定冲突 | 阻塞；保持不制作视频 | 取得工具方向无视频提交可接受的明确答复；没有答复就不标记材料齐全。[手记模板](https://modelscope.cn/posts/437860) 亦有视频字段 |
+| B01 视频要求与演示计划冲突 | 阻塞；保持不制作视频 | 取得工具方向无视频提交可接受的明确答复；没有答复就不标记材料齐全。[手记模板](https://modelscope.cn/posts/437860) 亦有视频字段 |
 | B02 AI 原生闭环与部署 | 待实现与核验 | C02 的真实执行记录与 C03 的部署方案；模型型号、版本、硬件需求和实测状态明确 |
 | B03 原创与来源边界 | 待核实 | 区分 Skimmer 复用代码、界流新增成果及原作参赛史，按官方首次公开与既有参赛成果限制核定资格 |
 | B04 账户与提交状态 | 待登记 | Jielliuq 的报名审核、创空间、手记和提交回执分别有链接；不沿用 Skimmer 已上传的状态 |
@@ -355,7 +359,7 @@ const replay = sim.exportReplay();
 
 # 维护约定与任务记录
 
-路线图维护三类记录：当前能力表说明产品能做什么；任务表说明下一步做什么；技术假设表说明尚需什么证据。代码和 API 细节以版本化仓库文档为准，Page 保留决策、优先级、状态和可追踪链接，减少重复维护。
+能力表记录已有证据，任务表安排工作，技术假设表说明需要补充的验证。代码和 API 细节以对应版本的仓库文档为准。
 
 | 状态 | 含义与迁移要求 |
 | - | - |
@@ -388,13 +392,9 @@ const replay = sim.exportReplay();
 
 - [ ] 同步核定 C01，回填报名、视频与来源条件；研发任务按自身验收继续推进。
 
-```codex-prompt
-更新本页的 Jielliuq 研发路线图。先核对 Skimmer、V2Wpro 和 Jielliuq 已登记仓库的最新提交与我提供的验收证据，只更新受影响的能力、任务、假设和阻塞项。保留历史失败记录，写明本次变更、证据链接和下一项最优先工作。
-```
-
 # 主要依据
 
-- 既有构想：2026 年 11 月 29 日「Steam游戏引擎规律」与 11 月 30 日「游戏开发赛事历史」中的项目定位、手动上传和不做视频决定。
+- 2026 年 11 月 29 至 30 日的立项讨论确定了项目定位、手动上传和不制作视频的计划。
 
 - 实现基线：[Skimmer 固定源码](https://github.com/styayur/Skimmer-Scraper/tree/2636dcaa7a807c978d745938744dfcfa00758907)、[表面运动机制](https://github.com/styayur/Skimmer-Scraper/blob/2636dcaa7a807c978d745938744dfcfa00758907/docs/SURFACE-GLIDE.md)、[架构](https://github.com/styayur/Skimmer-Scraper/blob/2636dcaa7a807c978d745938744dfcfa00758907/docs/ARCHITECTURE.md)、[Issue 96](https://github.com/styayur/Skimmer-Scraper/issues/96)。
 
