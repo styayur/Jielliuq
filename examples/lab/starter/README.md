@@ -1,8 +1,10 @@
 # 界流 Three.js Starter
 
-在 Node.js 22.12+ 或 24+ 环境中运行 `npm install`，再运行 `npm run dev`。vendor/ 中的 Jielliuq 归档 随 ZIP 提供。Three.js 和 Vite 按锁定版本从 npm 安装。
+解压项目 ZIP，在包含 `package.json` 的目录中用 Node.js 22.12+ 或 24+ 运行 `npm install`，再运行 `npm run dev`。界流引擎从随包提供的 `vendor/` 目录安装。Three.js 和 Vite 的版本由 `package.json` 指定，首次安装时从 npm 下载。
 
-`project.json` 保存场景、碰撞网格、出生状态和运动参数。修改后刷新页面。空网格列表使用所有静态三角网格。坐标与速度单位为 m 和 m/s，角度使用弧度。自带拱廊与本地导入模型均从 public/worlds 读取。
+在 `project.json` 中设置场景、碰撞网格、初始状态和运动参数，修改后刷新页面。坐标以米为单位，速度用米每秒，角度用弧度。
+
+要换用自己的模型，请把不含动画、已嵌入纹理和缓冲区的静态 GLB 文件保存为 `public/worlds/import.glb`。将 `course` 设为 `"local"`，`asset` 设为 `"./worlds/import.glb"`，并在 `collisionMeshes` 中填入模型的碰撞网格名称。设为 `[]` 会使用所有静态三角网格。
 
 `npm run build` 生成可上传的 dist 目录。使用 HTTPS 或 localhost 提供静态服务，以支持世界指纹校验。运行 `npm run preview` 可在本地验证构建产物。
 

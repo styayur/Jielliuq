@@ -20,7 +20,12 @@
 
 ## 本地复现
 
-在 Jielliuq 运行下列命令。V2W_FROZEN 为 d5d1008af76b35d05ab81d88a893243ff86732a2 的独立 V2Wpro 检出，先在其内运行 npm ci。另准备 baseline.json 指定的干净 Skimmer 临时副本 HOST，先在其中运行 npm ci 并测试四套原始单元。下列示例用 PowerShell，OUT 为新建的仓库外工作目录。
+在独立目录检出 Jielliuq 探针提交 `05343ff8a31cee23ea0ab93699bc7ff5c78ccfde`。这份源码打包生成下面命令所用的 `jielliuq-0.6.0-alpha.1.tgz`。在 PowerShell 中先将下列变量设为绝对路径，再从该检出的根目录运行命令。
+
+- `$V2W_FROZEN` 指向 V2Wpro 提交 `d5d1008af76b35d05ab81d88a893243ff86732a2` 的独立检出。先在其中运行 `npm ci`。
+- `$V2W` 指向含 `lab/core/envelope.js` 的 V2Wpro 实验版本。`$PACKAGE_DIR` 指向待测实验世界的解包目录，根目录应含 `manifest.json` 和清单引用的资源。
+- `$HOST_DIR` 指向 [baseline.json](../baseline.json) 指定的 Skimmer 临时副本。先在其中运行 `npm ci` 并执行原始四套单元测试。
+- `$OUT` 指向仓库外新建的空目录。
 
 ```powershell
 npm ci

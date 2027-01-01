@@ -26,7 +26,7 @@
 
 ## 重跑
 
-在本仓库执行 `npm ci`、`npm run build`、`npm test`、`npm run agent` 和 `npm run build:lab`。用静态 HTTP 服务打开 modelscope-upload。执行 `node verification/lab.mjs http://localhost:8080 output-directory` 可在干净 Chromium 会话完成两场景、重置、单步、主动脱离、导入导出及捕获失败重放；CHROME_BIN 可指定本机 Chrome。示例截图见 [桌面](lab.png) 和 [窄屏](lab-mobile.png)。
+在独立目录检出 [v0.1.0](https://github.com/styayur/Jielliuq/tree/v0.1.0)，从仓库根目录执行 `npm ci`、`npm run build`、`npm test`、`npm run agent` 和 `npm run build:lab`。将 `modelscope-upload` 作为本地静态站的根目录，以下示例使用端口 8080。为每次重跑另选一个新的 `output-directory`。执行 `node verification/lab.mjs http://localhost:8080 output-directory` 可在干净 Chromium 会话完成两场景、重置、单步、主动脱离、导入导出及捕获失败重放；CHROME_BIN 可指定本机 Chrome。示例截图见 [桌面](lab.png) 和 [窄屏](lab-mobile.png)。
 
 在冻结的 Skimmer 工作树安装其锁文件，再从本仓库运行 `node verification/source-suites.mjs /path/to/skimmer output.json`。原版对照直接在 Skimmer 跑 `npx vitest run tests/unit/fixedStep.test.ts tests/unit/flightModel.test.ts tests/unit/surfaceTrajectory.test.ts tests/unit/surfacePatchGraph.test.ts`。套件保留原文件及断言，通过解析器仅更换抽取模块。
 
