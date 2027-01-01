@@ -12,8 +12,15 @@ limits](GEOMETRY.md) and [adaptive search guide](ADAPTIVE.md).
 切换自适应与恒加速度模式。参见[曲面与碰撞](GEOMETRY.md)及
 [自适应规划](ADAPTIVE.md)。
 
-Install `npm install ./jielliuq-0.12.0.tgz` from the
-[release archives](https://github.com/styayur/Jielliuq/releases).
+For the [0.12.0 source](https://github.com/styayur/Jielliuq/tree/v0.12.0),
+run `npm pack` after `npm run build`. Copy the resulting `jielliuq-0.12.0.tgz`
+to your project and run `npm install ./jielliuq-0.12.0.tgz`. For a published SDK,
+choose the matching archive from the [latest stable release](https://github.com/styayur/Jielliuq/releases/latest).
+Replay older recordings on their original SDK.
+
+使用 [0.12.0 源码](https://github.com/styayur/Jielliuq/tree/v0.12.0)时，构建完成后运行
+`npm pack`。将生成的 `jielliuq-0.12.0.tgz` 复制到自己的项目目录，再运行
+`npm install ./jielliuq-0.12.0.tgz`。如需已发布的 SDK，请从[最新正式版](https://github.com/styayur/Jielliuq/releases/latest)下载对应版本的压缩包。
 历史录像和世界身份继续搭配录制时的 SDK。
 
 ## Geodesia · 0.11.0
