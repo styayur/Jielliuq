@@ -1,0 +1,78 @@
+:root {
+  font: 15px/1.5 "Microsoft YaHei UI", system-ui, sans-serif;
+  color: #193632;
+  background: #f0f3ed;
+  --line: #bdcfc3;
+  --green: #145443;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+header, .bar, .toolbar, .actions { display: flex; align-items: center; gap: 8px }
+header { background: #143b35; color: #f3f6eb; padding: 12px 4vw; justify-content: space-between }
+h1 { font-size: 23px }
+h1 span { margin-left: 5px; font-size: 14px; font-weight: 400 }
+#version, kbd, .hud, dd { font: 13px/1.5 Consolas, monospace }
+#version { color: #bee1cc }
+.bar { justify-content: space-between; margin-bottom: 10px }
+.bar label { font-weight: 600 }
+button, select, .file {
+  border: 1px solid var(--line); background: #fafcf7; color: inherit;
+  border-radius: 4px; padding: 7px 12px; font: inherit; cursor: pointer;
+}
+button:hover, select:hover, .file:hover { border-color: var(--green) }
+:focus-visible, .file:focus-within { outline: 2px solid #006b65; outline-offset: 2px }
+button.primary, button[aria-expanded=true] { background: var(--green); color: white }
+button:disabled { opacity: .55; cursor: wait }
+kbd { font-size: 11px; opacity: .8 }
+#viewport { background: #dae8df; overflow: hidden }
+canvas { display: block; width: 100%; height: 100% }
+.hud, #render-note { position: absolute; z-index: 1; background: #143b35; color: white; padding: 6px 10px }
+.hud { top: calc(var(--flight-top, 0px) + 12px); left: 12px; display: flex; gap: 14px }
+#render-note { bottom: 12px; left: 12px }
+.toolbar, .actions, .legend { flex-wrap: wrap }
+.keys, #status, .legend { margin-top: 8px; font-size: 13px }
+.keys { color: #455f53 }
+#status, dd, #events { overflow-wrap: anywhere }
+aside { border-left: 1px solid var(--line); padding-left: 18px; min-width: 0 }
+h2 { font-size: 18px }
+h3 { margin: 16px 0 6px; font-size: 15px }
+dl div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); padding: 3px 0 }
+dd { text-align: right }
+.steer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px }
+#yaw { accent-color: var(--green) }
+.legend { display: flex; gap: 4px 12px }
+.legend span:nth-child(1) { color: #086564 }
+.legend span:nth-child(2) { color: #8d5900 }
+.legend span:nth-child(3) { color: #384e91 }
+.legend span:nth-child(4) { color: #b13036 }
+#events { max-height: 10rem; overflow: auto; margin: 0; padding: 0; list-style: none }
+#events button { width: 100%; text-align: left; padding: 4px 6px; font: 12px/1.5 Consolas,monospace }
+#events button[aria-current=true] { border-color: #744191; color: #64337d }
+.actions > *, #follow, #step { font-size: 13px }
+.file { position: relative; overflow: hidden }
+.file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+header { min-height: 54px }
+.flight-layout {
+  position: relative; display: block; height: calc(100dvh - 54px); max-width: none; margin: 0; padding: 0; isolation: isolate
+}
+.flight-layout .stage, #viewport { position: absolute; inset: 0; height: 100%; width: 100%; min-height: 0; border: 0 }
+.stage > .bar { position: absolute; z-index: 2; top: calc(var(--flight-top, 0px) + 13px); right: 14px; gap: 8px }
+.stage > .bar label { background: #f0f3ed; padding-left: 8px; border-radius: 4px }
+.toolbar, .keys, #status { position: absolute; z-index: 2; left: 14px }
+.toolbar { bottom: 43px; margin: 0 }
+.keys, #status:not(:empty) { background: #f4f7f1f2; border-radius: 3px; padding: 4px 8px; right: auto; max-width: calc(100% - 28px) }
+.keys { bottom: 10px }
+#status { bottom: 92px }
+#diagnostics { position: absolute; z-index: 3; top: calc(var(--flight-top, 0px) + 65px); right: 14px; bottom: auto;
+  width: min(300px,calc(100% - 28px)); max-height: calc(100% - var(--flight-top, 0px) - 157px); overflow: auto;
+  padding: 14px; background: #f4f7f1; border: 1px solid var(--line); border-radius: 5px }
+#viewport:focus { outline-offset: -2px }
+@media (max-width: 700px) {
+  .stage > .bar { top: calc(var(--flight-top, 0px) + 50px); left: 10px; right: auto }
+  .keys { font-size: 11px }
+  .toolbar { bottom: 53px; left: 10px }
+  .toolbar button { padding: 6px 9px }
+  #diagnostics { top: calc(var(--flight-top, 0px) + 98px); max-height: calc(100% - var(--flight-top, 0px) - 192px) }
+  #status { bottom: 98px }
+}

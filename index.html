@@ -15,6 +15,9 @@
   <style>
     a.site-notice,#spatial a.site-notice{position:fixed;margin:0;z-index:4;right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f7fcf9ef;color:#163934;box-shadow:0 1px 5px #1233;text-decoration:none}
     @media(max-width:640px){a.site-notice,#spatial a.site-notice{top:66px;bottom:auto;right:14px}}
+    #spatial a.port-course{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:13px;border:1px solid #b2cdbe;border-radius:8px;background:#e7f2ea;color:#123f38;font-weight:600;text-decoration:none}
+    #spatial a.port-course:hover,#spatial a.port-course:focus-visible{background:#d0e8dc}
+    #spatial a.port-course::after{content:'↗'}
   </style>
 </head>
 <body>
@@ -23,5 +26,21 @@
   </nav><span id="version"></span></header>
   <div id="app"></div>
   <a class="site-notice" href="./source.html" aria-label="版本与许可" title="版本与许可"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a>
+  <script>
+    // Deployment-only navigation for the separately versioned course example.
+    const panel = document.getElementById('app');
+    new MutationObserver(() => {
+      const section = panel.querySelector('#inside');
+      if (!section || section.querySelector('.port-course') ||
+          !section.querySelector('.choices, a[href="?view=builder"]')) return;
+      const link = document.createElement('a');
+      link.href = './course/';
+      link.className = 'port-course';
+      link.textContent = document.documentElement.lang.startsWith('en')
+        ? 'Harbour courses · Compare two Atlas pilots' : '港湾试飞 · 对比两套 Atlas 操纵';
+      if (section.querySelector('.choices')) section.prepend(link);
+      else section.append(link);
+    }).observe(panel, { childList: true, subtree: true });
+  </script>
 </body>
 </html>
