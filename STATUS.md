@@ -1,6 +1,19 @@
+# SDK verification history
+
+For the [Dynamis SDK and installation guide](.github/README.md#sdk-0120),
+see the [0.12.0 release](https://github.com/styayur/Jielliuq/releases/tag/v0.12.0).
+The checks below describe earlier versions. Reproduce each result with its
+original source, archive and recording.
+
+The installed-package check compares the entire npm archive with a pinned
+SHA-256. This includes the root READMEs and the guides under `docs/`.
+For changes to the GitHub project overview alone, edit
+[`.github/README.md`](.github/README.md) and verify that the SDK archive
+still matches the release.
+
 # Kinematogenesis · 0.7.0
 
-The root package now includes the [rigid API](docs/RIGID.md).
+The [0.7.0 package](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0) introduced the [rigid API](docs/RIGID.md).
 Build with `npm ci`, `npm run build`, `npm test`, `npm run agent`, and `npm run build:lab`.
 Use `node verification/rigid-consumer.mjs` for the installed package,
 `node verification/scenarios.mjs` for full trajectories and
@@ -11,7 +24,7 @@ The alpha packaging and acceptance instructions below apply to commit 5b3446b598
 
 [Independent 0.7.0-alpha.1 build](kinematogenesis/README.md) · [中文](kinematogenesis/README.zh-CN.md) · [Tests and limitations](kinematogenesis/EVIDENCE.md)
 
-The root package remains the reproducible 0.6.0 release. Build the experimental package with `node kinematogenesis/package.mjs` after `npm ci`. The preview adds finite rigid motion and is excluded from production admission.
+At the preview commit, the root package still built the reproducible 0.6.0 release. Build the experimental package with `node kinematogenesis/package.mjs` after `npm ci`. The preview adds finite rigid motion and is excluded from production admission.
 
 # Morphogenesis 0.6.0
 

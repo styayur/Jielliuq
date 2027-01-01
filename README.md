@@ -1,36 +1,40 @@
 # Jielliuq 界流
 
-Jielliuq simulates surface flight at 120 Hz. Guide a body into a glide, cross
-a seam and release it into free flight. Run the same motion in Node.js or
-explore it in the browser.
+## Dynamis 0.12.0
 
-[Fly](https://styayur.github.io/Jielliuq/) · [Latest stable release](https://github.com/styayur/Jielliuq/releases/latest) · [Integration guide](docs/START.md) · [Changelog](CHANGELOG.md) · [简体中文](README.zh-CN.md)
+[Cross the tidal bridge](https://styayur.github.io/Jielliuq/?experiment=14&lang=en).
+Press **B** to try Split gates or Visibility limit. [Moving surfaces](docs/GEOMETRY.md)
+and [adaptive control](docs/ADAPTIVE.md) describe the supported motions and refusal cases.
 
 ## Geodesia 0.11.0
 
 [Fly the ridge](https://styayur.github.io/Jielliuq/?experiment=13&lang=en).
-Switch between **Preview** and **Fixed** to compare the load through a bend.
-Press **I** and open **Geodesic experiment** to compute distances on a cylinder.
+Toggle Preview and Fixed to compare bending load. Use **I** for the heat
+distance experiment. [SDK setup](docs/START.md) · [Planner and limits](docs/GEOMETRY.md)
 
-To use this version in your project, download `jielliuq-0.11.0.tgz` from
-[v0.11.0](https://github.com/styayur/Jielliuq/releases/tag/v0.11.0) and run
-`npm install ./jielliuq-0.11.0.tgz` from the directory containing the archive.
-Keep each recording with the SDK that created it.
+## Earlier releases
 
-The [builder](https://styayur.github.io/Jielliuq/?view=builder) imports a
-static GLB, lets you test a flight and exports the settings or a Vite project
-with your model. Try the [Agent experiment](https://styayur.github.io/Jielliuq/?view=agent)
-or use Skimmer's original camera and controls in
+The [0.10 SDK guide](docs/START.md) covers the new surface queries,
+bounded prediction and a standalone moving-obstacle example. Experimental.
+Use the original engines for archived recordings.
+
+## Kinematogenesis 0.7.0
+
+Run `npm ci && npm run build && npm run lab` with Node 24. The root SDK includes
+[rigid motion, host clocks, local planning and V2Wpro](docs/RIGID.md).
+Open the experiment library with B and the inspector with X. I opens help.
+Existing static entry points and the previous builder remain available.
+Install `npm install ./jielliuq-0.7.0.tgz` from [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0). Skimmer keeps its default solvers. Use `?motion=kinematogenesis&region=migration` in a build with Migration Deck. Replay older recordings on their original SDK.
+
+A 120 Hz surface flight kernel for static triangle meshes. Simulate capture,
+gliding, transfers and release in Node.js or fly the same model in a browser.
+
+[Fly](https://styayur.github.io/Jielliuq/) · [Import a GLB](https://styayur.github.io/Jielliuq/?view=builder) · [Integration guide](docs/START.md) · [简体中文](https://github.com/styayur/Jielliuq/blob/main/README.zh-CN.md)
+
+The builder exports settings or a Vite project with your model. Press **I**
+in flight for diagnostics. For the original Skimmer camera and controls, try
 [Gallery](https://styayur.github.io/Jielliuq/skimmer/?course=gallery) or
 [Helix](https://styayur.github.io/Jielliuq/skimmer/?course=helix).
-
-## Dynamis 0.12.0
-
-To try the tidal bridge, build the Lab from the
-[0.12.0 source](https://github.com/styayur/Jielliuq/tree/v0.12.0) using the
-commands below. Select **Dynamis**, then press **B** for **Split gates** or
-**Visibility limit**. See [moving surfaces](docs/GEOMETRY.md) and
-[adaptive control](docs/ADAPTIVE.md) for supported motions and refusal cases.
 
 ## Run the Lab
 
@@ -44,25 +48,7 @@ npm run agent
 npm run lab
 ```
 
-For a static build, run `npm run build:lab`. The site is written to
-`modelscope-upload/`. For the bridge example without a browser, run
-`node examples/geometric/bridge.mjs` after building the 0.12.0 SDK.
-
-## Earlier releases
-
-The [0.10 SDK guide](docs/START.md#geometric-intelligence--0100) covers
-experimental surface queries, bounded prediction and a moving-obstacle example.
-
-### Kinematogenesis 0.7.0
-
-Download the SDK from [v0.7.0](https://github.com/styayur/Jielliuq/releases/tag/v0.7.0)
-and run `npm install ./jielliuq-0.7.0.tgz`. See [rigid motion, host clocks,
-local planning and V2Wpro](docs/RIGID.md). In the Lab, **B** opens the library,
-**X** opens the inspector and **I** opens help. In a Skimmer build with Migration
-Deck, use `?motion=kinematogenesis&region=migration`. The default worlds keep
-their original solvers.
-
-### Streamed static worlds · 0.6.0 Morphogenesis
+## Streamed static worlds · 0.6.0 Morphogenesis
 
 Morphogenesis uses 0.6.0 for the package, exported VERSION and replay identity. Use the [new records](acceptance/stable) with this build. Replay RC.1 and the [RC.2 documentation repack](acceptance/morphogenesis-rc2) with their original archives. Never relabel an old recording.
 
